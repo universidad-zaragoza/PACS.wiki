@@ -16,6 +16,16 @@ Engineering carry out lab assignments.
 
 This system consists of a Sun SPARC® EnterpriseT5120 server. This server
 has a 1.4 GHz UtraSPARC T2 processor (year of release 2007). The
-processor has 8 cores and 4 threads per core (Instruction Set
-Architecture SPARC V9). These 32 threads share 4 MB of L2 cache and a
-total of 16 GB of RAM. Follow this link for further information:
+
+
+## Example commands
+
+    ```{.bash}
+    $ cd / 
+    $ ls 
+    $ cd export
+    $ cd
+    $ cd .. 
+    $ cd $HOME/practicas/pacs/lab1 (absolute path) 
+    ```
+
