@@ -12,7 +12,7 @@
 
 Hendrix is <200b><200b>the name of the computer system where the students of any
 of the courses of the Department of Computer Science and Systems
-Engineering carry out lab assignments.
+Engineering carry out lab assignments. Bla Bla Bla
 
 This system consists of a Sun SPARC® EnterpriseT5120 server. This server
 has a 1.4 GHz UtraSPARC T2 processor (year of release 2007). The
