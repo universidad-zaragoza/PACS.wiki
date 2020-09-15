@@ -1,21 +1,21 @@
-# Command line, Compiling, and Debugging
+# Getting Started: Environment, Command Line, Compiling, Debugging, and Sequential Programming
 
 ## Goals of the Lab Session
 
-    * Perform a remote access in the hendrix lab environment and learn basic commands of the command line interpreter or shell
+    * Perform a remote access in the lab machines and learn basic commands of the command line interpreter or Shell
 
     * Learn what a compiler is and how to use it for a C++ sequential programming environment
 
-    * Code basic C++ sequential programs
+    * Code basic C++ sequential programs and evaluate performance
 
 ## Lab Environment and Remote Access
 
-Hendrix is <200b><200b>the name of the computer system where the students of any
-of the courses of the Department of Computer Science and Systems
-Engineering carry out lab assignments. Bla Bla Bla
+All the lab sessions will take place at labs 0.01 and 1.02 on Tuesdays and Thursdays, respectively. The access to the machines will be remote. Each lab consists of different groups of machines:
 
-This system consists of a Sun SPARC® EnterpriseT5120 server. This server
-has a 1.4 GHz UtraSPARC T2 processor (year of release 2007). The
+    * Lab 0.01: 30 machines named from lab001-071 (IP: 10.3.16.071) to lab001-100 (IP: 10.3.16.100). Each has an Intel(R) Core(TM) i5-3470 CPU @ 3.20 GHz (4 cores x86_64) with 4096 MB RAM.
+
+    * Lab 1.02: 20 machines named from lab102-191 (IP: 155.210.154.191) to lab102-210 (IP: 155.210.154.210). Each has an Intel(R) Core(TM) i5-4570 CPU @ 3.20 GHz (4 cores x86_64) with 12288 MB RAM.
+
 
 
 ## Example commands
