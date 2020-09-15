@@ -5,3 +5,7 @@ The objectives of the current laboratory sessión are the following:
   * Host <-> Device communication
   * Simple kernel programming
   * Host-Device synchronization basics 
+* Basic kernel programming
+  * Histogramm
+  * Image rotation
+
