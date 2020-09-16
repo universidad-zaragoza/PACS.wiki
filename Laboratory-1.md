@@ -174,7 +174,7 @@ Asynchronous execution:
 #### Example
 
 ```
-gedit new.cpp &
+01. gedit new.cpp &
 ```
 
 ### Standard I/O
@@ -213,15 +213,26 @@ The above behavior can be changed from the Shell with alternate forwarding optio
 - Extended information about user processes (ps –lu username)
 - Remove/killing a process (kill -9 PID)
 		
-####Examples
+#### Examples
 
+```
 01. ps
 02. ps –u username
 03. ps –lu username
 04. man ps
 05. kill -9 PID
+```
 
 ## Compiling C++ Tools: Compiler
+
+Compilation tools help the programmer in the process of generating the binary (machine code) corresponding to the program to be implemented. When we think of compilation tools we should not limit ourselves to the compiler alone. We must add to the list debuggers and program behavior analyzers (performance, code, memory, parallelism...). These tools help the programmer to obtain a correct, safe, and efficient binary.
+
+The compiler is a tool capable of translating a program written in high level (C, C ++, Java, Ada, Pascal...) to machine or binary code that can be executed on the target processor (x86, x64, SPARC V9...).
+
+Once the program of the application that we want to implement has been coded in a high-level language, we save it in a text file, which we will call a source file. The generation of a binary (executable file) from a source file in a high-level language requires two compilation phases: translation (transfer) and linking (link). In the first phase, the compiler analyzes the source file in high-level language and generates an equivalent program in native machine language of the processor architecture in which we want to execute the program. As a result, the translation phase generates an object file. To finish building a binary file of the complete program, all those functions and procedures that are used but whose implementation can be found in other object files (system library or user library) are required. In the linking phase, the objects (or a reference to them) containing the external functions and procedures (system or user) used by the original source are added.
+
+The programs that we write in C++ language must be stored in a simple text file whose extension will be “.cpp”. The default extension of the object files will be “.o”. In the lab machines, we have the g++ GNU compiler for programs written in C++ language. This tool does the compilation phases, translation and linking, in a joint or separate manner.
+
 
 			
 
