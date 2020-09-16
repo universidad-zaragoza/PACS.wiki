@@ -50,9 +50,6 @@ $remotehost> ssh -X username@<machine IP>
 
 On the contrary, in the case of Windows, it will be necessary to execute a program (e.g., Xming) that emulates the windows of the lab machine since the Windows and Linux/UNIX window managers are not compatible. For more details about how to configure ssh and Xming in a Windows environment, follow this [link](http://webdiis.unizar.es/asignaturas/PROG1/doc/anuncios/programar_en_hendrix_desde_casa.pdf) (written in Spanish) facilitated by the faculty of the Programming course, where the machine name hendrix-ssh.cps.unizar.es should be replaced by your assigned IP.
 
-After succesfully starting a session in the lab machine via ssh, we are going to 
-
-
 In regard of text editors to code C++ programs in the lab machine, we can use editors such as vi or vim, which will allow us to write programs without the need for windows, or others such as emacs or gedit where we will work with windows and therefore it will be necessary to add the –X option to the ssh command. The decision of which text editor to use is entirely up to you.
 
 ## A Brief Summary of the Shell
@@ -61,7 +58,7 @@ A command line interpreter or Shell is a user interface that is navigated by typ
 
 Extended information and usage for every command can be obtained by typing: man \<command name\>
 
-The next subsections summarize basic commands about the management of files, directories, synchronous/asynchronous execution, standard input/output (I/O), and processes.
+The next subsections summarize basic commands about the management of files, directories, synchronous/asynchronous execution, standard input/output (I/O), and processes. Unless otherwise stated, all the examples are to be run the lab machine.
 
 ### Files (namespace)
 
@@ -120,6 +117,35 @@ Commands #12 and #15 refer to the same directory. The difference lies in that th
 12. ls –a dir1
 ```
 Directories ".." and "." refer to the parent directory and the current directory, respectively.
+
+### Copying files and directories between two different machines
+
+The secure copy (scp) command-line can be used to securely copying files and directories between to different locations. When copying data with scp, both the files and password are encrypted so that anyone snooping on the traffic does not get anything sensitive. The scp command syntax is as follows:
+
+```
+$remotehost> scp <source file> username@<machine IP>:<destination file>
+```
+Where:
+
+- \<source file\> refers to the source file to be transferred from the remote host.
+- \<destination file\> refers to the path where the source file is copied in the destination machine.
+
+Example:
+
+```
+$remotehost> scp lab1_materials.tar.gz a731730@10.3.16.071:/home/a731730
+```
+The above command copies the lab1_materials.tar.gz file to /home/a731730 in machine 10.3.16.071.
+
+The following example, also launched in the remote host, works the other way around, copying a source file from the lab machine to the remote host (note that the destination is the current directory):
+
+```
+$remotehost> scp a731730@10.3.16.071:/home/a731730/lab1_materials.tar.gz .
+```
+
+In the case of Windows, applications like MobaXterm allow to securely transfer files from one location to another using the graphical interface.
+
+Download the lab1_materials.tar.gz file from Moodle to your remote host and copy it to the $HOME directory in the lab machine. Once copied, unzip the file using the command: tar zxf lab1_materials.tar.gz
 
 ### Files (copy, move, listing contents)
 	
