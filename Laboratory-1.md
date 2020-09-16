@@ -67,23 +67,162 @@ The next subsections summarize basic commands about the management of files, dir
 - Change to home directory: cd, cd $HOME
 - Change to root directory: cd /
 - Change to parent directory: cd ..
-- List the contents of a directory ls dirname (empty dirname refers to the current directory)
+- Listing contents of a directory: ls dirname (empty dirname refers to the current directory)
 - Absolute and relative paths
 
-#### Examples (try each command as a sorted list and check the effect of each of them. Alternatively, you can add other commands in between and check their effects)
+#### Examples (try each command as a sorted list and check the effect of each of them. Alternatively, you can add other commands in between and check their effects as well)
 
 ```
-1. pwd
-2. ls
-3. cd / 
-4. ls 
-5. cd bin
-6. ls
-7. pwd
-8. cd
-9. pwd
+01. pwd
+02. ls
+03. cd / 
+04. ls 
+05. cd bin
+06. ls
+07. pwd
+08. cd
+09. pwd
 10. cd ..
 11. ls
-12. cd $HOME/practicas/pacs/lab1 (absolute path) 
+12. cd /home/\<username\>/PACS/lab1
+13. pwd
+14. cd /bin
+15. cd ../home/\<username\>/PACS/lab1
+16. pwd
 ```
+Commands #12 and #15 refer to the same directory. The difference lies in that the former uses an absolute path from "/" to reach the directory destination (no matter what the current directory is), whereas the latter uses a relative path from the current directory (/bin) to reach the destination.
+
+### Directories (create, remove, listing)
+
+- Creation of new directories (mkdir)
+- Removal of directories (rmdir)
+- Listing hidden files (ls –a)
+- Listing extended information (ls –l)
+
+#### Examples
+
+```
+01. cd
+02. cd PACS
+02. mkdir trash
+03. mkdir dir1 dir2 dir3
+04. ls -l
+05. cd trash
+06. pwd
+07. cd ..
+08. pwd
+09. rmdir trash
+10. ls dir1
+11. ls –a
+12. ls –a dir1
+```
+Directories ".." and "." refer to the parent directory and the current directory, respectively.
+
+### Files (copy, move, listing contents)
+	
+- Copying files (cp)
+- Moving/changing name of files (mv)
+- Removal of files (rm)
+- Listing contents of files (more, cat)
+- Editing files (vi, vim, emacs, gedit)
+
+####Examples
+
+```
+01. cd
+02. cp /home/\<username\>/PACS/lab1/HelloWorld.cpp .
+03. ls
+04. cp PACS/lab1/Hello World.cpp another.cpp
+05. ls
+06. mv another.cpp program.cpp
+07. ls
+08. mv program.cpp dir1
+09. ls
+10. cd dir1
+11. ls
+12. rm program.cpp
+13. cd ..
+14. rmdir dir1
+15. ls
+16. cp HelloWorld.cpp dir2
+17. more HelloWorld.cpp
+18. more dir2/HelloWorld.cpp
+```
+
+### Synchronous/asynchronous execution
+
+Synchronous execution:
+
+- Shell waits for a command.
+- Shell launches the command to be executed.
+- **Shell waits for the execution to finish.**
+- Shell waits for a new command.
+
+#### Example
+
+```
+01. gedit new.cpp
+```
+
+Asynchronous execution:
+
+- Shell waits for a command.
+- Shell launches the command to be executed.
+- **Shell does not wait for the execution to finish.**
+- Shell waits for a new command.
+
+#### Example
+
+```
+gedit new.cpp &
+```
+
+### Standard I/O
+
+Every command/process launched by the Shell has three communication ways:
+
+- Standard input: the process reads from the keyboard.
+- Standard output: the process writes to the screen.
+- Standard error output: the process writes error messages through an alternate way to the screen.
+
+The above behavior can be changed from the Shell with alternate forwarding options as follows:
+
+- prog > f: forwards the standard output of the prog command to the f file. The file is shorten if already exists and created if the file does not exist.
+- prog < f: forwards the standard input to f. The file must exist.
+- prog 2> f : forwards the standard error output to f. The file is shorten if already exists and created if the file does not exist.
+- prog1 | prog2: forwards the standard output of prog1 to the standard input of prog2.
+
+#### Examples
+
+```
+01. ls –l > trash
+02. more trash
+03. cat < trash
+04. cat < trash > trash2
+05. more trash2
+06. cat < trash >> trash2
+07. more trash2
+08. cat < trash | wc
+09. rm trash trash2
+```
+
+### Processes (information and removal)
+
+- Information about processes (ps)
+- Information about user processes (ps –u username)
+- Extended information about user processes (ps –lu username)
+- Remove/killing a process (kill -9 PID)
+		
+####Examples
+
+01. ps
+02. ps –u username
+03. ps –lu username
+04. man ps
+05. kill -9 PID
+
+## Compiling C++ Tools: Compiler
+
+			
+
 
