@@ -12,9 +12,9 @@
 
 All the lab sessions will take place at labs 0.01 and 1.02 on Tuesdays and Thursdays, respectively. The access to the machines will be remote. Each lab consists of different groups of machines:
 
-    - Lab 0.01 is equipped with 30 machines named from lab001-071 (IP: 10.3.16.071) to lab001-100 (IP: 10.3.16.100). Each machine has an Intel(R) Core(TM) i5-3470 CPU @ 3.20 GHz (4 cores x86_64) with 4096 MB RAM.
+- Lab 0.01 is equipped with 30 machines named from lab001-071 (IP: 10.3.16.071) to lab001-100 (IP: 10.3.16.100). Each machine has an Intel(R) Core(TM) i5-3470 CPU @ 3.20 GHz (4 cores x86_64) with 4096 MB RAM.
 
-    - Lab 1.02 is equipped with 20 machines named from lab102-191 (IP: 155.210.154.191) to lab102-210 (IP: 155.210.154.210). Each machine has an Intel(R) Core(TM) i5-4570 CPU @ 3.20 GHz (4 cores x86_64) with 12288 MB RAM.
+- Lab 1.02 is equipped with 20 machines named from lab102-191 (IP: 155.210.154.191) to lab102-210 (IP: 155.210.154.210). Each machine has an Intel(R) Core(TM) i5-4570 CPU @ 3.20 GHz (4 cores x86_64) with 12288 MB RAM.
 
 
 
