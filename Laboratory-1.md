@@ -67,6 +67,7 @@ The next subsections summarize basic commands about the management of files, dir
 - Change to home directory: cd, cd $HOME
 - Change to root directory: cd /
 - Change to parent directory: cd ..
+- Change to current directory: cd . (_useless_)
 - Listing contents of a directory: ls dirname (empty dirname refers to the current directory)
 - Absolute and relative paths
 
@@ -77,20 +78,53 @@ The next subsections summarize basic commands about the management of files, dir
 02. ls
 03. cd / 
 04. ls 
-05. cd bin
+05. cd proc
 06. ls
 07. pwd
 08. cd
 09. pwd
 10. cd ..
 11. ls
-12. cd /home/\<username\>/PACS/lab1
+12. cd /home/<username>/Desktop
 13. pwd
-14. cd /bin
-15. cd ../home/\<username\>/PACS/lab1
+14. cd /proc
+15. cd ../home/<username>/Desktop
 16. pwd
 ```
-Commands #12 and #15 refer to the same directory. The difference lies in that the former uses an absolute path from "/" to reach the directory destination (no matter what the current directory is), whereas the latter uses a relative path from the current directory (/bin) to reach the destination.
+Commands #12 and #15 refer to the same directory. The difference lies in that the former uses an absolute path from "/" to reach the directory destination (no matter what the current directory is), whereas the latter uses a relative path from the current directory (/proc) to reach the destination.
+
+### Copying files and directories between two different machines
+
+The secure copy (scp) command-line can be used to securely copying files and directories between two different locations. When copying data with scp, both the files and password are encrypted so that anyone snooping on the traffic does not get anything sensitive. The scp command syntax is as follows:
+
+```
+$remotehost> scp <source file> username@<machine IP>:<destination file>
+```
+Where:
+
+- \<source file\> refers to the source file to be transferred from the remote host.
+- \<destination file\> refers to the path where the source file is copied in the destination machine.
+
+Example:
+
+```
+$remotehost> scp lab1_materials.tar.gz a731730@10.3.16.071:/home/a731730
+```
+The above command copies the lab1_materials.tar.gz file to /home/a731730 in machine 10.3.16.071.
+
+The following example, also launched in the remote host, works the other way around, copying a source file from the lab machine to the remote host (remember that "." refers to the current directory):
+
+```
+$remotehost> scp a731730@10.3.16.071:/home/a731730/lab1_materials.tar.gz .
+```
+
+In the case of Windows, applications like MobaXterm allow to securely transfer files from one location to another using the graphical interface.
+
+**Download the lab1_materials.tar.gz file from Moodle to your remote host and copy it to the $HOME directory in the lab machine. Once copied, unzip the file using the command:**
+
+```
+$labmachine> tar -xzvf lab1_materials.tar.gz
+```
 
 ### Directories (create, remove, listing)
 
@@ -116,40 +150,6 @@ Commands #12 and #15 refer to the same directory. The difference lies in that th
 11. ls –a
 12. ls –a dir1
 ```
-Directories ".." and "." refer to the parent directory and the current directory, respectively.
-
-### Copying files and directories between two different machines
-
-The secure copy (scp) command-line can be used to securely copying files and directories between two different locations. When copying data with scp, both the files and password are encrypted so that anyone snooping on the traffic does not get anything sensitive. The scp command syntax is as follows:
-
-```
-$remotehost> scp <source file> username@<machine IP>:<destination file>
-```
-Where:
-
-- \<source file\> refers to the source file to be transferred from the remote host.
-- \<destination file\> refers to the path where the source file is copied in the destination machine.
-
-Example:
-
-```
-$remotehost> scp lab1_materials.tar.gz a731730@10.3.16.071:/home/a731730
-```
-The above command copies the lab1_materials.tar.gz file to /home/a731730 in machine 10.3.16.071.
-
-The following example, also launched in the remote host, works the other way around, copying a source file from the lab machine to the remote host (note that the destination is the current directory):
-
-```
-$remotehost> scp a731730@10.3.16.071:/home/a731730/lab1_materials.tar.gz .
-```
-
-In the case of Windows, applications like MobaXterm allow to securely transfer files from one location to another using the graphical interface.
-
-Download the lab1_materials.tar.gz file from Moodle to your remote host and copy it to the $HOME directory in the lab machine. Once copied, unzip the file using the command:
-
-```
-$labmachine> tar zxf lab1_materials.tar.gz
-```
 
 ### Files (copy, move, listing contents)
 	
@@ -163,22 +163,22 @@ $labmachine> tar zxf lab1_materials.tar.gz
 
 ```
 01. cd
-02. cp /home/\<username\>/PACS/lab1/HelloWorld.cpp .
+02. cp /home/<username>/PACS/lab1/HelloWorld.cpp .
 03. ls
-04. cp PACS/lab1/Hello World.cpp another.cpp
+04. cp PACS/lab1/HelloWorld.cpp another.cpp
 05. ls
 06. mv another.cpp program.cpp
 07. ls
-08. mv program.cpp dir1
+08. mv program.cpp PACS/dir1
 09. ls
-10. cd dir1
+10. cd PACS/dir1
 11. ls
 12. rm program.cpp
 13. cd ..
 14. rmdir dir1
 15. ls
-16. cp HelloWorld.cpp dir2
-17. more HelloWorld.cpp
+16. cp lab1/HelloWorld.cpp dir2
+17. more lab1/HelloWorld.cpp
 18. more dir2/HelloWorld.cpp
 ```
 
@@ -227,15 +227,16 @@ The above behavior can be changed from the Shell with alternate forwarding optio
 #### Examples
 
 ```
-01. ls –l > trash
-02. more trash
-03. cat < trash
-04. cat < trash > trash2
-05. more trash2
-06. cat < trash >> trash2
-07. more trash2
-08. cat < trash | wc
-09. rm trash trash2
+01. cd $HOME/PACS/lab1 
+02. ls –l > trash
+03. more trash
+04. cat < trash
+05. cat < trash > trash2
+06. more trash2
+07. cat < trash >> trash2
+08. more trash2
+09. cat < trash | wc
+10. rm trash trash2
 ```
 
 ### Processes (information and removal)
@@ -249,10 +250,10 @@ The above behavior can be changed from the Shell with alternate forwarding optio
 
 ```
 01. ps
-02. ps –u username
-03. ps –lu username
+02. ps –u <username>
+03. ps –lu <username>
 04. man ps
-05. kill -9 PID
+05. kill -9 <PID>
 ```
 
 ## Compiling C++ Tools: Compiler
