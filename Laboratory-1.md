@@ -2,7 +2,7 @@
 
 ## Goals of the Lab Session
 
-- Perform a remote access in the lab machines and learn basic commands of the command line interpreter or Shell.
+- Set up the working environment: perform a remote access to the lab machines and learn basic commands of the command line interpreter or Shell.
 
 - Learn what a compiler is and how to use it for a C++ sequential programming environment.
 
@@ -52,7 +52,13 @@ On the contrary, in the case of Windows, it will be necessary to execute a progr
 
 In regard of text editors to code C++ programs in the lab machine, we can use editors such as vi or vim, which will allow us to write programs without the need for windows, or others such as emacs or gedit where we will work with windows and therefore it will be necessary to add the –X option to the ssh command. The decision of which text editor to use is entirely up to you.
 
+## A Brief Summary of the Shell
 
+A command line interpreter or Shell is a user interface that is navigated by typing commands at prompts (requests for input). Unlike a Graphical User Interface (GUI) OS, a Shell only uses a keyboard to navigate by entering commands and does not utilize a mouse for navigating. Although using a Shell requires to remember many different commands, it can be a valuable resource and should not be ignored. Using a Shell, you can perform almost all the same tasks that can be done with a GUI. However, many tasks can be performed quicker with powerful commands and can be easier to automate (through the execution of batch files or scripts) and do remotely.
+
+### Basic commands
+
+Extended information for every command: man \<command_name\>
 
 ## Example commands
 
