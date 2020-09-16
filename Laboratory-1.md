@@ -56,18 +56,31 @@ In regard of text editors to code C++ programs in the lab machine, we can use ed
 
 A command line interpreter or Shell is a user interface that is navigated by typing commands at prompts (requests for input). Unlike a Graphical User Interface (GUI) OS, a Shell only uses a keyboard to navigate by entering commands and does not utilize a mouse for navigating. Although using a Shell requires to remember many different commands, it can be a valuable resource and should not be ignored. Using a Shell, you can perform almost all the same tasks that can be done with a GUI. However, many tasks can be performed quicker with powerful commands and can be easier to automate (through the execution of batch files or scripts) and do remotely.
 
-### Basic commands
+Extended information and usage for every command can be obtained by typing: man \<command name\>
 
-Extended information for every command: man \<command_name\>
+The next subsections summarize basic commands about the management of files, directories, synchronous/asynchronous execution, standard input/output (I/O), and processes.
 
-## Example commands
+### Files (namespace)
 
-    ```{.bash}
-    $ cd / 
-    $ ls 
-    $ cd export
-    $ cd
-    $ cd .. 
-    $ cd $HOME/practicas/pacs/lab1 (absolute path) 
-    ```
+- Path of the current directory: pwd
+- Change current directory to dirname: cd dirname
+- Change to home directory: cd, cd $HOME
+- Change to root directory: cd /
+- Change to parent directory: cd ..
+- List the contents of a directory ls dirname (empty dirname refers to the current directory)
+- Absolute and relative paths
+
+#### Examples (try each command as a sorted list and check the effect of each of them. Alternatively, you can add other commands in between and check their effects)
+
+```
+$ pwd
+$ ls
+$ cd / 
+$ ls 
+$ cd bin
+$ ls
+$ cd
+$ cd .. 
+$ cd $HOME/practicas/pacs/lab1 (absolute path) 
+```
 
