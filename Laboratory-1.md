@@ -2,11 +2,13 @@
 
 ## Goals of the Lab Session
 
-- Perform a remote access in the lab machines and learn basic commands of the command line interpreter or Shell
+- Perform a remote access in the lab machines and learn basic commands of the command line interpreter or Shell.
 
-- Learn what a compiler is and how to use it for a C++ sequential programming environment
+- Learn what a compiler is and how to use it for a C++ sequential programming environment.
 
-- Code basic C++ sequential programs and evaluate performance
+- Learn what a debugger is and how to use it for a C++ sequential programming environment.
+
+- Code basic C++ sequential programs and evaluate performance.
 
 ## Lab Environment and Remote Access
 
