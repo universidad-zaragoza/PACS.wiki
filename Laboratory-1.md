@@ -18,7 +18,7 @@ All the lab sessions will take place at labs 0.01 and 1.02 on Tuesdays and Thurs
 
 - Lab 1.02 is equipped with 20 machines named from lab102-191 (IP: 155.210.154.191) to lab102-210 (IP: 155.210.154.210). Each machine has an Intel(R) Core(TM) i5-4570 CPU @ 3.20 GHz (4 cores x86_64) with 12288 MB RAM.
 
-A remote access to any of these machines requires an SSH (Secure Shell) application protocol client program. This client will establish a connection with a selected machine and will give you access to it through a Shell session. In the case of Linux/UNIX operating systems (including MacOS), the ssh command is installed by default.
+The installed Operating System (OS) in every lab machine is a CentOS Linux 7.6.1810. A remote access to any of these machines requires an Secure Shell (SSH) application protocol client program. This client will establish a connection with a chosen lab machine and will give you access to it through a Shell session. In the case of Linux/UNIX operating systems (including MacOS), the ssh command is installed by default.
 
 To launch a Shell in a lab machine from a Shell of your remote machine, the following command can be used:
 
@@ -46,7 +46,12 @@ For those applications that use the window manager and we want to run in the lab
 $remotehost> ssh -X username@<machine IP>
 ```
 
-On the contrary, in the case of Windows, it will be necessary to execute a program (e.g., Xming) that emulates the windows of the lab machine since the Windows and Linux/UNIX window managers are not compatible. For more details about how to configure ssh and Xming in a Windows environment, follow this [link](http://webdiis.unizar.es/asignaturas/PROG1/doc/anuncios/programar_en_hendrix_desde_casa.pdf) facilitated by the faculty of the Programming course, where the machine name hendrix-ssh.cps.unizar.es should be replaced by your assigned IP.
+On the contrary, in the case of Windows, it will be necessary to execute a program (e.g., Xming) that emulates the windows of the lab machine since the Windows and Linux/UNIX window managers are not compatible. For more details about how to configure ssh and Xming in a Windows environment, follow this [link](http://webdiis.unizar.es/asignaturas/PROG1/doc/anuncios/programar_en_hendrix_desde_casa.pdf) (written in Spanish) facilitated by the faculty of the Programming course, where the machine name hendrix-ssh.cps.unizar.es should be replaced by your assigned IP.
+
+In regard of text editors to code C++ programs in the lab machine, we can use editors such as vi or vim, which will allow us to write programs without the need for windows, or others such as emacs or gedit where we will work with windows and therefore it will be necessary to add the –X option to the ssh command. The decision of which text editor to use is entirely up to you.
+
+**Important notice:** for those who have used any lab machine (including hendrix) before and would like to change the access password, follow this [link](https://webdiis.unizar.es/cgi-bin/hendrix-pw). For those who have used any lab machine (including hendrix) before and do not remember the password, or simply have never used these services, follow this [link](https://webdiis.unizar.es/cgi-bin/hendrix-newpw) to set up a new password.
+
 
 ## Example commands
 
