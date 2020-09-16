@@ -73,14 +73,17 @@ The next subsections summarize basic commands about the management of files, dir
 #### Examples (try each command as a sorted list and check the effect of each of them. Alternatively, you can add other commands in between and check their effects)
 
 ```
-$ pwd
-$ ls
-$ cd / 
-$ ls 
-$ cd bin
-$ ls
-$ cd
-$ cd .. 
-$ cd $HOME/practicas/pacs/lab1 (absolute path) 
+1. pwd
+2. ls
+3. cd / 
+4. ls 
+5. cd bin
+6. ls
+7. pwd
+8. cd
+9. pwd
+10. cd ..
+11. ls
+12. cd $HOME/practicas/pacs/lab1 (absolute path) 
 ```
 
