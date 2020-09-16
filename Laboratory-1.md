@@ -20,11 +20,12 @@ All the lab sessions will take place at labs 0.01 and 1.02 on Tuesdays and Thurs
 
 A remote access to any of these machines requires an SSH (Secure Shell) application protocol client program. This client will establish a connection with a selected machine and will give you access to it through a Shell session. In the case of Linux/UNIX operating systems (including MacOS), the ssh command is installed by default.
 
-To launch a Shell in a lab machine from a Shell of a remote machine, the following command can be used:
+To launch a Shell in a lab machine from a Shell of your remote machine, the following command can be used:
 
 ```
 $remotehost> ssh username@<machine IP>
 ```
+
 Where:
 
 - username refers to the user identifier (character 'a' + NIP).
@@ -36,6 +37,16 @@ Example:
 ```
 $remotehost> ssh a731730@10.3.16.071
 ```
+
+In the case of using a Windows OS in your remote machine, the ssh command is not available by default. It is necessary to install additional software (e.g., puTTy or MobaXterm), which will establish a connection with the lab machine using the ssh protocol. Another option is to install a Linux/UNIX virtual machine (e.g., VirtualBox), start the virtual OS on top of the native Windows OS and make the SSH connection through the Shell as shown above.
+
+For those applications that use the window manager and we want to run in the lab machine, we must export/send the windows over the network from the lab machine to the remote machine so that it can show them to us. If your remote machine's OS is Linux/UNIX, just add the –X option to the ssh command as follows:
+
+```
+$remotehost> ssh -X username@<machine IP>
+```
+
+On the contrary, in the case of Windows, it will be necessary to execute a program (e.g., Xming) that emulates the windows of the lab machine since the Windows and Linux/UNIX window managers are not compatible. For more details about how to configure ssh and Xming in a Windows environment, follow this [link](http://webdiis.unizar.es/asignaturas/PROG1/doc/anuncios/programar_en_hendrix_desde_casa.pdf) facilitated by the faculty of the Programming course, where the machine name hendrix-ssh.cps.unizar.es should be replaced by your assigned IP.
 
 ## Example commands
 
