@@ -50,6 +50,9 @@ $remotehost> ssh -X username@<machine IP>
 
 On the contrary, in the case of Windows, it will be necessary to execute a program (e.g., Xming) that emulates the windows of the lab machine since the Windows and Linux/UNIX window managers are not compatible. For more details about how to configure ssh and Xming in a Windows environment, follow this [link](http://webdiis.unizar.es/asignaturas/PROG1/doc/anuncios/programar_en_hendrix_desde_casa.pdf) (written in Spanish) facilitated by the faculty of the Programming course, where the machine name hendrix-ssh.cps.unizar.es should be replaced by your assigned IP.
 
+After succesfully starting a session in the lab machine via ssh, we are going to 
+
+
 In regard of text editors to code C++ programs in the lab machine, we can use editors such as vi or vim, which will allow us to write programs without the need for windows, or others such as emacs or gedit where we will work with windows and therefore it will be necessary to add the –X option to the ssh command. The decision of which text editor to use is entirely up to you.
 
 ## A Brief Summary of the Shell
