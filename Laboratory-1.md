@@ -151,7 +151,7 @@ Directories ".." and "." refer to the parent directory and the current directory
 
 ### Synchronous/asynchronous execution
 
-Synchronous execution:
+Synchronous execution (step by step):
 
 - Shell waits for a command.
 - Shell launches the command to be executed.
@@ -164,12 +164,11 @@ Synchronous execution:
 01. gedit new.cpp
 ```
 
-Asynchronous execution:
+Asynchronous execution (step by step):
 
 - Shell waits for a command.
 - Shell launches the command to be executed.
-- **Shell does not wait for the execution to finish.**
-- Shell waits for a new command.
+- **Shell does not wait for the execution to finish and immediately waits for a new command that can be launched while the previous one is still running.**
 
 #### Example
 
