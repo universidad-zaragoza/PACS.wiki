@@ -38,6 +38,8 @@ Example:
 $remotehost> ssh a731730@10.3.16.071
 ```
 
+**Important notice:** for those who have used any lab machine (including hendrix) before and would like to change the access password, follow this [link](https://webdiis.unizar.es/cgi-bin/hendrix-pw). For those who have used any lab machine (including hendrix) before and do not remember the password, or simply have never used these services, follow this [link](https://webdiis.unizar.es/cgi-bin/hendrix-newpw) to set up a new password.
+
 In the case of using a Windows OS in your remote machine, the ssh command is not available by default. It is necessary to install additional software (e.g., puTTy or MobaXterm), which will establish a connection with the lab machine using the ssh protocol. Another option is to install a Linux/UNIX virtual machine (e.g., VirtualBox), start the virtual OS on top of the native Windows OS and make the SSH connection through the Shell as shown above.
 
 For those applications that use the window manager and we want to run in the lab machine, we must export/send the windows over the network from the lab machine to the remote machine so that it can show them to us. If your remote machine's OS is Linux/UNIX, just add the –X option to the ssh command as follows:
@@ -50,7 +52,6 @@ On the contrary, in the case of Windows, it will be necessary to execute a progr
 
 In regard of text editors to code C++ programs in the lab machine, we can use editors such as vi or vim, which will allow us to write programs without the need for windows, or others such as emacs or gedit where we will work with windows and therefore it will be necessary to add the –X option to the ssh command. The decision of which text editor to use is entirely up to you.
 
-**Important notice:** for those who have used any lab machine (including hendrix) before and would like to change the access password, follow this [link](https://webdiis.unizar.es/cgi-bin/hendrix-pw). For those who have used any lab machine (including hendrix) before and do not remember the password, or simply have never used these services, follow this [link](https://webdiis.unizar.es/cgi-bin/hendrix-newpw) to set up a new password.
 
 
 ## Example commands
