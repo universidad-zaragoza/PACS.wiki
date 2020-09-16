@@ -26,8 +26,10 @@ To launch a Shell in a lab machine from a Shell of a remote machine, the followi
 $remotehost> ssh username@<machine IP>
 ```
 Where:
+
 - username refers to the user identifier (character 'a' + NIP).
-- <machine IP> is the IP assigned to each you.
+
+- \<machine IP\> is the IP assigned to each you.
 
 Example:
 
