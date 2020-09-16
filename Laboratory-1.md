@@ -277,7 +277,7 @@ On a successful translation, a sourcecode.o file is produced as a result. This f
 If we want to carry out the linking of several object files to generate the executable, we must use the -o flag. Only one of the object files must have the main symbol defined, which will be the entry point to the program. Those objects belonging to system libraries do not need to be specified as they are automatically added by the compiler:
 
 ```
-$ g++ object0.o object1.o object2.o ... objectN-1.o -o binary_file
+g++ object0.o object1.o object2.o ... objectN-1.o -o binary_file
 ```
 
 Try the above command using the HelloWorld2.cpp and func.cpp source files. Remember that the corresponding object files should be generated first.
