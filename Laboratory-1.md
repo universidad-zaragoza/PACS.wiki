@@ -1,4 +1,4 @@
-# Getting Started: Environment, Command Line, Compiling, Debugging, and Sequential Programming
+# Getting Started: Environment, Command Line, Compiling, Debugging, and Programming Basics
 
 ## Goals of the Lab Session
 
@@ -20,10 +20,19 @@ All the lab sessions will take place at labs 0.01 and 1.02 on Tuesdays and Thurs
 
 A remote access to any of these machines requires an SSH (Secure Shell) application protocol client program. This client will establish a connection with a selected machine and will give you access to it through a Shell session. In the case of Linux/UNIX operating systems (including MacOS), the ssh command is installed by default.
 
-To launch a Shell in a lab machine from a remote machine, the following command can be used:
+To launch a Shell in a lab machine from a Shell of a remote machine, the following command can be used:
 
 ```
 $remotehost> ssh username@<machine IP>
+```
+Where:
+- username refers to the user identifier (character 'a' + NIP).
+- <machine IP> is the IP assigned to each you.
+
+Example:
+
+```
+$remotehost> ssh a731730@10.3.16.071
 ```
 
 ## Example commands
