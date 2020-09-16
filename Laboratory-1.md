@@ -120,7 +120,7 @@ Directories ".." and "." refer to the parent directory and the current directory
 
 ### Copying files and directories between two different machines
 
-The secure copy (scp) command-line can be used to securely copying files and directories between to different locations. When copying data with scp, both the files and password are encrypted so that anyone snooping on the traffic does not get anything sensitive. The scp command syntax is as follows:
+The secure copy (scp) command-line can be used to securely copying files and directories between two different locations. When copying data with scp, both the files and password are encrypted so that anyone snooping on the traffic does not get anything sensitive. The scp command syntax is as follows:
 
 ```
 $remotehost> scp <source file> username@<machine IP>:<destination file>
@@ -145,7 +145,11 @@ $remotehost> scp a731730@10.3.16.071:/home/a731730/lab1_materials.tar.gz .
 
 In the case of Windows, applications like MobaXterm allow to securely transfer files from one location to another using the graphical interface.
 
-Download the lab1_materials.tar.gz file from Moodle to your remote host and copy it to the $HOME directory in the lab machine. Once copied, unzip the file using the command: tar zxf lab1_materials.tar.gz
+Download the lab1_materials.tar.gz file from Moodle to your remote host and copy it to the $HOME directory in the lab machine. Once copied, unzip the file using the command:
+
+```
+$labmachine> tar zxf lab1_materials.tar.gz
+```
 
 ### Files (copy, move, listing contents)
 	
@@ -155,7 +159,7 @@ Download the lab1_materials.tar.gz file from Moodle to your remote host and copy
 - Listing contents of files (more, cat)
 - Editing files (vi, vim, emacs, gedit)
 
-####Examples
+#### Examples
 
 ```
 01. cd
