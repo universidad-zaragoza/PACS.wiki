@@ -120,11 +120,13 @@ $remotehost> scp a731730@10.3.16.071:/home/a731730/lab1_materials.tar.gz .
 
 In the case of Windows, applications like MobaXterm allow to securely transfer files from one location to another using the graphical interface.
 
-**Download the lab1_materials.tar.gz file from Moodle to your remote host and copy it to the $HOME directory in the lab machine. Once copied, unzip the file using the command:**
+**Download the lab1_materials.tar.gz file from Moodle to your remote host and copy it to your $HOME directory in the lab machine. Once copied, unzip the file using the command:**
 
 ```
 $labmachine> tar -xzvf lab1_materials.tar.gz
 ```
+
+Finally, you are encouraged to check out these games from [OverTheWire](https://overthewire.org/wargames/bandit/) and [MIT](https://web.mit.edu/mprat/Public/web/Terminus/Web/main.html) to learn more command line skills.
 
 ### Directories (create, remove, listing)
 
@@ -301,6 +303,73 @@ Once the executable file of our program has been generated, we can launch it fro
 ```
 ./binary_file
 ```
+
+##Compiling C++ Tools: Debugger
+
+A debugger is an application for finding out how a program runs or for analyzing the moment a program crashes. Debuggers usually perform many useful tasks, including running the program, stopping the program under specific conditions, analyzing the situation, making modifications, and testing new changes.
+
+GDB can be used as a C++ debugger if a program is compiled with the GNU g++ compiler and the –g flag is enabled. By debugging with GDB, you can detect errors and solve them before they cause severe issues. The first step of learning how to use GDB for C++ debugging is to compile the C++ code with the -g flag:
+
+```
+g++ -g –o binary_file sourcecode.cpp
+```
+
+The next step is calling GDB to start the debugging process for the program you wish to analyze:
+
+```
+gdb binary_file
+```
+
+Try the above command using the binary after compiling mult.cpp. The above command opens GDB but does not run the program. There are several ways of running the opened program. First, the program can be executed with the run command:
+
+```
+(gdb) run
+```
+
+Arguments can be passed if the program needs some command-line arguments:
+
+```
+(gdb) run arg1 arg2 ... argN-1
+```
+
+A program can be debugged more efficiently using breakpoints. Breakpoints refer to instructions that stop the execution at specific code locations. For instance, breakpoints can be set in places suspected to be problematic. It is a common practice to set breakpoints before running the program. Breakpoints can be set in two ways:
+
+- Setting a line at which execution stops.
+- Setting a function name to stop execution at.
+
+The following example sets a breakpoint at the start of the main function:
+$ (gdb) b main
+
+This example sets a breakpoint at a specific line (6):
+
+$ (gdb) b 6
+
+This example lists all of the breakpoints:
+
+$ (gdb) info b
+
+The following example deletes the breakpoint at line 6:
+
+$ (gdb) delete 2
+
+You might need to execute a program slowly, moving from one line to the next one. There are two ways of making the program run step-by-step.
+The command next, or simply n, executes the current command, stops, and displays the next line for execution. However, if the line is a function call, the debugger will fully execute the function before the execution stops again:
+$ (gdb) n
+To execute line after line, even if a new function is invoked, the command step (s) can be used.
+The command continue (c) resumes the execution until the end or next breakpoint:
+$ (gdb) c
+
+The values of variables can be checked during specific moments of the execution. The print command can be used for this task. It is possible to print more complicated expressions, type casts, call functions, etc.
+Syntax for using print:
+- print <exp>: to get values of expressions.
+- print /x <exp>: to get the value of expressions in hexadecimal.
+- print /t <exp>: to get the value of expressions in binary.
+- print /d <exp>: to get the value of expressions as unsigned int format.
+- print /c <exp>: to get the value of expressions as signed int format.
+Use combinations of the above commands to show how the variables  i, j, and v are updated after a few iterations of the innermost loop.
+More commands and further details can be seen typing:
+$ (gdb) help
+
 
 			
 
