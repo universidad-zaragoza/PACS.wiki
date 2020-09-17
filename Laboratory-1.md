@@ -380,16 +380,16 @@ The values of variables can be checked during specific moments of the execution.
 
 Syntax for using print:
 
-- print <exp>: to get values of expressions.
-- print /x <exp>: to get the value of expressions in hexadecimal.
-- print /t <exp>: to get the value of expressions in binary.
-- print /d <exp>: to get the value of expressions as unsigned int format.
-- print /c <exp>: to get the value of expressions as signed int format.
-Use combinations of the above commands to show how the variables  i, j, and v are updated after a few iterations of the innermost loop.
+- print \<exp\>: to get values of expressions.
+- print /x \<exp\>: to get the value of expressions in hexadecimal.
+- print /t \<exp\>: to get the value of expressions in binary.
+- print /d \<exp\>: to get the value of expressions as unsigned int format.
+- print /c \<exp\>: to get the value of expressions as signed int format.
+
+Use combinations of the above commands to show how the variables i, j, and v are updated after a few iterations of the innermost loop.
+
 More commands and further details can be seen typing:
-$ (gdb) help
 
-
-			
-
-
+```
+(gdb) help
+```	
