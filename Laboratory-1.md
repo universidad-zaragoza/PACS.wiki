@@ -126,8 +126,6 @@ In the case of Windows, applications like MobaXterm allow to securely transfer f
 $labmachine> tar -xzvf lab1_materials.tar.gz
 ```
 
-Finally, you are encouraged to check out these games from [OverTheWire](https://overthewire.org/wargames/bandit/) and [MIT](https://web.mit.edu/mprat/Public/web/Terminus/Web/main.html) to learn more command line skills.
-
 ### Directories (create, remove, listing)
 
 - Creation of new directories (mkdir)
@@ -258,6 +256,8 @@ The above behavior can be changed from the Shell with alternate forwarding optio
 05. kill -9 <PID>
 ```
 
+Finally, you are encouraged to check out these games from [OverTheWire](https://overthewire.org/wargames/bandit/) and [MIT](https://web.mit.edu/mprat/Public/web/Terminus/Web/main.html) to learn more command line skills.
+
 ## Compiling C++ Tools: Compiler
 
 Compilation tools help the programmer in the process of generating the binary (machine code) corresponding to the program to be implemented. When we think of compilation tools we should not limit ourselves to the compiler alone. We must add to the list debuggers and program behavior analyzers (performance, code, memory, parallelism...). These tools help the programmer to obtain a correct, safe, and efficient binary.
@@ -304,7 +304,7 @@ Once the executable file of our program has been generated, we can launch it fro
 ./binary_file
 ```
 
-##Compiling C++ Tools: Debugger
+## Compiling C++ Tools: Debugger
 
 A debugger is an application for finding out how a program runs or for analyzing the moment a program crashes. Debuggers usually perform many useful tasks, including running the program, stopping the program under specific conditions, analyzing the situation, making modifications, and testing new changes.
 
@@ -334,33 +334,52 @@ Arguments can be passed if the program needs some command-line arguments:
 
 A program can be debugged more efficiently using breakpoints. Breakpoints refer to instructions that stop the execution at specific code locations. For instance, breakpoints can be set in places suspected to be problematic. It is a common practice to set breakpoints before running the program. Breakpoints can be set in two ways:
 
-- Setting a line at which execution stops.
-- Setting a function name to stop execution at.
+- Setting a line at which the execution stops.
+- Setting a function name to stop the execution at.
 
 The following example sets a breakpoint at the start of the main function:
-$ (gdb) b main
+
+```
+(gdb) b main
+```
 
 This example sets a breakpoint at a specific line (6):
 
+```
 $ (gdb) b 6
+```
 
 This example lists all of the breakpoints:
 
+```
 $ (gdb) info b
+```
 
-The following example deletes the breakpoint at line 6:
+This command deletes the breakpoint at line 6:
 
+```
 $ (gdb) delete 2
+```
 
 You might need to execute a program slowly, moving from one line to the next one. There are two ways of making the program run step-by-step.
 The command next, or simply n, executes the current command, stops, and displays the next line for execution. However, if the line is a function call, the debugger will fully execute the function before the execution stops again:
+
+```
 $ (gdb) n
-To execute line after line, even if a new function is invoked, the command step (s) can be used.
-The command continue (c) resumes the execution until the end or next breakpoint:
+```
+
+To execute line after line, even if a new function is invoked so that the sequential program flow breaks, the command step (s) can be used.
+
+The command continue (c) resumes the execution until the end or the next breakpoint:
+
+```
 $ (gdb) c
+```
 
 The values of variables can be checked during specific moments of the execution. The print command can be used for this task. It is possible to print more complicated expressions, type casts, call functions, etc.
+
 Syntax for using print:
+
 - print <exp>: to get values of expressions.
 - print /x <exp>: to get the value of expressions in hexadecimal.
 - print /t <exp>: to get the value of expressions in binary.
