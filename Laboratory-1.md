@@ -8,7 +8,7 @@
 
 - Learn what a debugger is and how to use it for a C++ sequential programming environment.
 
-- Code basic C++ programs and evaluate performance.
+- Code a basic C++ program, use the Eigen library, and evaluate performance.
 
 ## Lab Environment and Remote Access
 
