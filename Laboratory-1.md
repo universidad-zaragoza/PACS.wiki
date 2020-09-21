@@ -66,7 +66,7 @@ Extended information and usage for every command can be obtained by typing: man 
 
 The next subsections summarize basic commands about the management of files, directories, synchronous/asynchronous execution, standard input/output (I/O), and processes. Unless otherwise stated, all the examples are to be run in the lab machine.
 
-### Files (namespace)
+### Files (Namespace)
 
 - Path of the current directory: pwd
 - Change current directory to dirname: cd dirname
@@ -99,7 +99,7 @@ The next subsections summarize basic commands about the management of files, dir
 ```
 Commands #12 and #15 refer to the same directory. The difference lies in that the former uses an absolute path from "/" to reach the directory destination (no matter what the current directory is), whereas the latter uses a relative path from the current directory (/proc) to reach the destination.
 
-### Copying files and directories between two different machines
+### Copying Files and Directories between Two Different Machines
 
 The secure copy (scp) command-line can be used to securely copying files and directories between two different locations. When copying data with scp, both the files and password are encrypted so that anyone snooping on the traffic does not get anything sensitive. The scp command syntax is as follows:
 
@@ -132,7 +132,7 @@ In the case of Windows, applications like MobaXterm allow to securely transfer f
 $labmachine> tar -xzvf lab1_materials.tar.gz
 ```
 
-### Directories (create, remove, listing)
+### Directories (Create, Remove, Listing)
 
 - Creation of new directories (mkdir)
 - Removal of directories (rmdir)
@@ -157,7 +157,7 @@ $labmachine> tar -xzvf lab1_materials.tar.gz
 12. ls –a dir1
 ```
 
-### Files (copy, move, listing contents)
+### Files (Copy, Move, Listing Contents)
 	
 - Copying files (cp)
 - Moving/changing name of files (mv)
@@ -188,7 +188,7 @@ $labmachine> tar -xzvf lab1_materials.tar.gz
 18. more dir2/HelloWorld.cpp
 ```
 
-### Synchronous/asynchronous execution
+### Synchronous/Asynchronous Execution
 
 Synchronous execution (step by step):
 
@@ -245,7 +245,7 @@ The above behavior can be changed from the Shell with alternate forwarding optio
 10. rm trash trash2
 ```
 
-### Parameter passing in C++
+### Parameter Passing in C++
 
 The main() routine of a C++ program can receive the following parameters: argc (argument count) and argv (argument vector).
 
@@ -260,7 +260,7 @@ The Shell initializes these variables and they can be used later on by the progr
 ```
 The Shell sets argc=4, argv[0]="myprogram" (i.e., the name of the program), argv[1]="hey", argv[2]="you", and argv[3]="6".
 
-### Processes (information and removal)
+### Processes (Information and Removal)
 
 - Information about processes (ps)
 - Information about user processes (ps –u username)
@@ -419,12 +419,35 @@ The command quit (q) allows to exit from the gdb environment.
 
 ## Programming Basics
 
-This section is organized in three parts: 1) program a basic code consisting of a matrix multiplication, 2) do the same as the previous part but using the Eigen C++ library, and 3) compare both solutions in terms of execution time running the time command already studied in theory lessons. This lab finishes upon completion of these three assignments and writing of a report to be delivered before **October, 15th** through Moodle.
+This section is organized in three parts: 1) program a basic code consisting of a matrix multiplication, 2) do the same as the previous part but using the Eigen C++ library, and 3) compare both solutions in terms of execution time running the time command already studied in theory lessons. This lab finishes upon completion of these three assignments and writing of a report to be submitted before **October, 15th** through Moodle. More details about what the report should contain can be found below.
 
 ### Matrix Multiplication
 
-Matrix multiplication is a very common operation found in many vision, robotics, and machine learning algorithms. In addition, such an operation can be highly paralelized making use of GPU, FPGA, or other accelerator devices exploiting either CUDA or OpenCL programming models. For now, we are going to implement this operation in a CPU exploiting the C++ sequential programming model.
+Matrix multiplication is a very common operation found in many vision, robotics, and machine learning algorithms. In addition, such an operation can be highly parallelized making use of GPU, FPGA, or other accelerator devices exploiting either CUDA or OpenCL programming models. For now, we are going to implement this operation in a CPU exploiting the C++ sequential programming model.
 
 This assignment solicites to code variable sized NxN matrices to be multiplied. The figure below shows a diagram about how the matrix multiplication is performed.
+
+TODO: figure to be inserted here
+
+Be sure that your matrix multiplication algorithm works by trying small matrix dimensions and debugging when necessary. Once the algorithm works, there is no need to print out the results of any computation. The data type of the matrices should be double and the elements can be prefixed at any value or randomly generated. Either static or dynamic memory allocations can be used, even tough the use of the latter is preferred to adjust the memory requirements at runtime.
+
+### Eigen Library
+
+The next step is to code the same algorithm using the Eigen library. To do so, download the Eigen 3.3.7 package version from Moodle and unzip the contents in $HOME/PACS/lab1. The disk requirements of this library are just 13 MB. You can see this information by typing:
+
+```
+du -sh $HOME/PACS/lab1/eigen-3.3.7
+```
+
+The downloaded library is a headers-only Eigen implementation, meaning that there is no need to compile any of the provided files, but just to refer to the directory where the Eigen library is to be found when compiling our program with the -I flag:
+
+```
+g++ -I $HOME/PACS/lab1/eigen-3.7.7/ my_eigen_matmult.cpp -o my_eigen_matmult
+```	
+[Here](http://eigen.tuxfamily.org/dox/index.html) you will find detailed information about how to use Eigen for matrix multiplication. Assume the same conditions about the generation of the element values and the memory allocation policy as in the previous assignment for a fair performance comparison in the next step.
+
+### Performance Evaluation and Report
+
+
 
 
