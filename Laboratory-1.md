@@ -8,9 +8,9 @@
 
 - Learn what a debugger is and how to use it for a C++ sequential programming environment.
 
-- Code a basic C++ program, use the Eigen library, and evaluate performance.
+- Code basic C++ programs, learn how to use the Eigen library, and evaluate performance.
 
-## Lab Environment and Remote Access
+## Lab Environment: Machine Names, Remote Access, and Terminal Sharing
 
 All the lab sessions will take place at labs 0.06 (A&B) and 1.02 on Tuesdays and Thursdays, respectively. The access to the machines will be remote. Each lab consists of different groups of machines:
 
@@ -53,6 +53,10 @@ $remotehost> ssh -X username@<machine IP>
 In the case of using Windows + puTTy, it will be necessary to execute a program (e.g., Xming) that emulates the windows of the lab machine since the Windows and Linux/UNIX window managers are not compatible. More details about how to configure ssh and Xming in a Windows environment can be found in this [link](http://webdiis.unizar.es/asignaturas/PROG1/doc/anuncios/programar_en_hendrix_desde_casa.pdf) facilitated by the faculty of the Programming course, where the machine name hendrix-ssh.cps.unizar.es should be replaced by your assigned IP.
 
 In regard of text editors to code C++ programs in the lab machine, we can use editors such as vi or vim, which will allow us to write programs without the need for windows, or others such as emacs or gedit where we will work with windows and therefore it will be necessary to add the –X option to the ssh command. The decision of which text editor to use is entirely up to you.
+
+Last but not least, a Shell terminal can be shared using the tmate command. To do so, type "tmate" in the lab machine's Shell. Below the terminal window, highlighted in yellow color, a very large token after an "ssh session" message should be displayed (for example: 7smk4PxIiMtgjrr8DL5DiLObb@am2.tmate.io). Then, the ssh session connection can be shared using the generated token ID with your mates so that they can access your terminal. That is, your mate lauches this command in the remote host: "ssh 7smk4PxIiMtgjrr8DL5DiLObb@am2.tmate.io" to start sharing a common Shell terminal.
+
+For the first lab, it is highly recommended to follow the steps below individually, and work in pairs using tmate for the C++ coding assignment in the last section.
 
 ## A Brief Summary of the Shell
 
@@ -243,18 +247,18 @@ The above behavior can be changed from the Shell with alternate forwarding optio
 
 ### Parameter passing in C++
 
-The main() routine of a C++ program can receive the following parameters: argc and argv.
+The main() routine of a C++ program can receive the following parameters: argc (argument count) and argv (argument vector).
 
 ```
-int main (int argc, char *argv[])
+int main (int argc, char *argv[]) { /* ... */ }
 ```
 
-The Shell initializes these variables and they can be used later on by the program. The argc parameter contains the number of words in the command line that launched the program, whereas argv is a matrix containing each word in each matrix row. For instance, for the following command line:
+The Shell initializes these variables and they can be used later on by the program. The argc parameter contains the number of arguments (words) in the command line that launched the program, whereas argv is an array of character pointers listing all the arguments. For instance, for the following command line:
 
 ```
 ./myprogram hey you 6
 ```
-The Shell sets argc=4, argv[0]="myprogram", argv[1]="hey", argv[2]="you", and argv[3]="6".
+The Shell sets argc=4, argv[0]="myprogram" (i.e., the name of the program), argv[1]="hey", argv[2]="you", and argv[3]="6".
 
 ### Processes (information and removal)
 
@@ -412,3 +416,15 @@ More commands and further details can be seen typing:
 ```	
 
 The command quit (q) allows to exit from the gdb environment.
+
+## Programming Basics
+
+This section is organized in three parts: 1) program a basic code consisting of a matrix multiplication, 2) do the same as the previous part but using the Eigen C++ library, and 3) compare both solutions in terms of execution time running the time command already studied in theory lessons. This lab finishes upon completion of these three assignments and writing of a report to be delivered before **October, 15th** through Moodle.
+
+### Matrix Multiplication
+
+Matrix multiplication is a very common operation found in many vision, robotics, and machine learning algorithms. In addition, such an operation can be highly paralelized making use of GPU, FPGA, or other accelerator devices exploiting either CUDA or OpenCL programming models. For now, we are going to implement this operation in a CPU exploiting the C++ sequential programming model.
+
+This assignment solicites to code variable sized NxN matrices to be multiplied. The figure below shows a diagram about how the matrix multiplication is performed.
+
+
