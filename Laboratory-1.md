@@ -12,13 +12,13 @@
 
 ## Lab Environment and Remote Access
 
-All the lab sessions will take place at labs 0.01 and 1.02 on Tuesdays and Thursdays, respectively. The access to the machines will be remote. Each lab consists of different groups of machines:
+All the lab sessions will take place at labs 0.06 (A&B) and 1.02 on Tuesdays and Thursdays, respectively. The access to the machines will be remote. Each lab consists of different groups of machines:
 
-- Lab 0.01 is equipped with 30 machines named from lab001-071 (IP: 10.3.16.071) to lab001-100 (IP: 10.3.16.100). Each machine has an Intel(R) Core(TM) i5-3470 CPU @ 3.20 GHz (4 cores x86_64) with 4096 MB RAM.
+- Lab 0.06 is equipped with 26 machines named from lab006-131 (IP: 10.3.17.131) to lab006-214 (IP: 10.3.17.214). 25 of these machines have an Intel(R) Core(TM) i3-6100 CPU @ 3.70GHz [2 core(s) x86_64] with 8192 MB RAM and the remaining one has an Intel(R) Core(TM) i5-3470 CPU @ 3.20GHz [4 core(s) x86_64] with 3476 MB RAM.
 
 - Lab 1.02 is equipped with 20 machines named from lab102-191 (IP: 155.210.154.191) to lab102-210 (IP: 155.210.154.210). Each machine has an Intel(R) Core(TM) i5-4570 CPU @ 3.20 GHz (4 cores x86_64) with 12288 MB RAM.
 
-The installed Operating System (OS) in every lab machine is a CentOS Linux 7.6.1810. A remote access to any of these machines requires an Secure Shell (SSH) application protocol client program. This client will establish a connection with a chosen lab machine and will give you access to it through a Shell session. In the case of Linux/UNIX operating systems (including MacOS), the ssh command is installed by default.
+The installed Operating System (OS) in every lab machine is a CentOS Linux 7.6.1810. A remote access to any of these machines requires a Secure Shell (SSH) application protocol client program. This client will establish a connection with a chosen lab machine and will give you access to it through a Shell session. In the case of Linux/UNIX operating systems (including MacOS), the ssh command is installed by default.
 
 From now on, your own machine will be referred to as the remote machine/host. Once a Shell terminal has been opened in the remote host, the following command can be used to launch a Shell in a lab machine:
 
@@ -30,25 +30,27 @@ Where:
 
 - username refers to the user identifier (character 'a' + NIP).
 
-- \<machine IP\> is the IP assigned to each of you.
+- \<machine IP\> is the IP assigned to each of you (see the Laboratories section in Moodle).
 
 Example:
 
 ```
-$remotehost> ssh a731730@10.3.16.071
+$remotehost> ssh a731730@155.210.154.191
 ```
 
-**Important notice:** for those who have used any lab machine (including hendrix) before and would like to change the access password, follow this [link](https://webdiis.unizar.es/cgi-bin/hendrix-pw). For those who have used any lab machine (including hendrix) before and do not remember the password, or simply have never used these services, follow this [link](https://webdiis.unizar.es/cgi-bin/hendrix-newpw) to set up a new password.
+**Important notice (1):** unless a [VPN connection to UNIZAR](https://sicuz.unizar.es/comunicaciones/vpn/conexi%C3%B3n-vpn-inicio) is configured in the remote host, the SSH access to the machines from lab 0.06 has to be done through another server, such as pilgor. To do so, simply establish an SSH connection to the machine pilgor (pilgor.cps.unizar.es), and once logged in, establish a second SSH connection to the lab machine.
 
-In the case of using a Windows OS in your remote machine, the ssh command is not available by default. It is necessary to install additional software (e.g., puTTy or MobaXterm), which will establish a connection with the lab machine using the ssh protocol. Another option is to install a Linux/UNIX virtual machine (e.g., VirtualBox), start the virtual OS on top of the native Windows OS and make the SSH connection through the Shell as shown above. For Windows 10 users, Windows Subsystem for Linux (WSL) is another option to run a Linux terminal environment on a Windows OS. More details about how to configure WSL can be found [here](https://wiki.ubuntu.com/WSL).
+**Important notice (2):** for those who have used any lab machine (including hendrix) before and would like to change the access password, follow this [link](https://webdiis.unizar.es/cgi-bin/hendrix-pw). For those who have used any lab machine (including hendrix) before and do not remember the password, or simply have never used these services, follow this [link](https://webdiis.unizar.es/cgi-bin/hendrix-newpw) to set up a new password.
 
-For those applications that use the window manager and we want to run in the lab machine, we must export/send the windows over the network from the lab machine to the remote machine so that it can show them to us. If your remote machine's OS is Linux/UNIX, just add the –X option to the ssh command as follows:
+In the case of using a Windows OS in your remote machine, the ssh command is not available by default. It is necessary to install additional software (e.g., puTTy or MobaXterm), which will establish a connection with the lab machine using the SSH protocol. Another option is to install a Linux/UNIX virtual machine (e.g., VirtualBox), start the virtual OS on top of the native Windows OS and make the SSH connection through the Shell as shown above. For Windows 10 users, Windows Subsystem for Linux (WSL) is another option to run a Linux terminal environment on a Windows OS. More details about how to configure WSL can be found [here](https://wiki.ubuntu.com/WSL).
+
+For those applications that use the window manager and we want to run in the lab machine, we must export/send the windows over the network from the lab machine to the remote host so that it can show them to us. If your remote host's OS is Linux/UNIX, just add the –X option to the ssh command as follows:
 
 ```
 $remotehost> ssh -X username@<machine IP>
 ```
 
-In the case of using Windows + puTTy, it will be necessary to execute a program (e.g., Xming) that emulates the windows of the lab machine since the Windows and Linux/UNIX window managers are not compatible. More details about how to configure ssh and Xming in a Windows environment can be found in this [link](http://webdiis.unizar.es/asignaturas/PROG1/doc/anuncios/programar_en_hendrix_desde_casa.pdf) (written in Spanish) facilitated by the faculty of the Programming course, where the machine name hendrix-ssh.cps.unizar.es should be replaced by your assigned IP.
+In the case of using Windows + puTTy, it will be necessary to execute a program (e.g., Xming) that emulates the windows of the lab machine since the Windows and Linux/UNIX window managers are not compatible. More details about how to configure ssh and Xming in a Windows environment can be found in this [link](http://webdiis.unizar.es/asignaturas/PROG1/doc/anuncios/programar_en_hendrix_desde_casa.pdf) facilitated by the faculty of the Programming course, where the machine name hendrix-ssh.cps.unizar.es should be replaced by your assigned IP.
 
 In regard of text editors to code C++ programs in the lab machine, we can use editors such as vi or vim, which will allow us to write programs without the need for windows, or others such as emacs or gedit where we will work with windows and therefore it will be necessary to add the –X option to the ssh command. The decision of which text editor to use is entirely up to you.
 
@@ -58,7 +60,7 @@ A command line interpreter or Shell is a user interface that is navigated by typ
 
 Extended information and usage for every command can be obtained by typing: man \<command name\>
 
-The next subsections summarize basic commands about the management of files, directories, synchronous/asynchronous execution, standard input/output (I/O), and processes. Unless otherwise stated, all the examples are to be run the lab machine.
+The next subsections summarize basic commands about the management of files, directories, synchronous/asynchronous execution, standard input/output (I/O), and processes. Unless otherwise stated, all the examples are to be run in the lab machine.
 
 ### Files (namespace)
 
@@ -71,7 +73,7 @@ The next subsections summarize basic commands about the management of files, dir
 - Listing contents of a directory: ls dirname (empty dirname refers to the current directory)
 - Absolute and relative paths
 
-#### Examples (try each command as a sorted list and check the effect of each of them. Alternatively, you can add other commands in between and check their effects as well)
+#### Examples (try each command as a sorted list and check out the effect of each of them. Alternatively, you can add other commands in between and check out their effects as well)
 
 ```
 01. pwd
@@ -108,14 +110,14 @@ Where:
 Example:
 
 ```
-$remotehost> scp lab1_materials.tar.gz a731730@10.3.16.071:/home/a731730
+$remotehost> scp lab1_materials.tar.gz a731730@155.210.154.191:/home/a731730
 ```
-The above command copies the lab1_materials.tar.gz file to /home/a731730 in machine 10.3.16.071.
+The above command copies the lab1_materials.tar.gz file to /home/a731730 in machine 155.210.154.191.
 
-The following example, also launched in the remote host, works the other way around, copying a source file from the lab machine to the remote host (remember that "." refers to the current directory):
+The following example, also launched in the remote host, works the other way around. That is, copying a source file from the lab machine to the remote host (remember that "." refers to the current directory):
 
 ```
-$remotehost> scp a731730@10.3.16.071:/home/a731730/lab1_materials.tar.gz .
+$remotehost> scp a731730@155.210.154.191:/home/a731730/lab1_materials.tar.gz .
 ```
 
 In the case of Windows, applications like MobaXterm allow to securely transfer files from one location to another using the graphical interface.
@@ -238,6 +240,21 @@ The above behavior can be changed from the Shell with alternate forwarding optio
 09. cat < trash | wc
 10. rm trash trash2
 ```
+
+### Parameter passing in C++
+
+The main() routine of a C++ program can receive the following parameters: argc and argv.
+
+```
+int main (int argc, char *argv[])
+```
+
+The Shell initializes these variables and they can be used later on by the program. The argc parameter contains the number of words in the command line that launched the program, whereas argv is a matrix containing each word in each matrix row. For instance, for the following command line:
+
+```
+./myprogram hey you 6
+```
+The Shell sets argc=4, argv[0]="myprogram", argv[1]="hey", argv[2]="you", and argv[3]="6".
 
 ### Processes (information and removal)
 
