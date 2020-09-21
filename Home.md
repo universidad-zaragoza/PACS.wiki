@@ -1,4 +1,4 @@
-Welcome to the pacs wiki!
+Welcome to the PACS wiki!
 ### Laboratories
 * [Laboratory 1](Laboratory-1)
 * [Laboratory 2](Laboratory-2)
