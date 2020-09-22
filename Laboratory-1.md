@@ -2,13 +2,15 @@
 
 ## Goals of the Lab Session
 
-- Set up the working environment: perform a remote access to the lab machines and learn basic commands of the command line interpreter or Shell.
+- Set up the working environment.
+
+- Learn basic commands of the command line interpreter or Shell.
 
 - Learn what a compiler is and how to use it for a C++ sequential programming environment.
 
 - Learn what a debugger is and how to use it for a C++ sequential programming environment.
 
-- Code basic C++ programs, learn how to use the Eigen library, and evaluate performance.
+- Code basic C++ sequential programs, learn how to use the Eigen library, and evaluate performance.
 
 ## Lab Environment: Machine Names, Remote Access, and Terminal Sharing
 
@@ -56,7 +58,7 @@ In regard of text editors to code C++ programs in the lab machine, we can use ed
 
 Last but not least, a Shell terminal can be shared using the tmate command. To do so, type "tmate" in the lab machine's Shell. Below the terminal window, highlighted in yellow color, a very large token after an "ssh session" message should be displayed (for example: 7smk4PxIiMtgjrr8DL5DiLObb@am2.tmate.io). Then, the ssh session connection can be shared using the generated token ID with your mates so that they can access your terminal. That is, your mate lauches this command in the remote host: "ssh 7smk4PxIiMtgjrr8DL5DiLObb@am2.tmate.io" to start sharing a common Shell terminal.
 
-For the first lab, it is highly recommended to follow the steps below individually, and work in pairs using tmate for the C++ coding assignment in the last section.
+For the first lab, it is highly recommended to follow the steps below individually, and work in pairs using tmate for the C++ code assignment in the last section.
 
 ## A Brief Summary of the Shell
 
@@ -419,35 +421,39 @@ The command quit (q) allows to exit from the gdb environment.
 
 ## Programming Basics
 
-This section is organized in three parts: 1) program a basic code consisting of a matrix multiplication, 2) do the same as the previous part but using the Eigen C++ library, and 3) compare both solutions in terms of execution time running the time command already studied in theory lessons. This lab finishes upon completion of these three assignments and writing of a report to be submitted before **October, 15th** through Moodle. More details about what the report should contain can be found below.
+This section is organized in three parts: 1) program a basic code consisting of a matrix multiplication, 2) do the same as the previous part but using the Eigen C++ library, and 3) compare both solutions in terms of execution time. This lab finishes upon completion of these three assignments and writing of a report to be submitted before **October, 15th** through Moodle. More details about what the report should contain can be found below in the third part.
 
-### Matrix Multiplication
+### Standard Matrix Multiplication
 
-Matrix multiplication is a very common operation found in many vision, robotics, and machine learning algorithms. In addition, such an operation can be highly parallelized making use of GPU, FPGA, or other accelerator devices exploiting either CUDA or OpenCL programming models. For now, we are going to implement this operation in a CPU exploiting the C++ sequential programming model.
+Matrix multiplication is a very common operation found in many vision, robotics, and machine learning algorithms. In addition, such an operation can be highly parallelized making use of a GPU, an FPGA, or other accelerator devices exploiting either CUDA or OpenCL programming models. For now, we are going to implement this algorithm in a CPU exploiting the C++ sequential programming model.
 
-This assignment solicites to code variable sized NxN matrices to be multiplied. The figure below shows a diagram about how the matrix multiplication is performed.
+This assignment solicites to code variable sized NxN matrices to be multiplied. The figure below shows a diagram to refresh you about how the matrix multiplication is performed.
 
 TODO: figure to be inserted here
 
-Be sure that your matrix multiplication algorithm works by trying small matrix dimensions and debugging when necessary. Once the algorithm works, there is no need to print out the results of any computation. The data type of the matrices should be double and the elements can be prefixed at any value or randomly generated. Either static or dynamic memory allocations can be used, even tough the use of the latter is preferred to adjust the memory requirements at runtime.
+Be sure that your matrix multiplication algorithm works by trying small matrix dimensions and debugging when necessary. Once the algorithm works, there is no need to print out the results of any computation. The data type of the matrices should be **double** and the elements can be prefixed at any value or randomly generated. Either static or dynamic memory allocations can be used, even though the use of the latter is preferred to adjust the memory requirements at runtime.
 
 ### Eigen Library
 
-The next step is to code the same algorithm using the Eigen library. To do so, download the Eigen 3.3.7 package version from Moodle and unzip the contents in $HOME/PACS/lab1. The disk requirements of this library are just 13 MB. You can see this information by typing:
+The next part is to code the same algorithm using the Eigen library. To do so, download the Eigen 3.3.7 package version from Moodle and unzip the contents in $HOME/PACS/lab1. The disk requirements of this library are just 13 MB. You can see this information by typing:
 
 ```
 du -sh $HOME/PACS/lab1/eigen-3.3.7
 ```
 
-The downloaded library is a headers-only Eigen implementation, meaning that there is no need to compile any of the provided files, but just to refer to the directory where the Eigen library is to be found when compiling our program with the -I flag:
+The downloaded library is a headers-only Eigen implementation, meaning that there is no need to compile any of the provided files, but just refer to the directory where the Eigen library is to be found when compiling our program with the -I flag:
 
 ```
 g++ -I $HOME/PACS/lab1/eigen-3.7.7/ my_eigen_matmult.cpp -o my_eigen_matmult
 ```	
-[Here](http://eigen.tuxfamily.org/dox/index.html) you will find detailed information about how to use Eigen for matrix multiplication. Assume the same conditions about the generation of the element values and the memory allocation policy as in the previous assignment for a fair performance comparison in the next step.
+[Here](http://eigen.tuxfamily.org/dox/index.html) you will find detailed information about how to use Eigen for matrix multiplication. In contrast to the previous standard implementation, the Eigen-based version should occupy a fewer number of code lines. Assume the same conditions about the variable matrix sizes, generation of the element values, and the memory allocation policy as in the previous assignment for a fair performance comparison in the next part.
+
+Eigen uses by default the available vectorization of Intel processors to compute the solution. Figure out how such a vectorization can be deactivated from the source code to come up with two different versions of an Eigen matrix multiplication implementation: with and without vectorization.
 
 ### Performance Evaluation and Report
 
+The last part deals with the performance evaluation of the three matrix multiplication versions: i) standard, ii) Eigen with vectorization, and iii) Eigen without vectorization. The time command, already studied in theory lessons, can be used to obtain the execution times.
 
+The report should contain an **experimental evaluation, comparison, and discussion of the execution times of each version, reasonably varying the NxN matrix sizes** to come up with significant performance differences among the coded versions. The source code of the three versions will be submitted in separte files through the same Moodle resource, and should not be included within the report. There is no template for the report, but at least it should contain the names of each of you and not to be longer than **2 pages**.
 
 
