@@ -429,6 +429,7 @@ Matrix multiplication is a very common operation found in many vision, robotics,
 
 This assignment solicites to code variable sized NxN matrices to be multiplied. The figure below shows a diagram to refresh you about how the matrix multiplication is performed.
 
+![[figures/matmult.png]]
 
 ![matmult image](figures/matmult.png =100x20)
 
