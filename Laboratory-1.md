@@ -431,7 +431,11 @@ This assignment solicites to code variable sized NxN matrices to be multiplied. 
 
 [[figures/matmult.eps]]
 
+[[figures/matmult.png]]
+
 ![matmult image](figures/matmult.eps "Matrix Multiplication")
+
+![matmult image](figures/matmult.png "Matrix Multiplication")
 
 ![matmult image](/home/alvabre/PACS/pacs.wiki/figures/matmult.eps "Matrix Multiplication")
 
