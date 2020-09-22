@@ -429,15 +429,8 @@ Matrix multiplication is a very common operation found in many vision, robotics,
 
 This assignment solicites to code variable sized NxN matrices to be multiplied. The figure below shows a diagram to refresh you about how the matrix multiplication is performed.
 
-[[figures/matmult.eps]]
 
-[[figures/matmult.png]]
-
-![matmult image](figures/matmult.eps "Matrix Multiplication")
-
-![matmult image](figures/matmult.png "Matrix Multiplication")
-
-![matmult image](/home/alvabre/PACS/pacs.wiki/figures/matmult.eps "Matrix Multiplication")
+![matmult image](figures/matmult.png =100x20)
 
 Be sure that your matrix multiplication algorithm works by trying small matrix dimensions and debugging when necessary. Once the algorithm works, there is no need to print out the results of any computation. The data type of the matrices should be **double** and the elements can be prefixed at any value or randomly generated. Either static or dynamic memory allocations can be used, even though the use of the latter is preferred to adjust the memory requirements at runtime.
 
