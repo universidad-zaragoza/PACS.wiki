@@ -369,7 +369,7 @@ The following example sets a breakpoint at the start of the main function:
 This example sets a breakpoint at a specific line (6):
 
 ```
-$ (gdb) b 6
+$ (gdb) b 7
 ```
 
 This example lists all of the breakpoints:
@@ -378,7 +378,7 @@ This example lists all of the breakpoints:
 $ (gdb) info b
 ```
 
-This command deletes the breakpoint at line 6:
+This command deletes the breakpoint at line 7:
 
 ```
 $ (gdb) delete 2
