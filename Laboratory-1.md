@@ -32,7 +32,7 @@ Where:
 
 - `username` refers to the user identifier (character 'a' + NIP).
 
-- `\<machine IP\>` is the IP assigned to each of you (see the Laboratories section in Moodle).
+- `<machine IP>` is the IP assigned to each of you (see the Laboratories section in Moodle).
 
 Example:
 
@@ -110,8 +110,8 @@ $remotehost> scp <source file> username@<machine IP>:<destination file>
 ```
 Where:
 
-- `\<source file\>` refers to the source file to be transferred from the remote host.
-- `\<destination file\>` refers to the path where the source file is copied in the destination machine.
+- `<source file>` refers to the source file to be transferred from the remote host.
+- `<destination file>` refers to the path where the source file is copied in the destination machine.
 
 Example:
 
@@ -199,7 +199,7 @@ Synchronous execution (step by step):
 - **Shell waits for the execution to finish.**
 - Shell waits for a new command.
 
-#### Example
+#### Example (with -X specified in the ssh connection)
 
 ```
 gedit new.cpp
