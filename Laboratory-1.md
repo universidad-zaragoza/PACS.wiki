@@ -441,12 +441,13 @@ The next part is to code the same algorithm using the Eigen library. To do so, d
 du -sh $HOME/PACS/lab1/eigen-3.3.7
 ```
 
-The downloaded library is a headers-only Eigen implementation, meaning that there is no need to compile any of the provided files, but just refer to the directory where the Eigen library is to be found when compiling our program with the -I flag:
+The downloaded library is a headers-only Eigen implementation, meaning that the library compiles with the application, so just refer to the directory where the Eigen library is to be found when compiling our program with the -I flag:
 
 ```
-g++ -I $HOME/PACS/lab1/eigen-3.7.7/ my_eigen_matmult.cpp -o my_eigen_matmult
-```	
-[Here](http://eigen.tuxfamily.org/dox/index.html) you will find detailed information about how to use Eigen for matrix multiplication. In contrast to the previous standard implementation, the Eigen-based version should occupy a fewer number of code lines. Assume the same conditions about the variable matrix sizes, generation of the element values, and the memory allocation policy as in the previous assignment for a fair performance comparison in the next part.
+g++ -O2 -Wall -I $HOME/PACS/lab1/eigen-3.7.7/ my_eigen_matmult.cpp -o my_eigen_matmult
+```
+
+`-O2` sets the optimization level of the compilation, please find the meaning in the [gcc manual](https://gcc.gnu.org/onlinedocs/gcc/Optimize-Options.html). Also, [Here](http://eigen.tuxfamily.org/dox/index.html) you will find detailed information about how to use Eigen for matrix multiplication. In contrast to the previous standard implementation, the Eigen-based version should occupy a fewer number of code lines. Assume the same conditions about the variable matrix sizes, generation of the element values, and the memory allocation policy as in the previous assignment for a fair performance comparison in the next part.
 
 Eigen uses by default the available vectorization of Intel processors to compute the solution. Figure out how such a vectorization can be deactivated from the source code to come up with two different versions of an Eigen matrix multiplication implementation: with and without vectorization.
 
