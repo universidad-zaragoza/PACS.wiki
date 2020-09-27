@@ -10,7 +10,7 @@
 
 - Learn what a debugger is and how to use it for a C++ sequential programming environment.
 
-- Code basic C++ sequential programs, learn how to use the Eigen library, and evaluate performance.
+- Code basic C++ sequential programs, learn how to use a library, Eigen math library, and evaluate performance.
 
 ## Lab Environment: Machine Names, Remote Access, and Terminal Sharing
 
@@ -20,7 +20,7 @@ All the lab sessions will take place at labs 0.06 (A & B) and 1.02 on Tuesdays a
 
 - Lab 1.02 is equipped with 20 machines named from lab102-191 (IP: 155.210.154.191) to lab102-210 (IP: 155.210.154.210). Each machine has an Intel(R) Core(TM) i5-4570 processor @ 3.20 GHz (4 x86_64 cores) with 12288 MB RAM.
 
-The installed Operating System (OS) in every lab machine is a CentOS Linux 7.6.1810. A remote access to any of these machines requires a Secure Shell (SSH) application protocol client program. This client will establish a connection with a chosen lab machine and will give you access to it through a Shell session. In the case of Linux/UNIX operating systems (including MacOS), the ssh command is installed by default.
+The installed Operating System (OS) is CentOS Linux 7.6.1810 in every lab machine. A remote access to any of these machines requires a Secure Shell (SSH) application protocol client program. This client will establish a connection with a chosen lab machine and will give you access to it. In the case of Linux/UNIX operating systems (including MacOS), the ssh command is installed by default.
 
 From now on, your own machine will be referred to as the remote machine/host. Once a Shell terminal has been opened in the remote host, the following command can be used to launch a Shell in a lab machine:
 
@@ -58,7 +58,7 @@ In regard of text editors to code C++ programs in the lab machine, we can use ed
 
 Last but not least, a Shell terminal can be shared using the tmate command. To do so, type "tmate" in the lab machine's Shell. Below the terminal window, highlighted in yellow color, a very large token after an "ssh session" message should be displayed (for example: 7smk4PxIiMtgjrr8DL5DiLObb@am2.tmate.io). Then, the ssh session connection can be shared using the generated token ID with your mates so that they can access your terminal. That is, your mate lauches this command in the remote host: "ssh 7smk4PxIiMtgjrr8DL5DiLObb@am2.tmate.io" to start sharing a common Shell terminal.
 
-For the first lab, it is highly recommended to follow the steps below individually, and work in pairs using tmate for the C++ code assignment in the last section.
+For the first lab, it is highly recommended to follow the steps below individually, and work in pairs using tmate, or sharing the screen, for the C++ code assignment in the last section.
 
 ## A Brief Summary of the Shell
 
@@ -70,13 +70,13 @@ The next subsections summarize basic commands about the management of files, dir
 
 ### Files (Namespace)
 
-- Path of the current directory: pwd
-- Change current directory to dirname: cd dirname
-- Change to home directory: cd, cd $HOME
-- Change to root directory: cd /
-- Change to parent directory: cd ..
-- Change to current directory: cd .
-- Listing contents of a directory: ls dirname (empty dirname refers to the current directory)
+- Path of the current directory: `pwd`
+- Change current directory to dirname: `cd dirname`
+- Change to home directory: `cd`, `cd $HOME`
+- Change to root directory: `cd /`
+- Change to parent directory: `cd ..`
+- Change to current directory: `cd .`
+- Listing contents of a directory: `ls dirname` (empty dirname refers to the current directory)
 - Absolute and relative paths
 
 #### Examples (try each command as a sorted list and check out the effect of each of them. Alternatively, you can add other commands in between and check out their effects as well)
@@ -285,11 +285,11 @@ Finally, you are encouraged to check out these games from [OverTheWire](https://
 
 Compilation tools help the programmer in the process of generating the binary (machine code) corresponding to the program to be implemented. When we think of compilation tools we should not limit ourselves to the compiler alone. We must add to the list debuggers and program behavior analyzers (performance, code, memory, parallelism...). These tools help the programmer to obtain a correct, safe, and efficient binary.
 
-The compiler is a tool capable of translating a program written in high level (C, C ++, Java, Ada, Pascal...) to machine or binary code that can be executed on the target processor (x86, x64, SPARC V9...).
+The compiler is a tool capable of translating a program written in high level (C, C ++, Ada, Pascal...) to machine or binary code that can be executed on the target processor (x86, x64, SPARC V9...).
 
 Once the program of the application that we want to implement has been coded in a high-level language, we save it in a text file, which we will call a source file. The generation of a binary (executable file) from a source file in a high-level language requires two compilation phases: translation (transfer) and linking (link). In the first phase, the compiler analyzes the source file in high-level language and generates an equivalent program in native machine language of the processor architecture in which we want to execute the program. As a result, the translation phase generates an object file. To finish building a binary file of the complete program, all those functions and procedures that are used but whose implementation can be found in other object files (system library or user library) are required. In the linking phase, the objects (or a reference to them) containing the external functions and procedures (system or user) used by the original source are added.
 
-The programs that we write in C++ language must be stored in a simple text file whose extension will be ".cpp". The default extension of the object files will be ".o". In the lab machines, we have the g++ GNU compiler for programs written in C++ language. This tool does the compilation phases, translation and linking, in a joint or separate manner.
+The programs that we write in C++ language must be stored in a simple text file whose extension will be ".cpp". The default extension of the object files will be ".o". In the lab machines, we have the GNU g++ compiler for programs written in C++ language. This tool does the compilation phases, translation and linking, in a joint or separate manner.
 
 To perform only the translation, use the `–c` flag:
 
@@ -452,7 +452,7 @@ Eigen uses by default the available vectorization of Intel processors to compute
 
 ### Performance Evaluation and Report
 
-The last part deals with the performance evaluation of the three matrix multiplication versions: i) standard, ii) Eigen with vectorization, and iii) Eigen without vectorization. The time command, already studied in theory lessons, can be used to obtain the execution times.
+The last part deals with the performance evaluation of the three matrix multiplication versions: i) standard, ii) Eigen with vectorization (default in Eigen), and iii) [Eigen without vectorization](http://eigen.tuxfamily.org/index.php?title=FAQ#Vectorization). The `time` command, already studied in theory lessons, can be used to obtain the execution times.
 
 The report should contain an **experimental evaluation, comparison, and discussion of the execution times of each version, reasonably varying the NxN matrix sizes** to show significant performance differences among the coded versions. The source code of the three versions will be submitted in separte files through the same Moodle resource, and should not be included within the report. There is no template for the report, but it should contain the names of each of you and not to be longer than **2 pages**. Of course, just one member of the couple has to submit the report through Moodle.
 
