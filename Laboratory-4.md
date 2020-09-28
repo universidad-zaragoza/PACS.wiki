@@ -10,7 +10,8 @@ The objectives of the current laboratory sessión are the following:
   * Image rotation
 
 # Previous steps
-Before starting with the execices we will install the CImg Library. The CImg Library is a small and open-source C++ toolkit for image processing. We can download this library from: <http://cimg.eu/files/CImg_latest.zip>. You can also find more documentation and tutorials at <http://cimg.eu/>,
+Before starting with the execices, we will install the CImg Library. The CImg Library is a small and open-source C++ toolkit for image processing. We can download this library from: <http://cimg.eu/files/CImg_latest.zip>. You can also find more documentation and tutorials at <http://cimg.eu/>
+
 
 In order to use this library you should include the following code in your .cpp file:
 ```cpp
@@ -39,7 +40,7 @@ In order to compile you need the following order
 $prompt> g++ source.cpp -o executable -I[PATH_TO_CIMG] -lm -lpthread -lX11
 ```
 
-Next, we show a code that will load an image, dump some statistics about the loaded image and finally it acces to a given pixel. 
+Next, we show a code that will load an image, dump some statistics about the loaded image and finally it access to a given pixel. 
 ```cpp
 int main(){
   CImg<unsigned char> img("image.jpg");  // Load image file "image.jpg" at object img
@@ -59,8 +60,10 @@ int main(){
 }
 
 ```
-
+*Task.* Prepare a code that reads an image from a file, dumps image data into an array and prompts the value of a pixel in the screen. 
 
 # Fundamentals of OpenCL API
+Now, let's continue by 
+
 
 # Basic kernel programming
