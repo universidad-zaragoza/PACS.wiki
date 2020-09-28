@@ -75,4 +75,8 @@ int main(){
 **Task**. Write an OpenCL program that rotates an image.
 
 **Overall Taks**. Measure or elaborate the following metrics from the differnt tasks of *Basic Kernel Programming*.
-* 
+* Execution time of the overall program
+* Execution time of the kernel
+* Bandwidth to/from memory to/from kernel
+* Throughput of the kernel
+* Footprint of the program
