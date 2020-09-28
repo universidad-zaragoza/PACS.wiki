@@ -60,10 +60,16 @@ int main(){
 }
 
 ```
-*Task.* Prepare a code that reads an image from a file, dumps image data into an array and prompts the value of a pixel in the screen. 
+**Task**. Prepare a code that reads an image from a file, dumps image data into an array and prompts the value of a pixel in the screen. 
 
 # Fundamentals of OpenCL API
-Now, let's continue by 
+**Task**. Write a program that sets up the OpenCL envrionment: platform, context, device. Select one device and prompt the following information: number of compute units, preferred size of local work-item, cache size. 
 
+**Task**. Write an OpenCL program that computes the addition of two floating-point arrays, A and B, element by element into a new array C.
 
 # Basic kernel programming
+**Task**. Write an OpenCl program that mirror an image.
+
+**Task**. Write an OpenCL program that computes the histrogram of an image. It should be computed three histograms, one for each color channel ranging form 0-255.
+
+**Task**.  
