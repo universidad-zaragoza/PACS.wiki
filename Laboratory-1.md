@@ -448,7 +448,7 @@ $labmachine> g++ -O2 -Wall -I $HOME/PACS/lab1/eigen-3.7.7/ my_eigen_matmult.cpp 
 
 [Here](http://eigen.tuxfamily.org/dox/index.html) you will find detailed information about how to use Eigen for matrix multiplication. In contrast to the previous standard implementation, the Eigen-based version should occupy a fewer number of code lines. Assume the same conditions about the variable matrix sizes, generation of the element values, and the memory allocation policy as in the previous assignment for a fair performance comparison in the next part.
 
-Eigen uses by default the available vectorization of Intel processors to compute the solution. Figure out how such a vectorization can be deactivated from the source code to come up with two different versions of an Eigen matrix multiplication implementation: with and [without vectorization] (http://eigen.tuxfamily.org/index.php?title=FAQ#Vectorization).
+Eigen uses by default the available vectorization of Intel processors to compute the solution. Figure out how such a vectorization can be deactivated from the source code to come up with two different versions of an Eigen matrix multiplication implementation: with and [without vectorization](http://eigen.tuxfamily.org/index.php?title=FAQ#Vectorization).
 
 ### Performance Evaluation and Report
 
