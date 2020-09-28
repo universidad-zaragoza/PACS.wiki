@@ -64,7 +64,7 @@ For the first lab, it is highly recommended to follow the steps below individual
 
 A command line interpreter or Shell is a user interface that is navigated by typing commands at prompts (requests for input). Unlike a Graphical User Interface (GUI) OS, a Shell only uses a keyboard to navigate by entering commands and does not utilize a mouse for navigating. Although using a Shell requires to remember many different commands, it can be a valuable resource and should not be ignored. Using a Shell, you can perform almost all the same tasks that can be done with a GUI. However, many tasks can be performed quicker with powerful commands and can be easier to automate (through the execution of batch files or scripts) and do remotely.
 
-Extended information and usage for every command can be obtained by typing: `man \<command name\>`
+Extended information and usage for every command can be obtained by typing: `man <command name>`
 
 The next subsections summarize basic commands about the management of files, directories, synchronous/asynchronous execution, standard input/output (I/O), and processes. Unless otherwise stated, all the examples are to be run in the lab machine.
 
