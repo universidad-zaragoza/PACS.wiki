@@ -266,7 +266,7 @@ The Shell sets argc=4, argv[0]="myprogram" (i.e., the name of the program), argv
 
 - Information about processes: `ps`
 - Information about user processes: `ps –u <username>`
-- Extended information about user processes: `ps –lu username`
+- Extended information about user processes: `ps –lu <username>`
 - Remove/killing a process: `kill -9 <PID>`
 		
 #### Examples
