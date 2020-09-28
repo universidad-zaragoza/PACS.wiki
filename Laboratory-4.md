@@ -72,4 +72,7 @@ int main(){
 
 **Task**. Write an OpenCL program that computes the histrogram of an image. It should be computed three histograms, one for each color channel ranging form 0-255.
 
-**Task**.  
+**Task**. Write an OpenCL program that rotates an image.
+
+**Overall Taks**. Measure or elaborate the following metrics from the differnt tasks of *Basic Kernel Programming*.
+* 
