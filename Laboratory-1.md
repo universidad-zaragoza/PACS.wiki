@@ -136,10 +136,10 @@ $labmachine> tar -xzvf lab1_materials.tar.gz
 
 ### Directories (Create, Remove, Listing)
 
-- Creation of new directories (mkdir)
-- Removal of directories (rmdir)
-- Listing hidden files (ls –a)
-- Listing extended information (ls –l)
+- Creation of new directories: `mkdir`
+- Removal of directories: `rmdir`
+- Listing hidden files: `ls –a`
+- Listing extended information: `ls –l`
 
 #### Examples
 
@@ -161,11 +161,11 @@ $labmachine> tar -xzvf lab1_materials.tar.gz
 
 ### Files (Copy, Move, Listing Contents)
 	
-- Copying files (cp)
-- Moving/changing name of files (mv)
-- Removal of files (rm)
-- Listing contents of files (more, cat)
-- Editing files (vi, vim, emacs, gedit)
+- Copying files: `cp`
+- Moving/changing name of files: `mv`
+- Removal of files: `rm`
+- Listing contents of files: `more`, `cat`
+- Editing files: `vi`, `vim`, `emacs`, `gedit`
 
 #### Examples
 
