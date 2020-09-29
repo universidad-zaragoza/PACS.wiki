@@ -22,10 +22,10 @@ All the lab sessions will take place at labs 0.06 (A & B) and 1.02 on Tuesdays a
 
 The installed Operating System (OS) is CentOS Linux 7.6.1810 in every lab machine. A remote access to any of these machines requires a Secure Shell (SSH) application protocol client program. This client will establish a connection with a chosen lab machine and will give you access to it. In the case of Linux/UNIX operating systems (including MacOS), the ssh command is installed by default.
 
-From now on, your own machine will be referred to as the remote machine/host. Once a Shell terminal has been opened in the remote host, the following command can be used to launch a Shell in a lab machine:
+From now on, your own machine will be referred to as the local machine/host. Once a Shell terminal has been opened in the local host, the following command can be used to launch a Shell in a lab machine:
 
 ```
-$remotehost> ssh username@<machine IP>
+$localhost> ssh username@<machine IP>
 ```
 
 Where:
@@ -37,26 +37,26 @@ Where:
 Example:
 
 ```
-$remotehost> ssh a731730@155.210.154.191
+$localhost> ssh a731730@155.210.154.191
 ```
 
-**Important notice (1):** unless a [VPN connection to UNIZAR](https://sicuz.unizar.es/comunicaciones/vpn/conexi%C3%B3n-vpn-inicio) is configured in the remote host, the SSH access to the machines from lab 0.06 has to be done through another server, such as pilgor. To do so, simply establish an SSH connection to the machine pilgor (pilgor.cps.unizar.es), and once logged in, establish a second SSH connection to the lab machine.
+**Important notice (1):** unless a [VPN connection to UNIZAR](https://sicuz.unizar.es/comunicaciones/vpn/conexi%C3%B3n-vpn-inicio) is configured in the local host, the SSH access to the machines from lab 0.06 has to be done through another server, such as pilgor, acting as a gateway. To do so, simply establish an SSH connection to the machine pilgor (pilgor.cps.unizar.es), and once logged in, establish a second SSH connection to the lab machine.
 
 **Important notice (2):** for those who have used any lab machine (including hendrix) before and would like to change the access password, follow this [link](https://webdiis.unizar.es/cgi-bin/hendrix-pw). For those who have used any lab machine (including hendrix) before and do not remember the password, or simply have never used these services, follow this [link](https://webdiis.unizar.es/cgi-bin/hendrix-newpw) to set up a new password.
 
-In the case of using a Windows OS in your remote machine, the ssh command is not available by default. It is necessary to install additional software (e.g., puTTy or MobaXterm), which will establish a connection with the lab machine using the SSH protocol. Another option is to install a Linux/UNIX virtual machine (e.g., VirtualBox), start the virtual OS on top of the native Windows OS and make the SSH connection through the Shell as shown above. For Windows 10 users, Windows Subsystem for Linux (WSL) is another option to run a Linux terminal environment on a Windows OS. More details about how to configure WSL can be found [here](https://wiki.ubuntu.com/WSL).
+In the case of using a Windows OS in the local machine, the ssh command is not available by default. It is necessary to install additional software (e.g., puTTy or MobaXterm), which will establish a connection with the lab machine using the SSH protocol. Another option is to install a Linux/UNIX virtual machine (e.g., VirtualBox), start the virtual OS on top of the native Windows OS and make the SSH connection through the Shell as shown above. For Windows 10 users, Windows Subsystem for Linux (WSL) is another option to run a Linux terminal environment on a Windows OS. More details about how to configure WSL can be found [here](https://wiki.ubuntu.com/WSL).
 
-For those applications that use the window manager and we want to run in the lab machine, we must export/send the windows over the network from the lab machine to the remote host so that it can show them to us. If your remote host's OS is Linux/UNIX, just add the `–X` option to the ssh command as follows:
+For those applications that use the window manager and we want to run in the lab machine, we must export/send the windows over the network from the lab machine to the local host so that it can show them to us. If the local host's OS is Linux/UNIX, just add the `–X` option to the ssh command as follows:
 
 ```
-$remotehost> ssh -X username@<machine IP>
+$localhost> ssh -X username@<machine IP>
 ```
 
 In the case of using Windows + puTTy, it will be necessary to execute a program (e.g., Xming) that emulates the windows of the lab machine since the Windows and Linux/UNIX window managers are not compatible. More details about how to configure ssh and Xming in a Windows environment can be found in this [link](http://webdiis.unizar.es/asignaturas/PROG1/doc/anuncios/programar_en_hendrix_desde_casa.pdf) facilitated by the faculty of the Programming course, where the machine name hendrix-ssh.cps.unizar.es should be replaced by your assigned IP.
 
 In regard of text editors to code C++ programs in the lab machine, we can use editors such as vi or vim, which will allow us to write programs without the need for windows, or others such as emacs or gedit where we will work with windows and therefore it will be necessary to add the –X option to the ssh command. The decision of which text editor to use is entirely up to you.
 
-Last but not least, a Shell terminal can be shared using the tmate command. To do so, type "tmate" in the lab machine's Shell. Below the terminal window, highlighted in yellow color, a very large token after an "ssh session" message should be displayed (for example: 7smk4PxIiMtgjrr8DL5DiLObb@am2.tmate.io). Then, the ssh session connection can be shared using the generated token ID with your mates so that they can access your terminal. That is, your mate lauches this command in the remote host: "ssh 7smk4PxIiMtgjrr8DL5DiLObb@am2.tmate.io" to start sharing a common Shell terminal.
+Last but not least, a Shell terminal can be shared using the tmate command. To do so, type "tmate" in the lab machine's Shell. Below the terminal window, highlighted in yellow color, a very large token after an "ssh session" message should be displayed (for example: 7smk4PxIiMtgjrr8DL5DiLObb@am2.tmate.io). Then, the ssh session connection can be shared using the generated token ID with your mates so that they can access your terminal. That is, your mate lauches this command in the local host: "ssh 7smk4PxIiMtgjrr8DL5DiLObb@am2.tmate.io" to start sharing a common Shell terminal.
 
 For the first lab, it is highly recommended to follow the steps below individually, and work in pairs using tmate, or sharing the screen, for the C++ code assignment in the last section.
 
@@ -106,29 +106,29 @@ Commands #12 and #15 refer to the same directory. The difference lies in that th
 The secure copy (scp) command-line can be used to securely copying files and directories between two different locations. When copying data with scp, both the files and password are encrypted so that anyone snooping on the traffic does not get anything sensitive. The scp command syntax is as follows:
 
 ```
-$remotehost> scp <source file> username@<machine IP>:<destination file>
+$localhost> scp <source file> username@<machine IP>:<destination file>
 ```
 Where:
 
-- `<source file>` refers to the source file to be transferred from the remote host.
+- `<source file>` refers to the source file to be transferred from the local host.
 - `<destination file>` refers to the path where the source file is copied in the destination machine.
 
 Example:
 
 ```
-$remotehost> scp lab1_materials.tar.gz a731730@155.210.154.191:/home/a731730
+$localhost> scp lab1_materials.tar.gz a731730@155.210.154.191:/home/a731730
 ```
-The above command copies the lab1_materials.tar.gz file to /home/a731730 in machine 155.210.154.191.
+The above command copies the lab1_materials.tar.gz file to /home/a731730 in machine 155.210.154.191. This command should be run in a second Shell from the local host. Note that no previous ssh connection to the destination machine is required in the second Shell to copy the file with the scp command. Also, notice that the this command assumes that the user is located in the directory containing lab1_materials.tar.gz before lauching the command. Otherwise, the path to the compressed file should be included before the file name.
 
-The following example, also launched in the remote host, works the other way around. That is, copying a source file from the lab machine to the remote host (remember that "." refers to the current directory):
+The following example, also launched in the local host, works the other way around. That is, copying a source file from the lab machine to the local host (remember that "." refers to the current directory):
 
 ```
-$remotehost> scp a731730@155.210.154.191:/home/a731730/lab1_materials.tar.gz .
+$localhost> scp a731730@155.210.154.191:/home/a731730/lab1_materials.tar.gz .
 ```
 
-In the case of Windows, applications like MobaXterm allow to securely transfer files from one location to another using the graphical interface.
+In the case of Windows, applications like WinSCP or FileZilla allow to securely transfer files from one location to another using the graphical interface.
 
-**Download the lab1_materials.tar.gz file from either Moodle or the GitHub code tab to your remote host and copy it to your $HOME directory in the lab machine. Once copied, unzip the file using the command:**
+**Download the lab1_materials.tar.gz file from either Moodle or the GitHub code tab to the local host and copy it to your $HOME directory in the lab machine. Once copied, unzip the file using the command:**
 
 ```
 $labmachine> tar -xzvf lab1_materials.tar.gz
@@ -430,7 +430,7 @@ This assignment solicits to code variable sized NxN matrices to be multiplied. T
 
 <img src=figures/matmult.png width=300 height=150>
 
-Be sure that your matrix multiplication algorithm works by trying small matrix dimensions and debugging when necessary. Once the algorithm works, there is no need to print out the results of any computation. The data type of the matrices should be **double** and the elements should be prefixed at any value or randomly generated (prefixed here means that the program should not ask the user for standard input values). Either static or dynamic memory allocations can be used, although the use of the latter is preferred to adjust the memory requirements at runtime.
+Be sure that your matrix multiplication algorithm works by trying small matrix dimensions and debugging when necessary. Once the algorithm works, there is no need to print out the results of any computation. The data type of the matrices should be **double** and the elements should be prefixed at any value or randomly generated (prefixed here means that the program should not ask the user for values from the standard input). Either static or dynamic memory allocations can be used, although the use of the latter is preferred to adjust the memory requirements at runtime.
 
 ### Eigen Math Library
 
