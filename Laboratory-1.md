@@ -16,7 +16,7 @@
 
 All the lab sessions will take place at labs 0.06 (A & B) and 1.02 on Tuesdays and Thursdays, respectively. The access to the machines will be remote. Each lab consists of different groups of machines:
 
-- Lab 0.06 is equipped with 26 machines named from lab006-131 (IP: 10.3.17.131) to lab006-142 (IP: 10.3.17.142) and from lab006-171 (IP: 10.3.17.171) to lab006-183 (IP: 10.3.17.183). 25 of these machines have an Intel Core i3-6100 processor @ 3.70GHz (2 x86_64 cores) with 8192 MB RAM and the remaining one has an Intel Core i5-3470 processor @ 3.20GHz (4 x86_64 cores) with 3476 MB RAM.
+- Lab 0.06 is equipped with 26 machines named from lab006-131 (IP: 10.3.17.131) to lab006-142 (IP: 10.3.17.142) and from lab006-171 (IP: 10.3.17.171) to lab006-183 (IP: 10.3.17.183). 25 of these machines have an Intel Core i3-6100 processor @ 3.70 GHz (2 x86_64 cores) with 8192 MB RAM and the remaining one has an Intel Core i5-3470 processor @ 3.20 GHz (4 x86_64 cores) with 3476 MB RAM.
 
 - Lab 1.02 is equipped with 20 machines named from lab102-191 (IP: 155.210.154.191) to lab102-210 (IP: 155.210.154.210). Each machine has an Intel Core i5-4570 processor @ 3.20 GHz (4 x86_64 cores) with 12288 MB RAM.
 
