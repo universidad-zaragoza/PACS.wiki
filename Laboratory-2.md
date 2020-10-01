@@ -18,7 +18,7 @@ This section introduces different library functions that allow the user to manua
 
 ### gettimeofday()
 
-Contrary to the time command, the gettimeofday function from the “sys/time.h” library accurately measures the time it takes to execute certain operation or a piece of code of our program. This function theoretically offers a precision of microseconds (0.001 milliseconds). Its syntax is as follows:
+The gettimeofday function from the “sys/time.h” library accurately measures the time it takes to execute certain operation or a piece of code of our program. This function theoretically offers a precision of microseconds (0.001 milliseconds). Its syntax is as follows:
 
 ```
 int gettimeofday (struct timeval * tp, NULL);
