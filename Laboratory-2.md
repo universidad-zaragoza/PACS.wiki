@@ -18,12 +18,29 @@ This section introduces different library functions that allow the user to manua
 
 ### gettimeofday()
 
-The gettimeofday function from the “sys/time.h” library accurately measures the time it takes to execute certain operation or a piece of code of our program. This function theoretically offers a precision of microseconds (0.001 milliseconds). Its syntax is as follows:
+The gettimeofday function from the “sys/time.h” library accurately measures the time it takes to execute certain operation or a piece of code of a program. The function gets the system's clock time. Such a time value is expressed in elapsed seconds and microseconds since 00:00:00, January 1, 1970 (Unix Epoch). The gettimeofday function theoretically offers a precision of microseconds.
+
+
+Its syntax is as follows:
 
 ```
-int gettimeofday (struct timeval * tp, NULL);
+int gettimeofday (struct timeval * tp, struct timezone *tz);
 ```
+The first argument points to a timeval structure. The timeval structure is declared as follows in sys/time.h header file:
 
-Where `timeval` refers to a structure consisting of two fields: int tv_sec and int tv_usec, which indicate the elapsed seconds and microseconds, respectively, since January 1st, 1970.
+```
+struct timeval {
+  time_t tv_sec;   //used to register seconds
+  suseconds_t tv_usec;   //used to register microseconds
+}
+```
+The struct timeval structure represents a calendar time. The `tv_sec` filed refers to the number of seconds since the epoch, whereas the `tv_usec` are the additional microseconds after number of seconds calculation since the epoch.
 
+The second argument points to the timezone structure. It should normally be set to NULL because struct timezone is obsolete. This argument is for backwards compatibility only.
+
+Remember that you can always refer to the Linux manual for further details:
+
+```
+man gettimeofday
+```
 
