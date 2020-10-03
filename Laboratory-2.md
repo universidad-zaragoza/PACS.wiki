@@ -63,6 +63,8 @@ Remember that you can always refer to the Linux manual for further details:
 man gettimeofday
 ```
 
-#### Exercise 1: Separate your standard matrix multiplication code from the previous lab into two pieces and obtain the execution time of each part using gettimeofday functions. One piece should exclusively refer to the computation of the matrix multiplcation, and the other should contain everything else, including the matrix memory allocations and initializations. Compare the results with those from the time command. Finally, do the same with the Eigen-based version with vectorizations and compare results.
+#### Exercise 1: Separate your standard matrix multiplication code from the previous lab into two pieces and obtain the execution time of each part using gettimeofday functions. One piece should exclusively refer to the computation of the matrix multiplication, and the other should contain everything else, including the matrix memory allocations and initializations. Compare the results with those from the time command. Finally, do the same with the Eigen-based version with vectorizations and compare results.
 
 ### clock()
+
+
