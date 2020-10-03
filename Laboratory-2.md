@@ -12,14 +12,13 @@ Profiling is achieved by instrumenting either the program source code or its bin
 
 ## Instrumentation Profiling
 
-Manual code instrumentation is a technique that adds instructions to the target program to collect the required statistics. Instrumenting a program can cause performance changes, and may in some cases lead to inaccurate results. The effect will depend on what information is being collected and on the level of the reported timing details. In other words, the effect depends on the granularity of the instrumentation. For instance, adding code to count every procedure/routine call will probably have less effect than counting how many times each statement is obeyed.
+Manual code instrumentation is a technique that adds instructions to the target program to collect the required statistics. Instrumenting a program can cause performance changes, and may in some cases lead to inaccurate results. The effect will depend on what information is being collected and on the level of the reported timing details. In other words, the effect depends on the granularity of the instrumentation. For instance, adding code to count every procedure/routine call will probably have less side effects than counting how many times each statement is obeyed.
 
 This section introduces different library functions that allow the user to manually instrument the code, defining pieces of code or operations where performance (e.g., execution time) is measured separately for each piece of code or operation instead of for the whole program as we have seen so far with the time command.
 
 ### gettimeofday()
 
 The gettimeofday function from the “sys/time.h” library accurately measures the time it takes to execute certain operation or a piece of code of a program. The function gets the system's clock time. Such a time value is expressed in elapsed seconds and microseconds since 00:00:00, January 1st, 1970 (Unix Epoch). The gettimeofday function theoretically offers a precision of microseconds.
-
 
 Its syntax is as follows:
 
@@ -40,9 +39,30 @@ The second argument points to the timezone structure. It should normally be set 
 
 On success, gettimeofday() returns 0, for failure the function returns -1.
 
+####Example
+
+```
+#include <iostream>
+#include <sys/time.h>
+
+using namespace std;
+
+int main() {
+    struct timeval timestamp;
+    gettimeofday(&timestamp, NULL);
+    cout << "Seconds: " << timestamp.tv_sec << endl
+        << "Microseconds: " << timestamp.tv_usec << endl;
+    return 0;
+}
+```
+The above program displays to the standard output the elapsed number of seconds and the additional number of microseconds from January 1st, 1970.
+
 Remember that you can always refer to the Linux manual for further details:
 
 ```
 man gettimeofday
 ```
 
+####Exercise 1: Separate your standard matrix multiplication code from the previous lab into two pieces and obtain the execution time of each part using gettimeofday functions. One piece should exclusively refer to the computation of the matrix multiplcation, and the other should contain everything else, including the matrix memory allocations and initializations. Compare the results with those from the time command. Finally, do the same with the Eigen-based version with vectorizations and compare results.
+
+### clock()
