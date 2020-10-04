@@ -2,11 +2,13 @@
 
 Profiling is a form of dynamic program analysis that measures a variety of program statistics like the memory usage, the execution time, the usage of particular instructions, or the frequency and duration of function calls. Profiling serves two main purposes: i) understand program behavior and ii) aid program optimizations.
 
-Profiling is achieved by instrumenting either the program source code or its binary executable form using a code profiler tool. Profilers may use a number of different techniques, such as event-based, statistical, instrumented, and simulation methods. This lab covers instrumented and event-based profiling. 
+Profiling is achieved by instrumenting either the program source code or its binary executable form using a code profiler tool. Profilers may use a number of different techniques, such as event-based, statistical, instrumented, and simulation methods. This lab covers instrumented and event-based profiling.
+
+The assignment of this lab consists of a series of exercises spread across the lab description. The 
 
 ## Goals of the Lab Session
 
-- Learn instrumentation profiling techniques through the usage of library functions.
+- Learn instrumentation profiling techniques through the usage of library functions and commands.
 
 - Learn how to use an event-based profiler: the Linux perf performance analyzing tool.
 
@@ -14,7 +16,7 @@ Profiling is achieved by instrumenting either the program source code or its bin
 
 Manual code instrumentation is a technique that adds instructions to the target program to collect the required statistics. Instrumenting a program can cause performance changes, and may in some cases lead to inaccurate results. The effect will depend on what information is being collected and on the level of the reported timing details. In other words, the effect depends on the granularity of the instrumentation. For instance, adding code to count every procedure/routine call will probably have less side effects than counting how many times each statement is obeyed.
 
-This section introduces two different library functions, clock and gettimeofday, that allow the user to manually instrument the code in order to obtain the execution time. In the case of gettimeofday, we will define pieces of code where the execution time will be measured separately instead of for the whole program as we have seen so far with the time command.
+This section introduces two different library functions, `clock()` and `gettimeofday()`, that allow the user to manually instrument the code in order to obtain the execution time. In the case of gettimeofday, we will define pieces of code where the execution time will be measured separately instead of for the whole program as we have seen so far with the time command.
 
 ### clock()
 
@@ -48,7 +50,7 @@ int main() {
 
 The above example shows in the standard output the execution time of a program computing some math functions. To convert the execution time to seconds, it is necessary to divide the returned value by the macro `CLOCKS_PER_SEC`. Options `fixed` and `setprecision()` are used to adjust the precision of the returned value.
 
-#### Exercise 1: Measure the execution time of your standard matrix multiplication and Eigen-based with vectorization solutions from the previous lab. Try different N sizes, compare the results with those from the time command, and extract conclusions. In case of no completion of the assignment from lab1, the materials of this lab include two versions of the matrix multiplication that can be used for this purpose.
+#### Exercise 1: Measure the execution time of your standard matrix multiplication and Eigen-based with vectorization solutions from the previous lab. Try different N sizes, compare the results with those from the `time` command, and extract conclusions. In case of no completion of the assignment from lab1, the materials of this lab include two versions of the matrix multiplication that can be used for this purpose.
 
 ### gettimeofday()
 
@@ -96,7 +98,10 @@ Remember that you can always refer to the Linux manual for further details:
 man gettimeofday
 ```
 
-#### Exercise 2: Separate the standard matrix multiplication code from the previous exercise (including the call to `clock()`) into two pieces and obtain the execution time of each part using `gettimeofday()`. One piece should exclusively refer to the computation of the matrix multiplication and the `clock()` call. The other part should contain everything else, including the matrix memory allocations and initializations. Compare the results with those from `clock()` and the `time` command and extract conclusions. Finally, do the same with the Eigen-based version with vectorization and compare results.
+#### Exercise 2: Separate the standard matrix multiplication code from the previous exercise (including the call to `clock()`) into two pieces and obtain the execution time of each part using `gettimeofday()`. One piece should exclusively refer to the computation of the matrix multiplication and the `clock()` call. The other part should contain everything else, including the matrix memory allocations and initializations. Try different N size values, compare the results with those from `clock()` and the `time` command, and extract conclusions. Finally, do the same with the Eigen-based version with vectorization and compare results.
 
 ### strace command
+
+The `strace` command is a debugging tool to assist the programmer in the monitorization of system calls and signals of a specific program. This command is particularly helpful when the source code is not available and one would like to debug the execution of a program. More precisely, `strace` provides the user a system call execution sequence of a binary from start to end.
+
 
