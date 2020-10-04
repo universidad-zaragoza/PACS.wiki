@@ -106,4 +106,32 @@ man gettimeofday
 
 The `strace` command is a debugging tool to assist the programmer in the monitorization of system calls and signals of a specific program. This command is particularly helpful when the source code is not available and one would like to debug the execution of a program. More precisely, `strace` provides the user a system call execution sequence of a binary from start to end.
 
+The `strace` command can be used to trace the execution of any binary. The following example launches `strace` for the Linux `ls` command.
 
+```
+strace ls
+```
+
+The output lists the sequence of system calls as a consequence of running `ls`. Among these systems calls, `execve` at the beginning and `write` at the end can be lightlighted respectively as the system calls responsible to change the original process image (duplicated Shell) to the `ls` image and the writing of the current directory contents to the standard input.
+
+By default, `strace` displays all system calls for the given executable. To display only a specific system call, the `-e` option can be used as follows:
+
+```
+strace -e execve,write ls
+```
+
+The above command filters all the system calls but the `execve` and `write` system calls.
+
+To print the timestamp for each `strace` output line, use the option `-t` as shown below.
+
+```
+strace -t -e execve,write ls
+```
+
+Using option `-c`, the command provides a useful statistical report for the execution trace.
+
+```
+strace -c ls
+```
+
+The "calls" column indicates how many times a particular system call was executed. The "seconds" column states the amount of seconds running each type of system call. The "% time" indicates the percentage of the total system execution time dedicated to run a specific type of system call.
