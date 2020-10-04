@@ -18,27 +18,47 @@ This section introduces two different library functions, clock and gettimeofday,
 
 ### clock()
 
-The clock() function is defined in the "ctime" header file and returns the approximate execution time consumed by a program. Its syntax is as follows:
+The `clock()` function is defined in the `ctime` header file and returns the approximate execution time consumed by a program. Its syntax is as follows:
 
 ```
 clock_t clock();
 ```
-The function does not use any argument. On success, clock() returns the execution time of the program till now. On failure, it returns -1 casted to type clock_t.
+The function does not use any argument. On success, `clock()` returns the execution time of the program till now. On failure, it returns -1 casted to type `clock_t`.
 
 #### Example
 
 ```
+#include <iostream>
+#include <ctime>
+#include <cmath>
+#include <iomanip>
 
+using namespace std;
+
+int main() {
+    int i;
+    double v = 0;
+    clock_t time;
+    for (i=0; i<10000000; i++)
+        v += log(pow(i,7));
+    time = clock();
+    cout << "Seconds: " << fixed << setprecision(2)
+        << (float)time/CLOCKS_PER_SEC << endl;
 ```
+
+The above example shows in the standard output the execution time of a program computing some math functions. To convert the execution time to seconds, it is necessary to divide the returned value by the macro `CLOCKS_PER_SEC`. Options `fixed` and `setprecision()` are used to adjust the precision of the returned value.
+
+#### Exercise 1: Measure the execution time of your standard matrix multiplication and Eigen-based with vectorization solutions from the previous lab. Try different N sizes, compare the results with those from the time command, and extract conclusions. In case of no completion of the assignment from lab1, the materials of this lab include two versions of the matrix multiplication that can be used for this purpose.
 
 ### gettimeofday()
 
-The gettimeofday() function from the "sys/time.h" library accurately measures the time it takes to execute certain operation or a piece of code of a program. The function gets the system's clock time. Such a time value is expressed in elapsed seconds and microseconds since 00:00:00, January 1st, 1970 (Unix Epoch). The gettimeofday() function theoretically offers a precision of microseconds. Its syntax is as follows:
+The `gettimeofday()` function from the `sys/time.h` library accurately measures the time it takes to execute certain operation or a piece of code of a program. The function gets the system's clock time. Such a time value is expressed in elapsed seconds and microseconds since 00:00:00, January 1st, 1970 (Unix Epoch). The `gettimeofday()` function theoretically offers a precision of microseconds. Its syntax is as follows:
 
 ```
 int gettimeofday (struct timeval * tp, struct timezone *tz);
 ```
-The first argument points to a timeval structure. The timeval structure is declared as follows in sys/time.h header file:
+
+The first argument points to a timeval structure. The timeval structure is declared as follows in `sys/time.h` header file:
 
 ```
 struct timeval {
@@ -46,11 +66,11 @@ struct timeval {
   suseconds_t tv_usec;   //used to register microseconds
 }
 ```
-The struct timeval structure represents a calendar time. The `tv_sec` filed refers to the number of seconds since the epoch, whereas the `tv_usec` are the additional microseconds after number of seconds calculation since the epoch.
+The struct timeval structure represents a calendar time. The `tv_sec` field refers to the number of seconds since the epoch, whereas `tv_usec` are the additional microseconds after the number of seconds calculation since the epoch.
 
 The second argument points to the timezone structure. It should normally be set to NULL because struct timezone is obsolete. This argument is for backwards compatibility only.
 
-On success, gettimeofday() returns 0, for failure the function returns -1.
+On success, `gettimeofday()` returns 0, for failure the function returns -1.
 
 #### Example
 
@@ -76,7 +96,7 @@ Remember that you can always refer to the Linux manual for further details:
 man gettimeofday
 ```
 
-#### Exercise 2: Separate your standard matrix multiplication code from the previous lab into two pieces and obtain the execution time of each part using gettimeofday functions. One piece should exclusively refer to the computation of the matrix multiplication, and the other should contain everything else, including the matrix memory allocations and initializations. Compare the results with those from clock function and the time command and extract conclusions. Finally, do the same with the Eigen-based version with vectorization and compare results.
+#### Exercise 2: Separate the standard matrix multiplication code from the previous exercise (including the call to `clock()`) into two pieces and obtain the execution time of each part using `gettimeofday()`. One piece should exclusively refer to the computation of the matrix multiplication and the `clock()` call. The other part should contain everything else, including the matrix memory allocations and initializations. Compare the results with those from `clock()` and the `time` command and extract conclusions. Finally, do the same with the Eigen-based version with vectorization and compare results.
 
-
+### strace command
 
