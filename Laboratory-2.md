@@ -14,13 +14,26 @@ Profiling is achieved by instrumenting either the program source code or its bin
 
 Manual code instrumentation is a technique that adds instructions to the target program to collect the required statistics. Instrumenting a program can cause performance changes, and may in some cases lead to inaccurate results. The effect will depend on what information is being collected and on the level of the reported timing details. In other words, the effect depends on the granularity of the instrumentation. For instance, adding code to count every procedure/routine call will probably have less side effects than counting how many times each statement is obeyed.
 
-This section introduces different library functions that allow the user to manually instrument the code, defining pieces of code or operations where performance (e.g., execution time) is measured separately for each piece of code or operation instead of for the whole program as we have seen so far with the time command.
+This section introduces two different library functions, clock and gettimeofday, that allow the user to manually instrument the code in order to obtain the execution time. In the case of gettimeofday, we will define pieces of code where the execution time will be measured separately instead of for the whole program as we have seen so far with the time command.
+
+### clock()
+
+The clock() function is defined in the "ctime" header file and returns the approximate execution time consumed by a program. Its syntax is as follows:
+
+```
+clock_t clock();
+```
+The function does not use any argument. On success, clock() returns the execution time of the program till now. On failure, it returns -1 casted to type clock_t.
+
+#### Example
+
+```
+
+```
 
 ### gettimeofday()
 
-The gettimeofday function from the “sys/time.h” library accurately measures the time it takes to execute certain operation or a piece of code of a program. The function gets the system's clock time. Such a time value is expressed in elapsed seconds and microseconds since 00:00:00, January 1st, 1970 (Unix Epoch). The gettimeofday function theoretically offers a precision of microseconds.
-
-Its syntax is as follows:
+The gettimeofday() function from the "sys/time.h" library accurately measures the time it takes to execute certain operation or a piece of code of a program. The function gets the system's clock time. Such a time value is expressed in elapsed seconds and microseconds since 00:00:00, January 1st, 1970 (Unix Epoch). The gettimeofday() function theoretically offers a precision of microseconds. Its syntax is as follows:
 
 ```
 int gettimeofday (struct timeval * tp, struct timezone *tz);
@@ -63,8 +76,7 @@ Remember that you can always refer to the Linux manual for further details:
 man gettimeofday
 ```
 
-#### Exercise 1: Separate your standard matrix multiplication code from the previous lab into two pieces and obtain the execution time of each part using gettimeofday functions. One piece should exclusively refer to the computation of the matrix multiplication, and the other should contain everything else, including the matrix memory allocations and initializations. Compare the results with those from the time command. Finally, do the same with the Eigen-based version with vectorizations and compare results.
+#### Exercise 2: Separate your standard matrix multiplication code from the previous lab into two pieces and obtain the execution time of each part using gettimeofday functions. One piece should exclusively refer to the computation of the matrix multiplication, and the other should contain everything else, including the matrix memory allocations and initializations. Compare the results with those from clock function and the time command and extract conclusions. Finally, do the same with the Eigen-based version with vectorization and compare results.
 
-### clock()
 
 
