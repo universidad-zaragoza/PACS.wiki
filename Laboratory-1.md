@@ -454,6 +454,6 @@ Eigen uses by default the available vectorization of Intel processors to compute
 
 The last part deals with the performance evaluation of the three matrix multiplication versions: i) standard, ii) Eigen with vectorization (default in Eigen), and iii) Eigen without vectorization. The `time` command, already studied in theory lessons, can be used to obtain the execution times.
 
-The report should contain an **experimental evaluation, comparison, and discussion of the execution times of each version, reasonably varying the NxN matrix sizes** to show significant performance differences among the coded versions. The source code of the three versions will be submitted in separte files through the same Moodle resource, and should not be included within the report. There is no template for the report, but it should contain the names of each of you and not to be longer than **2 pages**. Of course, just one member of the couple has to submit the report through Moodle.
+The report should contain an **experimental evaluation, comparison, and discussion of the execution times of each version, reasonably varying the NxN matrix sizes** to show significant performance differences among the coded versions. The source code of the three versions will be submitted in separate files through the same Moodle resource, and should not be included within the report. There is no template for the report, but it should contain the names of each of you and not to be longer than **2 pages**. Of course, just one member of the couple has to submit the report through Moodle.
 
 
