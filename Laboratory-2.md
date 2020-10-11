@@ -4,7 +4,7 @@ Profiling is a form of dynamic program analysis that measures a variety of progr
 
 Profiling is achieved by instrumenting either the program source code or its binary executable form using a code profiler tool. Profilers may use a number of different techniques, such as event-based, statistical, instrumented, and simulation methods. This lab covers instrumented and event-based profiling.
 
-The assignment of this lab consists of a series of exercises spread across the lab description. A 2-page report summarizing the results and conclusions of the lab exercises should be submitted before **November, 2nd** through Moodle. The source code of the exercises 1 and 2 should be submitted in separate files through the same Moodle resource.
+The assignment of this lab consists of a series of exercises spread across the lab description. A 3-page report summarizing the results and conclusions of the lab exercises should be submitted before **November, 2nd** through Moodle. Only the source codes of the Exercise 2 should be submitted in separate files through the same Moodle resource.
 
 ## Goals of the Lab Session
 
@@ -52,7 +52,7 @@ int main() {
 
 The above example shows in the standard output the execution time of a piece of code computing some Fibonacci numbers. To convert the returned value to seconds, it is necessary to divide the returned value by the macro `CLOCKS_PER_SEC`. Options `fixed` and `setprecision()` are used to adjust the precision of the returned value.
 
-#### Exercise 1: Measure the execution time of your standard matrix multiplication and Eigen-based with vectorization programs from the previous lab, including the memory allocations, matrix element initializations, and the actual matrix multiplication. Try different N sizes, compare the results with those from the `time` command, and extract conclusions. In case of no completion of the assignment from lab1, the materials of this lab include two versions of the matrix multiplication that can be used for this purpose.
+#### Exercise 1: Measure the execution time of your standard matrix multiplication and Eigen-based with vectorization programs from the previous lab, including the memory allocations, matrix element initializations, and the actual matrix multiplication. Try different N sizes, compare the results with those from the `time` command, and extract conclusions. For a fair and meaningful comparison, run the instrumented program and `time` as a single command line. In case of no completion of the assignment from lab1, the materials of this lab include two versions of the matrix multiplication that can be used for this purpose.
 
 ### gettimeofday()
 
@@ -112,7 +112,7 @@ The `strace` command can be used to trace the execution of any binary. The follo
 strace ls
 ```
 
-The output lists the sequence of system calls as a consequence of running `ls`. Among these systems calls, `execve` at the beginning and `write` at the end can be lightlighted respectively as the system calls responsible to change the original process image (duplicated Shell) to the `ls` image and the writing of the current directory contents to the standard input.
+The output lists the sequence of system calls as a consequence of running `ls`. Among these systems calls, `execve` at the beginning and `write` at the end can be lightlighted respectively as the system calls responsible to change the original process image (duplicated Shell) to the `ls` image and the writing of the current directory contents to the standard output.
 
 By default, `strace` displays all system calls for the given executable. To display only a specific system call, the `-e` option can be used as follows:
 
@@ -134,4 +134,8 @@ Using option `-c`, the command provides a useful statistical report for the exec
 strace -c ls
 ```
 
-The "calls" column indicates how many times a particular system call was executed. The "seconds" column states the amount of seconds running each type of system call. The "% time" indicates the percentage of the total system execution time dedicated to run a specific type of system call.
+The "calls" column indicates how many times a particular system call was executed. The "seconds" column states the accumulated amount of seconds running each type of system call. The "% time" indicates the percentage of the total system execution time dedicated to run a specific type of system call.
+
+#### Exercise 3: Run the `strace` command with the `-c` option for both the instrumented standard matrix multiplication and the Eigen-based programs with the `clock()` and `gettimeofday()` functions. That is, four different runs of the `strace` command are requested: i) standard matmult + clock, ii) standard matmult + gettimeofday, iii) Eigen + clock, and iv) Eigen + gettimeofday. Dump the four outputs to the report, perform cross-comparisons among the runs stating the main differences, and reason about such differences.
+
+## Event-based Profiling
