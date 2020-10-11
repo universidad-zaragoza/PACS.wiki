@@ -25,7 +25,7 @@ The `clock()` function is defined in the `ctime` header file and returns the app
 ```
 clock_t clock();
 ```
-The function does not use any argument. On success, `clock()` returns the execution time of the program until now. On failure, it returns -1 casted to type `clock_t`. The value returned is expressed in clock ticks, which are units of time of a constant but system-specific length. The epoch used as reference by clock varies between systems, but it is related to the program execution (generally its launch). To calculate the actual processing time of a program, the value returned by clock shall be compared to a value returned by a previous call to the same function.
+The function does not use any argument. On success, `clock()` returns the execution time of the program until now. On failure, it returns -1 casted to type `clock_t`. The value returned is expressed in clock ticks, which are units of time of a constant but system-specific length. The epoch used as reference by `clock()` varies between systems, but it is related to the program execution (generally its launch). To calculate the actual processing time of a program, the value returned by `clock()` shall be compared to a value returned by a previous call to the same function.
 
 #### Example
 
@@ -52,7 +52,7 @@ int main() {
 
 The above example shows in the standard output the execution time of a piece of code computing some Fibonacci numbers. To convert the returned value to seconds, it is necessary to divide the returned value by the macro `CLOCKS_PER_SEC`. Options `fixed` and `setprecision()` are used to adjust the precision of the returned value.
 
-#### Exercise 1: Measure the execution time of your standard matrix multiplication and Eigen-based with vectorization solutions from the previous lab, including the memory allocations, matrix element initializations, and the actual matrix multiplication. Try different N sizes, compare the results with those from the `time` command, and extract conclusions. In case of no completion of the assignment from lab1, the materials of this lab include two versions of the matrix multiplication that can be used for this purpose.
+#### Exercise 1: Measure the execution time of your standard matrix multiplication and Eigen-based with vectorization programs from the previous lab, including the memory allocations, matrix element initializations, and the actual matrix multiplication. Try different N sizes, compare the results with those from the `time` command, and extract conclusions. In case of no completion of the assignment from lab1, the materials of this lab include two versions of the matrix multiplication that can be used for this purpose.
 
 ### gettimeofday()
 
