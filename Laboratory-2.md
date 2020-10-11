@@ -100,7 +100,7 @@ Remember that you can always refer to the Linux manual for further details:
 man gettimeofday
 ```
 
-#### Exercise 2: Separate the standard matrix multiplication code from the previous exercise (including the call to `clock()`) into two pieces and obtain the execution time of each part using `gettimeofday()`. One piece should exclusively refer to the computation of the matrix multiplication and the `clock()` call. The other part should contain everything else, including the matrix memory allocations and initializations. Try different N size values, compare the results with those from `clock()` and the `time` command, and extract conclusions. Finally, do the same with the Eigen-based version with vectorization and compare results.
+#### Exercise 2: Separate the clean standard matrix multiplication code from lab 1 (without the `clock()` calls from the previous exercise) into two pieces and obtain the execution time of each part using `gettimeofday()`. One piece should exclusively refer to the computation of the matrix multiplication. The other part should contain everything else, including the matrix declarations, memory allocations, and initializations. Try different N size values, compare the results with those the `time` command, and extract conclusions. Finally, do the same with the clean Eigen-based version with vectorization and compare results.
 
 ### strace command
 
