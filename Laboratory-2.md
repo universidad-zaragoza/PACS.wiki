@@ -50,7 +50,7 @@ int main() {
         << ((float)time)/CLOCKS_PER_SEC << endl;
 ```
 
-The above example shows in the standard output the execution time of a piece of code computing some Fibonacci numbers. To convert the returned value to seconds, it is necessary to divide the returned value by the macro `CLOCKS_PER_SEC`. Options `fixed` and `setprecision()` are used to adjust the precision of the returned value.
+The above example, `fibonacci.cpp`, shows in the standard output the execution time of a program computing some Fibonacci numbers. To convert the returned value to seconds, it is necessary to divide the returned value by the macro `CLOCKS_PER_SEC`. Options `fixed` and `setprecision()` are used to adjust the precision of the returned value.
 
 #### Exercise 1: Measure the execution time of your standard matrix multiplication and Eigen-based with vectorization programs from the previous lab, including the memory allocations, matrix element initializations, and the actual matrix multiplication. Try different N sizes, compare the results with those from the `time` command, and extract conclusions. For a fair and meaningful comparison, run the instrumented program and `time` as a single command line. In case of no completion of the assignment from lab1, the materials of this lab include two versions of the matrix multiplication that can be used for this purpose.
 
@@ -140,7 +140,7 @@ The "calls" column indicates how many times a particular system call was execute
 
 ## Event-based Profiling
 
-Event-based profiling uses hardware performance event counters to measure a number of specific kinds of events that occur during the execution of a program. Examples of events include processor clock cycles, retired instructions, data cache hits, or data cache misses. The specific events to be measured are determined by the profile configuration that is used to set up data collection. This section introduces `perf`, a command-line profiling tool that provides access to the Performance Monitoring Unit in a CPU, and thus allows the user to have a close look at the behavior of the hardware and its associated events. The available events are processor implementation specific. In addition, `perf` can also monitor software events through pure-kernel counters, such as context-switches or minor-faults, and create reports out of the data that is collected.
+Event-based profiling uses hardware performance event counters to measure a number of specific kinds of events that occur during the execution of a program. Examples of events include processor clock cycles, retired instructions, data cache hits, or data cache misses. The specific events to be measured are determined by the profile configuration that is used to set up data collection. This section introduces `perf`, a command-line profiling tool for Linux that provides access to the Performance Monitoring Unit (PMU) in a CPU, and thus allows the user to have a close look at the behavior of the hardware and its associated events. The available events are processor implementation specific. In addition, `perf` can also monitor software events through pure-kernel counters, such as context-switches or minor-faults, and create reports out of the data that is collected.
 
 To obtain a full list of the supported events, type:
 
@@ -150,3 +150,20 @@ perf list
 
 Press ENTER to scroll down in the list of events and `q` to exit from that list.
 
+To filter the list just showing a list of events available in a specific category, use `perf list` followed by the category name: `hw`, `sw`, `cache`, `pmu`, etcetera. For instance, `perf list sw` displays the list of software pre-defined events in Linux.
+
+With the `stat` option, `perf` runs a command and collects some performance statistics during the execution of such a command. For example:
+
+```
+perf stat ./fibonacci
+```
+
+Some of the displayed stats indicate the following:
+
+* `task-clock (msec)`: the amount of time that the command execution spent in the CPU (in milliseconds).
+* `seconds time elapsed`: refers to the overall execution time of the command. Dividing the previous stat with the current stat gives the percentage of utilized CPU.
+* `context-switches`: this stat (also known as process switches) indicates the number of times the CPUs were switched from one process (or thread) to another.
+* `cycles`: the total number of CPU cycles that are consumed.
+* `instructions`: the total number of CPU instructions that are executed.
+* `branches`: the total number of instruction branches encountered while executing the program. This is the CPU-level representation of decision points and loops in the code. The more branches, the lower the performance.
+* `branch-misses`: To compensate for the above performance penalties, modern CPUs attempt to predict the flow the code will take. This stat indicates the number of branch misses and the percentage with respect to the overall number of branches.
