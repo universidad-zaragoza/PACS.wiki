@@ -142,7 +142,7 @@ The "calls" column indicates how many times a particular system call was execute
 
 Event-based profiling uses hardware performance event counters to measure a number of specific kinds of events that occur during the execution of a program. Examples of events include processor clock cycles, retired instructions, data cache hits, or data cache misses. The specific events to be measured are determined by the profile configuration that is used to set up data collection. This section introduces `perf`, a command-line profiling tool that provides access to the Performance Monitoring Unit in a CPU, and thus allows the user to have a close look at the behavior of the hardware and its associated events. The available events are processor implementation specific. In addition, `perf` can also monitor software events through pure-kernel counters, such as context-switches or minor-faults, and create reports out of the data that is collected.
 
-To obtain a list of the supported events, type:
+To obtain a full list of the supported events, type:
 
 ```
 perf list
