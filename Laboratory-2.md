@@ -97,7 +97,7 @@ The above program displays to the standard output the elapsed number of seconds 
 Remember that you can always refer to the Linux manual for further details:
 
 ```
-man gettimeofday
+$labmachine> man gettimeofday
 ```
 
 #### Exercise 2: Separate the clean standard matrix multiplication code from lab 1 (without the `clock()` calls from the previous exercise) into two pieces and obtain the execution time of each part using `gettimeofday()`. One piece should exclusively refer to the computation of the matrix multiplication. The other part should contain everything else, including the matrix declarations, memory allocations, and initializations. Try different N size values, compare the results with those from the `time` command, and extract conclusions. Finally, do the same with the clean Eigen-based version with vectorization and compare results.
@@ -109,7 +109,7 @@ The `strace` command is a debugging tool to assist the programmer in the monitor
 The `strace` command can be used to trace the execution of any binary. The following example launches `strace` for the Linux `ls` command.
 
 ```
-strace ls
+$labmachine> strace ls
 ```
 
 The output lists the sequence of system calls as a consequence of running `ls`. Among these systems calls, `execve` at the beginning and `write` at the end can be lightlighted respectively as the system calls responsible to change the original process image (duplicated Shell) to the `ls` image and the writing of the current directory contents to the standard output.
@@ -117,7 +117,7 @@ The output lists the sequence of system calls as a consequence of running `ls`. 
 By default, `strace` displays all system calls for the given executable. To display only a specific system call, the `-e` option can be used as follows:
 
 ```
-strace -e execve,write ls
+$labmachine> strace -e execve,write ls
 ```
 
 The above command filters all the system calls but the `execve` and `write` system calls.
@@ -125,13 +125,13 @@ The above command filters all the system calls but the `execve` and `write` syst
 To print the timestamp for each `strace` output line, use the option `-t` as shown below.
 
 ```
-strace -t -e execve,write ls
+$labmachine> strace -t -e execve,write ls
 ```
 
 Using option `-c`, the command provides a useful statistical report for the execution trace.
 
 ```
-strace -c ls
+$labmachine> strace -c ls
 ```
 
 The "calls" column indicates how many times a particular system call was executed. The "seconds" column states the accumulated amount of seconds running each type of system call. The "% time" indicates the percentage of the total system execution time dedicated to run a specific type of system call.
@@ -145,7 +145,7 @@ Event-based profiling uses hardware performance event counters to measure a numb
 To obtain a full list of the supported events, type:
 
 ```
-perf list
+$labmachine> perf list
 ```
 
 Press ENTER to scroll down in the list of events and `q` to exit from that list.
@@ -155,15 +155,15 @@ To filter the list just showing a list of events available in a specific categor
 With the `stat` option, `perf` runs a command and collects some performance statistics during the execution of such a command. For example:
 
 ```
-perf stat ./fibonacci
+$labmachine> perf stat ./fibonacci
 ```
 
 Some of the displayed stats indicate the following:
 
 * `task-clock (msec)`: the amount of time that the command execution spent in the CPU (in milliseconds).
-* `seconds time elapsed`: refers to the overall execution time of the command. Dividing the previous stat with the current stat gives the percentage of utilized CPU.
 * `context-switches`: this stat (also known as process switches) indicates the number of times the CPUs were switched from one process (or thread) to another.
 * `cycles`: the total number of CPU cycles that are consumed.
 * `instructions`: the total number of CPU instructions that are executed.
 * `branches`: the total number of instruction branches encountered while executing the program. This is the CPU-level representation of decision points and loops in the code. The more branches, the lower the performance.
 * `branch-misses`: To compensate for the above performance penalties, modern CPUs attempt to predict the flow the code will take. This stat indicates the number of branch misses and the percentage with respect to the overall number of branches.
+* `seconds time elapsed`: refers to the overall execution time of the command. Dividing the first stat with the current stat gives the percentage of utilized CPU.
