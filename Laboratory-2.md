@@ -139,3 +139,14 @@ The "calls" column indicates how many times a particular system call was execute
 #### Exercise 3: Run the `strace` command with the `-c` option for both the instrumented standard matrix multiplication and the Eigen-based programs with the `clock()` and `gettimeofday()` functions. That is, four different runs of the `strace` command are requested: i) standard matmult + clock, ii) standard matmult + gettimeofday, iii) Eigen + clock, and iv) Eigen + gettimeofday. Dump the four outputs to the report, perform cross-comparisons among the runs stating the main differences, and reason about such differences.
 
 ## Event-based Profiling
+
+Event-based profiling uses hardware performance event counters to measure a number of specific kinds of events that occur during the execution of a program. Examples of events include processor clock cycles, retired instructions, data cache hits, or data cache misses. The specific events to be measured are determined by the profile configuration that is used to set up data collection. This section introduces `perf`, a command-line profiling tool that provides access to the Performance Monitoring Unit in a CPU, and thus allows the user to have a close look at the behavior of the hardware and its associated events. The available events are processor implementation specific. In addition, `perf` can also monitor software events through pure-kernel counters, such as context-switches or minor-faults, and create reports out of the data that is collected.
+
+To obtain a list of the supported events, type:
+
+```
+perf list
+```
+
+Press ENTER to scroll down in the list of events and `q` to exit from that list.
+
