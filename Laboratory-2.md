@@ -4,7 +4,7 @@ Profiling is a form of dynamic program analysis that measures a variety of progr
 
 Profiling is achieved by instrumenting either the program source code or its binary executable form using a code profiler tool. Profilers may use a number of different techniques, such as event-based, statistical, instrumented, and simulation methods. This lab covers instrumented and event-based profiling.
 
-The assignment of this lab consists of a series of exercises spread across the lab description. A 3-page report summarizing the results and conclusions of the lab exercises should be submitted before **November, 2nd** through Moodle. Only the source codes of the Exercise 2 should be submitted in separate files through the same Moodle resource.
+The assignment of this lab consists of four exercises spread across the lab description. A 4-page (at most) report summarizing the results and conclusions of the lab exercises should be submitted before **November, 2nd** through Moodle. Only the source codes of the Exercise 2 should be submitted in separate files through the same Moodle resource.
 
 ## Goals of the Lab Session
 
@@ -52,7 +52,7 @@ int main() {
 
 The above example, `fibonacci.cpp`, shows in the standard output the execution time of a program computing some Fibonacci numbers. To convert the returned value to seconds, it is necessary to divide the returned value by the macro `CLOCKS_PER_SEC`. Options `fixed` and `setprecision()` are used to adjust the precision of the returned value.
 
-#### Exercise 1: Measure the execution time of your standard matrix multiplication and Eigen-based with vectorization programs from the previous lab, including the memory allocations, matrix element initializations, and the actual matrix multiplication. Try different N sizes, compare the results with those from the `time` command, and extract conclusions. For a fair and meaningful comparison, run the instrumented program and `time` as a single command line. In case of no completion of the assignment from lab1, the materials of this lab include two versions of the matrix multiplication that can be used for this purpose.
+#### Exercise 1: Measure the execution time of both your standard matrix multiplication and Eigen-based (only with vectorization) programs from the previous lab, including the memory allocations, matrix element initializations, and the actual matrix multiplication. Try different N sizes, compare the results with those from the `time` command, and extract conclusions. For a fair and meaningful comparison, run the instrumented program and `time` as a single command line. In case of no completion of the assignment from lab1, the materials of this lab include two versions of the matrix multiplication that can be used for this purpose.
 
 ### gettimeofday()
 
@@ -100,7 +100,7 @@ Remember that you can always refer to the Linux manual for further details:
 $labmachine> man gettimeofday
 ```
 
-#### Exercise 2: Separate the clean standard matrix multiplication code from lab 1 (without the `clock()` calls from the previous exercise) into two pieces and obtain the execution time of each part using `gettimeofday()`. One piece should exclusively refer to the computation of the matrix multiplication. The other part should contain everything else, including the matrix declarations, memory allocations, and initializations. Try different N size values, compare the results with those from the `time` command, and extract conclusions. Finally, do the same with the clean Eigen-based version with vectorization and compare results.
+#### Exercise 2: Separate the clean standard matrix multiplication code from lab 1 (without the `clock()` calls from the previous exercise) into two pieces and obtain the execution time of each part using `gettimeofday()`. One piece of code should exclusively refer to the computation of the matrix multiplication. The other part should contain everything else, including the matrix declarations, memory allocations, and initializations. Try different N size values, compare the results with those from the `time` command, and extract conclusions. Finally, do the same with the clean Eigen-based version with vectorization and compare results.
 
 ### strace command
 
@@ -136,7 +136,7 @@ $labmachine> strace -c ls
 
 The "calls" column indicates how many times a particular system call was executed. The "seconds" column states the accumulated amount of seconds running each type of system call. The "% time" indicates the percentage of the total system execution time dedicated to run a specific type of system call.
 
-#### Exercise 3: Run the `strace` command with the `-c` option for both the instrumented standard matrix multiplication and the Eigen-based programs with the `clock()` and `gettimeofday()` functions. That is, four different runs of the `strace` command are requested: i) standard matmult + clock, ii) standard matmult + gettimeofday, iii) Eigen + clock, and iv) Eigen + gettimeofday. Dump the four outputs to the report, perform cross-comparisons among the runs stating the main differences, and reason about such differences.
+#### Exercise 3: Run the `strace` command with the `-c` option for both the instrumented standard matrix multiplication and the Eigen-based (with vectorization) programs with the `clock()` and `gettimeofday()` functions. That is, four different runs of the `strace` command are requested: i) standard matmult + clock, ii) standard matmult + gettimeofday, iii) Eigen + clock, and iv) Eigen + gettimeofday. Dump the four outputs to the report, perform cross-comparisons among the runs stating the main differences, and reason about such differences.
 
 ## Event-based Profiling
 
@@ -152,7 +152,7 @@ Press ENTER to scroll down in the list of events and `q` to exit from that list.
 
 To filter the list just showing a list of events available in a specific category, use `perf list` followed by the category name: `hw`, `sw`, `cache`, `pmu`, etcetera. For instance, `perf list sw` displays the list of software pre-defined events in Linux.
 
-With the `stat` option, `perf` runs a command and collects some performance statistics during the execution of such a command. For example:
+With the `stat` option and no particular events specified in the command line, `perf` runs a command and collects by default some common performance statistics during the execution of such a command, which would be enough for our purpose. For example:
 
 ```
 $labmachine> perf stat ./fibonacci
@@ -167,3 +167,22 @@ Some of the displayed stats indicate the following:
 * `branches`: the total number of instruction branches encountered while executing the program. This is the CPU-level representation of decision points and loops in the code. The more branches, the lower the performance.
 * `branch-misses`: To compensate for the above performance penalties, modern CPUs attempt to predict the flow the code will take. This stat indicates the number of branch misses and the percentage with respect to the overall number of branches.
 * `seconds time elapsed`: refers to the overall execution time of the command. Dividing the first stat with the current stat gives the percentage of utilized CPU.
+
+Note that other metrics like the operating frequency (in GHz) or the instructions per cycle (IPC) can be derived from the previous stats.
+
+The `-e` option can be used to collect just specific events, which are separated with no space:
+
+```
+$labmachine> perf stat -e cycles,instructions ./fibonacci
+```
+
+The above example just shows the cycles and instructions after the `fibonacci` run.
+
+It is also possible to use `perf stat` to run the same test workload multiple times and get for each count, the standard deviation from the mean. To do so, use the `-r` option as follows:
+
+```
+$labmachine> perf stat -r 5 ./fibonacci
+```
+
+In the previous example, `fibonacci` is run 5 times and the mean count for each event, along with a ratio of std-dev/mean is printed.
+
