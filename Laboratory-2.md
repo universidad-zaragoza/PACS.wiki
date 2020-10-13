@@ -136,7 +136,7 @@ $labmachine> strace -c ls
 
 The "calls" column indicates how many times a particular system call was executed. The "seconds" column states the accumulated amount of seconds running each type of system call. The "% time" indicates the percentage of the total system execution time dedicated to run a specific type of system call.
 
-#### Exercise 3: Run the `strace` command with the `-c` option for both the instrumented standard matrix multiplication and the Eigen-based (with vectorization) programs with the `clock()` and `gettimeofday()` functions. That is, four different runs of the `strace` command are requested: i) standard matmult + clock, ii) standard matmult + gettimeofday, iii) Eigen + clock, and iv) Eigen + gettimeofday. Dump the four outputs to the report, perform cross-comparisons among the runs stating the main differences, and reason about such differences.
+#### Exercise 3: For a sufficiently large N size value, run the `strace` command with the `-c` option for both the instrumented standard matrix multiplication and the Eigen-based (with vectorization) programs with the `clock()` and `gettimeofday()` functions. That is, four different runs of the `strace` command are requested: i) standard matmult + clock, ii) standard matmult + gettimeofday, iii) Eigen + clock, and iv) Eigen + gettimeofday. Dump the four outputs to the report, perform cross-comparisons among the runs stating the main differences, and reason about such differences.
 
 ## Event-based Profiling
 
@@ -186,3 +186,4 @@ $labmachine> perf stat -r 5 ./fibonacci
 
 In the previous example, `fibonacci` is run 5 times and the mean count for each event, along with a ratio of std-dev/mean is printed.
 
+#### Exercise 4: Similarly to the previous exercise, for a sufficiently large N size value, run the `perf` profiler for four different runs: i) standard matmult + clock, ii) standard matmult + gettimeofday, iii) Eigen + clock, and iv) Eigen + gettimeofday. Dump the mentioned statistics to the report, perform cross-comparisons among the runs stating the main differences, and reason about such differences.
