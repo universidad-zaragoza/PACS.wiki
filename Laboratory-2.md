@@ -158,14 +158,16 @@ With the `stat` option and no particular events specified in the command line, `
 $labmachine> perf stat ./fibonacci
 ```
 
-Some of the displayed stats indicate the following:
+The displayed stats indicate the following:
 
 * `task-clock (msec)`: the amount of time that the command execution spent in the CPU (in milliseconds).
 * `context-switches`: this stat (also known as process switches) indicates the number of times the CPUs were switched from one process (or thread) to another.
+* `cpu-migrations`: in a multicore machine, CPU or process migrations happen as a standard part of the process scheduling, and it is relatively easy to migrate a process within a given machine, since most resources do not need to be changed but only the execution context (primarily the program counter and the registers).
+* `page-faults`: refers to the number of page fault exceptions raised by the computer hardware when the running program accesses a memory page that is not currently mapped in the physical memory by the memory management unit.
 * `cycles`: the total number of CPU cycles that are consumed.
 * `instructions`: the total number of CPU instructions that are executed.
 * `branches`: the total number of instruction branches encountered while executing the program. This is the CPU-level representation of decision points and loops in the code. The more branches, the lower the performance.
-* `branch-misses`: To compensate for the above performance penalties, modern CPUs attempt to predict the flow the code will take. This stat indicates the number of branch misses and the percentage with respect to the overall number of branches.
+* `branch-misses`: to compensate for the above performance penalties, modern CPUs attempt to predict the flow the code will take. This stat indicates the number of branch misses and the percentage with respect to the overall number of branches.
 * `seconds time elapsed`: refers to the overall execution time of the command. Dividing the first stat with the current stat gives the percentage of utilized CPU.
 
 Note that other metrics like the operating frequency (in GHz) or the instructions per cycle (IPC) can be derived from the previous stats.
