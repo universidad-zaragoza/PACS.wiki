@@ -124,7 +124,71 @@ __kernel void pow_of_two(
   }
 ```
 
-4. 
+4. Create a kernel with the selected kernel procedure from the file `kernel.cl: __kernel void pow_of_two ( ... )`. 
+```cpp
+  // Create a compute kernel with the program we want to run
+  kernel = clCreateKernel(/***???***/);
+  cl_error(err, "Failed to create kernel from the program\n");
+```
+
+5. Create and initialize the input and output arrays at the host memory. Taking into account the kernel definition, data type of these arrays is float.  
+
+6. Create the input and output arrays at the device memory. Computing device will refer these object as the source and destination of the power of two calculations, and they will be referred as arguments of the kernel function at the file `kernel.cl`.
+
+```cpp
+  // Create OpenCL buffer visible to the OpenCl runtime
+  cl_mem in_device_object  = clCreateBuffer(context, CL_MEM_READ_ONLY, /***???***/, NULL, &err);
+  cl_error(err, "Failed to create memory buffer at device\n");
+  cl_mem out_device_object = clCreateBuffer(context, CL_MEM_WRITE_ONLY, /***???***/, NULL, &err);
+  cl_error(err, "Failed to create memory buffer at device\n");
+```
+
+7. Completely copy float values in the input array at the host memory to the corresponding input array at the device memory. 
+
+```cpp
+  // Write date into the memory object 
+  err = clEnqueueWriteBuffer(command_queue, in_device_object, CL_TRUE, 0, sizeof(float) * count, /***???***/, 0, NULL, NULL);
+  cl_error(err, "Failed to enqueue a write command\n");
+```
+8. Set the proper arguments to the kernel OpenCL object, as they are specified in the kernel function in `kernel.cl`. First, a pointer to the input memory at the device which should hold the source values on which the power of two operation will be performed. Second, a pointer to the output memory at the device which should hold the result values after finishing the computations in the computation device. Third, the number of elements of the input and output arrays.
+
+```cpp
+  // Set the arguments to the kernel
+  err = clSetKernelArg(kernel, 0, sizeof(cl_mem), &in_device_object);
+  cl_error(err, "Failed to set argument 0\n");
+  err = clSetKernelArg(kernel, 1, sizeof(cl_mem), &out_device_object);
+  cl_error(err, "Failed to set argument 1\n");
+  err = clSetKernelArg(kernel, 2, /***???***/);
+  cl_error(err, "Failed to set argument 2\n");
+```
+
+9. After this, we are ready to launch the kernel function to execute at the computing device.
+```cpp
+  // Launch Kernel
+  local_size = 128;
+  global_size = /***???***/;
+  err = clEnqueueNDRangeKernel(/***???***/, 1, NULL, &global_size, &local_size, 0, NULL, NULL);
+  cel_error(err, "Failed to launch kernel to the device\n");
+```
+
+10. Completely read the results of the calculations from the output device memory object and copy them to host memory output array.
+```cpp
+  // Read data form device memory back to host memory
+  err = clEnqueueReadBuffer(/***???***/, CL_TRUE, 0, /***???***/, 0, NULL, NULL);
+  cl_error(err, "Failed to enqueue a read command\n");
+```
+
+11. Write code to check the correctness of the execution.
+
+12. Release all the OpenCL memory objects allocated along this program.
+```cpp
+  clReleaseMemObject(/***???***/);
+  clReleaseMemObject(/***???***/);
+  clReleaseProgram(/***???***/);
+  clReleaseKernel(/***???***/);
+  clReleaseCommandQueue(/***???***/);
+  clReleaseContext(/***???***/);
+```
 
 As you remmember this computing system, has two platforms and each platform has one device.
 
