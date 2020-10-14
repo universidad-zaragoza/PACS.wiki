@@ -6,7 +6,7 @@ The objectives of the current laboratory sessión are the following:
   * Simple kernel programming
   * Host-Device synchronization basics 
 * Basic kernel programming
-  * Histogramm
+  * Histogram
   * Image rotation
 
 # Previous steps
@@ -63,6 +63,7 @@ int main(){
 **Task**. Write a code that reads an image from a file, dumps image data into an array and prompts the value of a pixel in the screen. 
 
 # Fundamentals of OpenCL API
+In this section, we will develop a basic program to set up the basic OpenCL environment and to familiarize with the API for that purpose. To begin with, you should download the souce file....
 **Task**. Write a program that sets up the OpenCL envrionment: platform, context, device. Select one device and prompt the following information: number of compute units, preferred size of local work-item, cache size. 
 
 **Task**. Write an OpenCL program that computes the addition of two floating-point arrays, A and B, element by element into a new array C.
