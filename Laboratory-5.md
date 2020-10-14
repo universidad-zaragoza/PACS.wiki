@@ -108,7 +108,23 @@ __kernel void pow_of_two(
   free(sourceCode);
 
 ``` 
+3. Build the source code of the program for a given device with the procedure clBuildProgram(). Added to this, It is a good idea to check correctness in the resulting log after the compilation process. 
 
+```cpp
+  // Build the executable and check errors
+  err = clBuildProgram(program, 0, NULL, NULL, NULL, NULL);
+  if (err != CL_SUCCESS){
+    size_t len;
+    char buffer[2048];
+
+    printf("Error: Some error at building process.\n");
+    clGetProgramBuildInfo(/***???***/);
+    printf("%s\n", buffer);
+    exit(-1);
+  }
+```
+
+4. 
 
 As you remmember this computing system, has two platforms and each platform has one device.
 
