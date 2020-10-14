@@ -63,9 +63,55 @@ int main(){
 **Task**. Write a code that reads an image from a file, dumps image data into an array and prompts the value of a pixel in the screen. 
 
 # Fundamentals of OpenCL API
-In this section, we will develop a basic program to set up the basic OpenCL environment and to familiarize with the API for that purpose. To begin with, please have a look to `basic_environ.c`. In that file, you should find an "almost" complete scheme of an OpenCL program until the creation of the `command_queue`. The first task is completing the code in `basic_environ.c`, start by completing each appearance of  "/***???***/". Pay attention to the selection of the device to use. Next, complete this basic OpenCL program dump on screen more information about the platform and the devices.
+## Environment Setup
+In this section, we will develop a basic program to set up the basic OpenCL environment and to familiarize with the API for that purpose. To begin with, please have a look to `basic_environ.c`. In that file, you should find an "almost" complete scheme of an OpenCL program until the creation of the `command_queue`. The first task is completing the code in `basic_environ.c`, start by completing each appearance of  "/\*\*\*???\*\*\*/". Pay attention to the selection of the device to use. Next, complete this basic OpenCL program dump on screen more information about the platform and the devices.
 
-A
+***Question.*** How many platforms has this computing system? How many devices has each one of these platforms?
+
+## First Kernel on the Device
+Once, the steps form 1 to 4 are completed, this is the creation of a command_queue for the selected device, in this section we will proceed with the basics to create a new kernel to be launched in the devices. Let's proceed with the following steps, but take into account that some portions of the code must be completed /\*\*\*???\*\*\*/:
+
+1. Create a new file with the kernel you would like to execute into the device. It can be call for example `kernel.cl` For example, a kernel to calculate the power of two of the elements of an input vector. Feel free to write any other simple kernel you would like to test.
+
+```cpp
+__kernel void pow_of_two(
+  __global float *in,
+  __global float *out,
+  const unsigned int count){
+
+  int i = get_global_id(/***???***/);
+
+  if(i < count){
+    out[i] = in[i] * in[i];
+  }
+}
+```
+
+2. Add code to the file `basic_environ.c` to load the source code of `kernel.cl` in an array of characters to be processed by the OpenCL runtime by the procedure clCreateProgramWithSource(). Consider the following code.
+
+```cpp
+  // Calculate size of the file
+  FILE *fileHandler = fopen(/***???***/, "r");
+  fseek(/***???***/, 0, SEEK_END);
+  size_t fileSize = ftell(fileHandler);
+  rewind(fileHandler);
+
+  // read kernel source into buffer
+  char * sourceCode = (char*) malloc(fileSize + 1);
+  sourceCode[fileSize] = '\0';
+  fread(sourceCode, sizeof(char), fileSize, fileHandler);
+  fclose(fileHandler);
+
+  // create program from buffer
+  program = clCreateProgramWithSource(/***???***/);
+  cl_error(err, "Failed to create program with source\n");
+  free(sourceCode);
+
+``` 
+
+
+As you remmember this computing system, has two platforms and each platform has one device.
+
 
 **Task**. Write a program that sets up the OpenCL envrionment: platform, context, device. Select one device and prompt the following information: number of compute units, preferred size of local work-item, cache size. 
 
