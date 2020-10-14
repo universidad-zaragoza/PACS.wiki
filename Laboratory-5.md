@@ -63,6 +63,13 @@ int main(){
 **Task**. Write a code that reads an image from a file, dumps image data into an array and prompts the value of a pixel in the screen. 
 
 # Fundamentals of OpenCL API
+In this part of the lab, we present the part of the OpenCL API to write code in order to: setup the environment, communicate host<->device, simple kernel programming and synchronization basics.
+
+Along this section, the following resources will be helpfull:
+* Abbreviated reference car of the OpenCL API version 2.1 (https://www.khronos.org/files/opencl21-reference-guide.pdf)
+* Reference manual of the OpenCL API version 2.1 (https://www.khronos.org/registry/OpenCL/specs/opencl-2.1.pdf)
+ 
+
 ## Environment Setup
 In this section, we will develop a basic program to set up the basic OpenCL environment and to familiarize with the API for that purpose. To begin with, please have a look to `basic_environ.c`. In that file, you should find an "almost" complete scheme of an OpenCL program until the creation of the `command_queue`. The first task is completing the code in `basic_environ.c`, start by completing each appearance of  "/\*\*\*???\*\*\*/". Pay attention to the selection of the device to use. Next, complete this basic OpenCL program dump on screen more information about the platform and the devices.
 
