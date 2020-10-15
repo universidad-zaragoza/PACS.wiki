@@ -6,6 +6,7 @@ The objectives of the current laboratory sessión are the following:
   * Simple kernel programming
   * Host-Device synchronization basics 
 * Basic kernel programming
+  * Image flip
   * Histogram
   * Image rotation
 
@@ -60,7 +61,9 @@ int main(){
 }
 
 ```
-**Task**. Write a code that reads an image from a file, dumps image data into an array and prompts the value of a pixel in the screen. 
+**Task.** Write a code that reads an image from a file, dumps image data into an array and prompts the value of a pixel in the screen. 
+
+**Task.** Extend the previous work by modifying the original image (i.e. a crossing blue line in the middle of the image) and check the result by displaying it on the screen.
 
 # Fundamentals of OpenCL API
 In this part of the lab, we present the part of the OpenCL API to write code in order to: setup the environment, communicate host<->device, simple kernel programming and synchronization basics.
@@ -196,6 +199,14 @@ __kernel void pow_of_two(
   clReleaseCommandQueue(/***???***/);
   clReleaseContext(/***???***/);
 ```
+
+# Basic kernel programming
+In this section we propose three basic problems[^1] to be implemented by launchig an OpenCL kernel with the core computations for each one. As a result of each problem plot on the screen the corresponding results, either numerical or transformed images. 
+  * Image flip
+  * Histogram
+  * Image rotation
+
+[^1]: Feel free to implement any other problem of your consideration as far as the complexity is similar.
 
 As you remmember this computing system, has two platforms and each platform has one device.
 
