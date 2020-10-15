@@ -201,28 +201,15 @@ __kernel void pow_of_two(
 ```
 
 # Basic kernel programming
-In this section we propose three basic problems[^1] to be implemented by launchig an OpenCL kernel with the core computations for each one. As a result of each problem plot on the screen the corresponding results, either numerical or transformed images. 
-  * Image flip
-  * Histogram
-  * Image rotation
+In this section we propose three basic problems[^1] to be implemented by launchig an OpenCL kernel with the core computations for each one. As a result and in order to check correctness of each problem, plot on the screen the corresponding results, either numerical or transformed images. 
+  * Image flip. Transform an image by flipping it over a central vertical axis. That is, it achieves the same effect as seeing that image reflected in a mirror. This transformation should be done in-place, this is the same source buffer for the former image should hold the transformed image after kernel execution.  
+  * Histogram. Process a given image and calculate the histogram per each color channel: red, green and blue. Each histogram has 256 entries to classify any possible value of the given image. 
+  * Image rotation. Transform an image by rotating it over the center of the image. The rotation angle should be given as an argument to the kernel. The resulting rotated image should be stored in a new output buffer. 
 
 [^1]: Feel free to implement any other problem of your consideration as far as the complexity is similar.
 
-As you remmember this computing system, has two platforms and each platform has one device.
 
-
-**Task**. Write a program that sets up the OpenCL envrionment: platform, context, device. Select one device and prompt the following information: number of compute units, preferred size of local work-item, cache size. 
-
-**Task**. Write an OpenCL program that computes the addition of two floating-point arrays, A and B, element by element into a new array C.
-
-# Basic kernel programming
-**Task**. Write an OpenCl program that mirrors an input image.
-
-**Task**. Write an OpenCL program that computes the histrogram of an image. It should be computed three histograms, one for each color channel ranging form 0-255.
-
-**Task**. Write an OpenCL program that rotates an image.
-
-**Overall Taks**. Measure or elaborate the following metrics from the differnt tasks of *Basic Kernel Programming*.
+**Overall Task.** For this last part of the lab script, measure or elaborate the following metrics for the three different previous exercises.
 * Execution time of the overall program
 * Execution time of the kernel
 * Bandwidth to/from memory to/from kernel
