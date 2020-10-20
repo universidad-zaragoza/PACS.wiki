@@ -100,7 +100,7 @@ Remember that you can always refer to the Linux manual for further details:
 $labmachine> man gettimeofday
 ```
 
-#### Exercise 2: Separate the clean standard matrix multiplication code from lab 1 (without the `clock()` calls from the previous exercise) into two pieces od code and obtain the execution time of each piece using `gettimeofday()`. One piece of code should exclusively refer to the computation of the matrix multiplication. The other part should contain everything else, including the matrix declarations, memory allocations, and initializations. Try different N size values, compare the results with those from the `time` command, and extract conclusions. Finally, do the same with the clean Eigen-based version with vectorization and compare results.
+#### Exercise 2: Separate the clean standard matrix multiplication code from lab 1 (without the `clock()` calls from the previous exercise) into two pieces of code and obtain the execution time of each piece using `gettimeofday()`. One piece of code should exclusively refer to the computation of the matrix multiplication. The other part should contain everything else, including the matrix declarations, memory allocations, and initializations. Try different N size values, compare the results with those from the `time` command, and extract conclusions. Finally, do the same with the clean Eigen-based version with vectorization and compare results.
 
 ### strace command
 
