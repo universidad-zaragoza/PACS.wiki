@@ -204,8 +204,13 @@ __kernel void pow_of_two(
 In this section we propose three basic problems[^1] to be implemented by launchig an OpenCL kernel with the core computations for each one. As a result and in order to check correctness of each problem, plot on the screen the corresponding results, either numerical or transformed images. 
   * Image flip. Transform an image by flipping it over a central vertical axis. That is, it achieves the same effect as seeing that image reflected in a mirror. This transformation should be done in-place, this is the same source buffer for the former image should hold the transformed image after kernel execution.  
   * Histogram. Process a given image and calculate the histogram per each color channel: red, green and blue. Each histogram has 256 entries to classify any possible value of the given image. 
-  * Image rotation. Transform an image by rotating it over the center of the image. The rotation angle should be given as an argument to the kernel. The resulting rotated image should be stored in a new output buffer. 
+  * Image rotation. Transform an image by rotating it over the center of the image. The rotation angle should be given as an argument to the kernel. The resulting rotated image should be stored in a new output buffer. Remmember the following equations:
 
+     x<sub>2</sub> = cos(angle) * (x<sub>1</sub> - x<sub>0</sub>) - sin(angle) * (y<sub>1</sub> - y<sub>0</sub>) + x<sub>0</sub>
+
+     y<sub>2</sub> = sin(angle) * (x<sub>1</sub> - x<sub>0</sub>) - cos(angle) * (y<sub>1</sub> - y<sub>0</sub>) + y<sub>0</sub>
+
+In this equations, (x<sub>0</sub>, y<sub>0</sub>) stands for the coordinates of the center point of the rotation transformation. (x<sub>1</sub>, y<sub>1</sub>) stands for the source point in the image and (x<sub>2</sub>, y<sub>2</sub>) the destination point after the rotation tranformations for the former point (x<sub>1</sub>, y<sub>1</sub>).
 [^1]: Feel free to implement any other problem of your consideration as far as the complexity is similar.
 
 
