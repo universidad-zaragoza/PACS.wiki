@@ -210,7 +210,9 @@ In this section we propose three basic problems[^1] to be implemented by launchi
 
      y<sub>2</sub> = sin(angle) * (x<sub>1</sub> - x<sub>0</sub>) - cos(angle) * (y<sub>1</sub> - y<sub>0</sub>) + y<sub>0</sub>
 
-In this equations, (x<sub>0</sub>, y<sub>0</sub>) stands for the coordinates of the center point of the rotation transformation. (x<sub>1</sub>, y<sub>1</sub>) stands for the source point in the image and (x<sub>2</sub>, y<sub>2</sub>) the destination point after the rotation tranformations for the former point (x<sub>1</sub>, y<sub>1</sub>).
+In this equations, (x<sub>0</sub>, y<sub>0</sub>) stands for the coordinates of the center point of the rotation transformation. (x<sub>1</sub>, y<sub>1</sub>) stands for the source point in the image and (x<sub>2</sub>, y<sub>2</sub>) the destination point after the rotation tranformations for the former point (x<sub>1</sub>, y<sub>1</sub>). More information at <https://homepages.inf.ed.ac.uk/rbf/HIPR2/rotate.htm>
+
+
 [^1]: Feel free to implement any other problem of your consideration as far as the complexity is similar.
 
 
