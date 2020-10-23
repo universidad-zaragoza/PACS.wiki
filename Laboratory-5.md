@@ -63,13 +63,13 @@ int main(){
 ```
 **Task.** Write a code that reads an image from a file, dumps image data into an array and prompts the value of a pixel in the screen. 
 
-**Task.** Extend the previous work by modifying the original image (i.e. a crossing blue line in the middle of the image) and check the result by displaying it on the screen.
+**Task.** Extend the previous work by modifying the original image with a crossing blue line in the middle of the image and check the result by displaying it on the screen.
 
 # Fundamentals of OpenCL API
-In this part of the lab, we present the part of the OpenCL API to write code in order to: setup the environment, communicate host<->device, simple kernel programming and synchronization basics.
+In this part of the lab, we present the part of the OpenCL API to write code in order to: setup the environment, communicate host<->device, simple kernel programming, and synchronization basics.
 
 Along this section, the following resources will be helpfull:
-* Abbreviated reference car of the OpenCL API version 2.1 (https://www.khronos.org/files/opencl21-reference-guide.pdf)
+* Abbreviated reference card of the OpenCL API version 2.1 (https://www.khronos.org/files/opencl21-reference-guide.pdf)
 * Reference manual of the OpenCL API version 2.1 (https://www.khronos.org/registry/OpenCL/specs/opencl-2.1.pdf)
  
 
