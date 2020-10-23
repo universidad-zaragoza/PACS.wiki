@@ -1,5 +1,5 @@
 # Introduction to OpenCL programming
-The objectives of the current laboratory sessión are the following:
+The objectives of the current laboratory session are the following:
 * Fundamentals of OpenCL API:
   * Environment setup
   * Host <-> Device communication
@@ -81,7 +81,7 @@ In this section, we will develop a basic program to set up the basic OpenCL envi
 ## First Kernel on the Device
 Once the following steps from 1 to 4 are completed (they refer to the creation of a command_queue for the selected device), in this section we will proceed with the basics to create a new kernel to be launched in the devices. Let's proceed with the following steps, but take into account that some portions of the code must be completed /\*\*\*???\*\*\*/:
 
-1. Create a new file with the kernel you would like to execute into the device. It can be call for example `kernel.cl` For example, a kernel to calculate the power of two of the elements of an input vector. Feel free to write any other simple kernel you would like to test.
+1. Create a new file with the kernel you would like to execute into the device. It can be named for example `kernel.cl` This kernel simply calculates the power of two of the elements of an input vector. Feel free to write any other simple kernel you would like to test.
 
 ```cpp
 __kernel void pow_of_two(
@@ -97,7 +97,7 @@ __kernel void pow_of_two(
 }
 ```
 
-2. Add code to the file `basic_environ.c` to load the source code of `kernel.cl` in an array of characters to be processed by the OpenCL runtime by the procedure clCreateProgramWithSource(). Consider the following code.
+2. Add code to the file `basic_environ.c` to load the source code of `kernel.cl` in an array of characters to be processed by the OpenCL runtime. In particular, we will use the procedure clCreateProgramWithSource(). Consider the following code:
 
 ```cpp
   // Calculate size of the file
@@ -118,7 +118,7 @@ __kernel void pow_of_two(
   free(sourceCode);
 
 ``` 
-3. Build the source code of the program for a given device with the procedure clBuildProgram(). Added to this, It is a good idea to check correctness in the resulting log after the compilation process. 
+3. Build the source code of the program for a given device with the procedure clBuildProgram(). In addition to this, it is convenient to ensure the correctness in the dumped log after the compilation process. 
 
 ```cpp
   // Build the executable and check errors
@@ -141,9 +141,9 @@ __kernel void pow_of_two(
   cl_error(err, "Failed to create kernel from the program\n");
 ```
 
-5. Create and initialize the input and output arrays at the host memory. Taking into account the kernel definition, data type of these arrays is float.  
+5. Create and initialize the input and output arrays at the host memory. Taking into account the kernel definition, the data type of these arrays should be floating point.  
 
-6. Create the input and output arrays at the device memory. Computing device will refer these object as the source and destination of the power of two calculations, and they will be referred as arguments of the kernel function at the file `kernel.cl`.
+6. Create the input and output arrays at the device memory. Computing device will refer to these objects as the source and destination of the power of two calculations, and they will be referred as arguments of the kernel function at the file `kernel.cl`.
 
 ```cpp
   // Create OpenCL buffer visible to the OpenCl runtime
@@ -153,7 +153,7 @@ __kernel void pow_of_two(
   cl_error(err, "Failed to create memory buffer at device\n");
 ```
 
-7. Completely copy float values in the input array at the host memory to the corresponding input array at the device memory. 
+7. Completely copy floating point values in the input array at the host memory to the corresponding input array at the device memory. 
 
 ```cpp
   // Write date into the memory object 
@@ -172,7 +172,7 @@ __kernel void pow_of_two(
   cl_error(err, "Failed to set argument 2\n");
 ```
 
-9. After this, we are ready to launch the kernel function to execute at the computing device.
+9. After all the previous steps, we are ready to launch the kernel function to be executed at the computing device.
 ```cpp
   // Launch Kernel
   local_size = 128;
