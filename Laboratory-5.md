@@ -11,12 +11,12 @@ The objectives of the current laboratory sessión are the following:
   * Image rotation
 
 # Previous steps
-Before starting with the execices, we will install the CImg Library. The CImg Library is a small and open-source C++ toolkit for image processing. We can download this library from: <http://cimg.eu/files/CImg_latest.zip>. You can also find more documentation and tutorials at <http://cimg.eu/>
+Before starting with the execises, we will install the CImg Library. The CImg Library is a small and open-source C++ toolkit for image processing. The library can be downloaded from: <http://cimg.eu/files/CImg_latest.zip>. You can also find more documentation and tutorials at <http://cimg.eu/>
 
 
 In order to use this library you should include the following code in your .cpp file:
 ```cpp
-#include "CImg.h" // Path to the previous download point
+#include "CImg.h" // Path to the previous download directory
 using namespace cimg_library;
 ```
 
@@ -26,11 +26,11 @@ Let's start by writing the following simple code:
 #include "CImg.h"
 using namespace cimg_library;
 int main() {
-  CImg<unsigned char> img(640,400,1,3);  // Define a 640x400 color image with 8 bits per color component.
+  CImg<unsigned char> img(640,400,1,3);  // Define a 640x400 color image with 8 bits per color component
   img.fill(0);                           // Set pixel values to 0 (color : black)
   unsigned char purple[] = { 255,0,255 };        // Define a purple color
-  img.draw_text(100,100,"Hello World",purple); // Draw a purple "Hello world" at coordinates (100,100).
-  img.display("My first CImg code");             // Display the image in a display window.
+  img.draw_text(100,100,"Hello World",purple); // Draw a purple "Hello world" at coordinates (100,100)
+  img.display("My first CImg code");             // Display the image in a display window
   return 0;
 }
 ```
@@ -41,7 +41,7 @@ In order to compile you need the following order
 $prompt> g++ source.cpp -o executable -I[PATH_TO_CIMG] -lm -lpthread -lX11
 ```
 
-Next, we show a code that will load an image, dump some statistics about the loaded image and finally it access to a given pixel. 
+Next, we show a code that will load an image, dump some statistics about the loaded image and finally accessing to a given pixel. 
 ```cpp
 int main(){
   CImg<unsigned char> img("image.jpg");  // Load image file "image.jpg" at object img
@@ -54,7 +54,7 @@ int main(){
   std::cout << std::hex << img(i, j, 0, 1) << std::endl;  //print pixel value for channel 1 (green) 
   std::cout << std::hex << img(i, j, 0, 2) << std::endl;  //print pixel value for channel 2 (blue) 
   
-  img.display("My first CImg code");             // Display the image in a display window.
+  img.display("My first CImg code");             // Display the image in a display window
 
   return 0;
 
