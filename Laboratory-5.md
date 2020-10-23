@@ -79,7 +79,7 @@ In this section, we will develop a basic program to set up the basic OpenCL envi
 ***Question.*** How many platforms has this computing system? How many devices has each one of these platforms?
 
 ## First Kernel on the Device
-Once, the steps form 1 to 4 are completed, this is the creation of a command_queue for the selected device, in this section we will proceed with the basics to create a new kernel to be launched in the devices. Let's proceed with the following steps, but take into account that some portions of the code must be completed /\*\*\*???\*\*\*/:
+Once the following steps from 1 to 4 are completed (they refer to the creation of a command_queue for the selected device), in this section we will proceed with the basics to create a new kernel to be launched in the devices. Let's proceed with the following steps, but take into account that some portions of the code must be completed /\*\*\*???\*\*\*/:
 
 1. Create a new file with the kernel you would like to execute into the device. It can be call for example `kernel.cl` For example, a kernel to calculate the power of two of the elements of an input vector. Feel free to write any other simple kernel you would like to test.
 
