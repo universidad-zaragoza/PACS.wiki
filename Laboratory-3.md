@@ -22,8 +22,7 @@ ancient Greek Archimedes already devised a `\pi` [approximation
 algorithm](https://en.wikipedia.org/wiki/Approximations_of_%CF%80). In this
 lab, we are going to implement another approximation based on Taylor series.
 
-With a Taylor series, &pi; can be approximated as $\pi = 4 sum_{i=0}^{\infty}
-\frac{-1^{n}}{2n+1}$.
+With a Taylor series, &pi; can be approximated as [[https://github.com/universidad-zaragoza/PACS/wiki/blob/main/figures/pi_taylor.png|alt=pi_taylor]].
 
 1. Inside the Laboratory-3 directory of the [PACS
 repo](https://github.com/universidad-zaragoza/pacs/), there is a file called
