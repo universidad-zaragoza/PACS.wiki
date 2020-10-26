@@ -22,7 +22,10 @@ ancient Greek Archimedes already devised a `\pi` [approximation
 algorithm](https://en.wikipedia.org/wiki/Approximations_of_%CF%80). In this
 lab, we are going to implement another approximation based on Taylor series.
 
-With a Taylor series, &pi; can be approximated as [[https://github.com/universidad-zaragoza/PACS/wiki/blob/main/figures/pi_taylor.png|alt=pi_taylor]].
+With a Taylor series, &pi; can be approximated as 
+
+<img src=./figures/pi_taylor.png width=300 height=150>
+
 
 1. Inside the Laboratory-3 directory of the [PACS
 repo](https://github.com/universidad-zaragoza/pacs/), there is a file called
