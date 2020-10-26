@@ -24,7 +24,7 @@ lab, we are going to implement another approximation based on Taylor series.
 
 With a Taylor series, &pi; can be approximated as 
 
-<img src=figures/pi_taylor.png width=300 height=200>
+<img src=figures/pi_taylor.png width=300 height=100>
 
 
 1. Inside the Laboratory-3 directory of the [PACS
