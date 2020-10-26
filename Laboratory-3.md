@@ -14,7 +14,7 @@ Also, you will learn a bit about numeric precision and floating point sizes.
 
 Please do not forget to concisely answer the questions in your final report.
 
-## Sequential `\pi` computation
+## Sequential &pi; computation
 
 The `\pi` number represents the ratio of a circle's circumference to its
 diameter, and its value was already approximated before the Common Era. The
@@ -22,7 +22,7 @@ ancient Greek Archimedes already devised a `\pi` [approximation
 algorithm](https://en.wikipedia.org/wiki/Approximations_of_%CF%80). In this
 lab, we are going to implement another approximation based on Taylor series.
 
-With a Taylor series, `\pi` can be approximated as $\pi = 4 sum_{i=0}^{\infty}
+With a Taylor series, &pi; can be approximated as $\pi = 4 sum_{i=0}^{\infty}
 \frac{-1^{n}}{2n+1}$.
 
 1. Inside the Laboratory-3 directory of the [PACS
