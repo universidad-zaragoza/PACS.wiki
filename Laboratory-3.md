@@ -3,16 +3,28 @@
 ## Introduction
 
 This lab will cover several basic aspects of parallel programming that we are
-studying in the classes. For the sake of completeness, in the first part of the
+studying in the class. For the sake of completeness, in the first part of the
 lab, you will code a sequential program without threads, and, after that, the
-labs ask you to implement multiple parallel version of the same program.
-Also, you will learn a bit about numeric precision and floating point sizes.
+labs ask you to implement a parallel version of the same program.  Also, you
+will learn a bit about numeric precision.
 
-Please do not forget to concisely answer the questions in your final report.
+Completing this assigment requires to submit both the sequential and the
+parallel version of a &pi; approximation algorithm with the responses to the
+specific questions of this document in a 2-page report. The deadline for the
+submission is **November, 20<sup>th</sup> 2020**. Please remember to
+concisely answer the questions in your final report.
 
 ## Preliminaries
 
-As previous labs, the code is available in the https://github.com/universidad-zaragoza/pacs/Laboratory-3
+As previous labs, the code is available in the [class
+repo](https://github.com/universidad-zaragoza/pacs/Laboratory-3). Please ensure
+that you have downloaded the last version of the code, and remember that to
+avoid issues compiling the program, the repository uses `cmake` as build
+system. The main
+[README.md](https://github.com/universidad-zaragoza/PACS/blob/master/README.md)
+file of the repo provides extra information on `cmake` and how to build and run
+the applications on Linux, mac OS, and Windows. _Please note that this last
+platform is not officially supported_.
 
 ## Sequential &pi; computation
 
@@ -22,42 +34,51 @@ ancient Greek Archimedes already devised a [&pi; approximation
 algorithm](https://en.wikipedia.org/wiki/Approximations_of_%CF%80). In this
 lab, we are going to implement another approximation based on Taylor series.
 
-With a Taylor series, &pi; can be approximated as 
+With a Taylor series, &pi; can be approximated as
 
 <img src=figures/pi_taylor.png width=300 height=100>
 
+### Code 1: sequential
 
-1. Inside the Laboratory-3 directory of the [PACS
+Inside the Laboratory-3 directory of the [PACS
 repo](https://github.com/universidad-zaragoza/pacs/), there is a file called
 `pi_taylor_sequential.cc`, open the file and complete the body of the pi_taylor
-function with the aforementioned formula for a given number of steps. Instead of
-computing from 0 to infinite steps, your function will compute steps elements
-of the series.
+function with the aforementioned formula for a given number of steps. Instead
+of computing from 0 to infinite steps, your function will compute steps
+elements of the series.
 
 The `pi_taylor_sequential.cc` program skeleton already reads the number of
 steps and calls the `pi_taylor` function that you need to complete. Also note
 that the floating point type can be selected with the `my_float` defined type
-at the beginning of the program, and how the program uses
+at the beginning of the program. The current `long double` float type increases
+numeric precision. Also, the program uses
 [std::setprecision](https://en.cppreference.com/w/cpp/io/manip/setprecision) to
 print as many decimal digits as possible.
 
-1. What is the goal of the `std::stoll` function?
+### Question 1
 
-1. Once you have completed the function, please copy the time measurement code
+What is the goal of the `std::stoll` function?
+
+### Question 2
+
+Once you have completed the function, please copy the time measurement code
 from any of the code snippets that uses `std::chrono` and run the program for
-16, 128, 1024, and 1,048,576 steps. Does the execution time scales linearly
-with the number of steps?
+16, 128, 1024, 1048576, and 4294967295 steps. Does the execution time
+scales linearly with the number of steps?
 
-1. With `perf` please measure the number of cycles, instructions and context-switches.
+### Question 3
+
+Please measure with `perf` the number of cycles, instructions and
+context-switches for the application with 4294967295 steps.
 
 ## Parallel PI
 
-### Parallel threaded version
+### Code 2: Parallel threaded version
 
 Now, we are going to implement a parallel version of the same &pi;
-approximation algorithm. The new `pi_taylor_parallel` program will have
-two arguments, the number of steps and the number of threads, and the
-first value has to be larger than the second.
+approximation algorithm. The new `pi_taylor_parallel` program will have two
+arguments, the number of steps and the number of threads, and the first value
+has to be larger than the second.
 
 The
 [Laboratory-3](https://github.com/universidad-zaragoza/PACS/tree/master/Laboratory-3)
