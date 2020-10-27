@@ -64,7 +64,8 @@ The
 directory includes a `pi_taylor_parallel.cc` skeleton that can help you the
 task.  Please note that the implementation can split the work among threads in
 a similar way that the
-[saxpy-scaling](https://github.com/universidad-zaragoza/PACS/blob/master/code_examples/saxpy_scaling.cc).
+[saxpy-scaling](https://github.com/universidad-zaragoza/PACS/blob/master/code_examples/saxpy_scaling.cc) does. Also,
+you are free to change the arguments of the `pi_taylor_chunk` function.
 
 The main required tasks are the completion of the `pi_taylor_chunk` function
 that computes the coefficients for certain steps, the thread creation and
