@@ -48,8 +48,24 @@ from any of the code snippets that uses `std::chrono` and run the program for
 16, 128, 1024, and 1,048,576 steps. Does the execution time scales linearly
 with the number of steps?
 
+1. With `perf` please measure the number of cycles, instructions and context-switches.
+
 ## Parallel PI
 
 ### Parallel threaded version
 
-Now, we are going to implement a parallel version
+Now, we are going to implement a parallel version of the same &pi;
+approximation algorithm. The new `pi_taylor_parallel` program will have
+two arguments, the number of steps and the number of threads, and the
+first value has to be larger than the second.
+
+The
+[Laboratory-3](https://github.com/universidad-zaragoza/PACS/tree/master/Laboratory-3)
+directory includes a `pi_taylor_parallel.cc` skeleton that can help you the
+task.  Please note that the implementation can split the work among threads in
+a similar way that the
+[saxpy-scaling](https://github.com/universidad-zaragoza/PACS/blob/master/code_examples/saxpy_scaling.cc).
+
+The main required tasks are the completion of the `pi_taylor_chunk` function
+that computes the coefficients for certain steps, the thread creation and
+management, and the final add reduction to get the &pi; value.
