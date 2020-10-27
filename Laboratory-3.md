@@ -1,9 +1,5 @@
 # Introduction to Parallel Programming
 
-## Preliminaries
-
-Download the code from ...
-
 ## Introduction
 
 This lab will cover several basic aspects of parallel programming that we are
@@ -14,11 +10,15 @@ Also, you will learn a bit about numeric precision and floating point sizes.
 
 Please do not forget to concisely answer the questions in your final report.
 
+## Preliminaries
+
+As previous labs, the code is available in the https://github.com/universidad-zaragoza/pacs/Laboratory-3
+
 ## Sequential &pi; computation
 
-The `\pi` number represents the ratio of a circle's circumference to its
+The &pi; number represents the ratio of a circle's circumference to its
 diameter, and its value was already approximated before the Common Era. The
-ancient Greek Archimedes already devised a `\pi` [approximation
+ancient Greek Archimedes already devised a [&pi; approximation
 algorithm](https://en.wikipedia.org/wiki/Approximations_of_%CF%80). In this
 lab, we are going to implement another approximation based on Taylor series.
 
