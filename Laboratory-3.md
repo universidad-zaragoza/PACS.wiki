@@ -61,8 +61,9 @@ first value has to be larger than the second.
 
 The
 [Laboratory-3](https://github.com/universidad-zaragoza/PACS/tree/master/Laboratory-3)
-directory includes a [pi_taylor_parallel.cc](https://github.com/universidad-zaragoza/PACS/blob/master/Laboratory-3/pi_taylor_parallel.cc) skeleton that can help you the
-task.  Please note that the implementation can split the work among threads in
+directory includes a
+[pi_taylor_parallel.cc](https://github.com/universidad-zaragoza/PACS/blob/master/Laboratory-3/pi_taylor_parallel.cc)
+skeleton that can help you with the task.  Please note that the implementation can split the work among threads in
 a similar way that the
 [saxpy-scaling](https://github.com/universidad-zaragoza/PACS/blob/master/code_examples/saxpy_scaling.cc) does. Also,
 you are free to change the arguments of the `pi_taylor_chunk` function at your own convenience.
