@@ -84,11 +84,44 @@ The
 [Laboratory-3](https://github.com/universidad-zaragoza/PACS/tree/master/Laboratory-3)
 directory includes a
 [pi_taylor_parallel.cc](https://github.com/universidad-zaragoza/PACS/blob/master/Laboratory-3/pi_taylor_parallel.cc)
-skeleton that can help you with the task.  Please note that the implementation can split the work among threads in
-a similar way that the
-[saxpy-scaling](https://github.com/universidad-zaragoza/PACS/blob/master/code_examples/saxpy_scaling.cc) does. Also,
-you are free to change the arguments of the `pi_taylor_chunk` function at your own convenience.
+skeleton that can help you with the task.  Please note that the implementation
+can split the work among threads in a similar way that the
+[saxpy-scaling](https://github.com/universidad-zaragoza/PACS/blob/master/code_examples/saxpy_scaling.cc)
+does. Also, you are free to change the arguments of the `pi_taylor_chunk`
+function at your own convenience.
 
 The main required tasks are the completion of the `pi_taylor_chunk` function
 that computes the coefficients for certain steps, the thread creation and
 management, and the final add reduction to get the &pi; value.
+
+### Question 4
+
+If you run the parallel version with the same number of steps; e.g.,
+4294967295, than the sequential version. Do you obtain the same exact &pi;
+approximation value? Please read sections from 2.1 to 2.4 of the book [Handbook
+of Floating Point
+Arithmetic](https://doc.lagout.org/science/0_Computer%20Science/3_Theory/Handbook%20of%20Floating%20Point%20Arithmetic.pdf)
+and think whether floating point addition preserves the associativity property.
+
+### \[Optional\] Question 4.1
+
+Depending on your implementation, you may be using large arrays of floating
+point values that you add by reduction at the end of the chunk of the program.
+This type of additions can also reduce numeric precision, but, fortunately,
+there are algorithms such [Kahan summation
+algorithm](https://en.wikipedia.org/wiki/Kahan_summation_algorithm) that reduce
+the error. Modify the code to include Kahan summation and compare the execution time
+for 4294967295 steps and 4 threads. To enhance Kahan's advantage, switch the floating
+point type to `float`.
+
+### Question 5
+
+Run `pi_taylor_parallel` for 4294967295 steps and 1, 2, 4, 8, and 16 threads,
+please use `pilgor.cps.unizar.es` as a testing machine, and perform an
+scalability analysis.
+
+### Question 6
+
+Please repeat `perf` measurements of the number of cycles, instructions and
+context-switches for `pi_taylor_parallel` with 4294967295 steps, and 4 and 8
+threads to perform the comparison with the sequential version.
