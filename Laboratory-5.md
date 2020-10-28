@@ -159,7 +159,8 @@ __kernel void pow_of_two(
 
 ```cpp
   // Write date into the memory object 
-  err = clEnqueueWriteBuffer(command_queue, in_device_object, CL_TRUE, 0, sizeof(float) * count, /***???***/, 0, NULL, NULL);
+  err = clEnqueueWriteBuffer(command_queue, in_device_object, CL_TRUE, 0, sizeof(float) * count, \\
+                             /***???***/, 0, NULL, NULL);
   cl_error(err, "Failed to enqueue a write command\n");
 ```
 8. Set the proper arguments to the kernel OpenCL object, as they are specified in the kernel function in `kernel.cl`. First, a pointer to the input memory at the device which should hold the source values on which the power of two operation will be performed. Second, a pointer to the output memory at the device which should hold the result values after finishing the computations in the computation device. Third, the number of elements of the input and output arrays.
