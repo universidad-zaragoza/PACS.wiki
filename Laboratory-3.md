@@ -118,7 +118,9 @@ point type to `float`.
 
 Run `pi_taylor_parallel` for 4294967295 steps and 1, 2, 4, 8, and 16 threads,
 please use `pilgor.cps.unizar.es` as a testing machine, and perform an
-scalability analysis.
+scalability analysis, including a plot and some measurement of 
+the variability of the program, such as the
+[coefficient of variation](https://en.wikipedia.org/wiki/Coefficient_of_variation).
 
 ### Question 6
 
@@ -131,7 +133,11 @@ threads to perform the comparison with the sequential version.
 One key aspect of every parallel application is load balancing, because if
 one thread ends later than the rest, it will set the execution time. To verify if 
 the &pi; taylor parallel is balanced, please add some timers at the beginning and end of
-your chunk function and print with a thread identifier, the thread beginning, end and execution time.
+your chunk function and print with a thread identifier, the thread beginning, end, and execution times. Please run two configurations with 1048576 steps and for the number of threads, one
+with the number of cores in the testing machine and another with 4 times that value to check the effect of thread over-subscription.
 
-Are the thread balanced, repeat with thread oversuscription ... 
-Preferable on your computer or  
+When you run the program with as many threads as cores on the testing machine,
+is the work balanced among the threads and in the over-subscription case?
+
+_Comment: If you run this test in `pilgor.cps.unizar.es`, remember that it has 96 execution contexts
+divided into 2 sockets with 2-SMT, simultaneous multithreading, 24 core processor. So your regular computer or another machine from the lab, could simplify the completion of this part._ 
