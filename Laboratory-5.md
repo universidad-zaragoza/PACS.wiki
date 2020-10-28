@@ -230,7 +230,7 @@ In these equations, (x<sub>0</sub>, y<sub>0</sub>) stand for the coordinates of 
 The following documents and resources must be delivered at Moodle. The material requested below will refer to at least one of the three implementations proposed in the "Basic kernel programming" section of this lab. Keep the obvious, the rest of the lab script is intended to help you with this final part, please, do not forget it. 
 
 Specifically, it must be delivered:
-- A **report** detailing: the answers to the questions asked in the "Basic kernel programming" section, the design and implementation decisions taken, the rationale of then, and whatever you consider important. Length: approximately 10 to 15 pages. As expected, I do not just look for quantity but also I am looking for quality. Separately, they worth nothing.  
+- A **report** detailing: the answers to the questions asked in the "Basic kernel programming" section, the rationale behind the design and implementation decisions taken, and whatever you consider important enough. Length: approximately 10 to 15 pages. As expected, I do not just look for quantity but also I am looking for quality. Separately, they worth nothing.  
 - *Source Files* used.
 
 **Deadline**: two weeks since the practice session took place.
