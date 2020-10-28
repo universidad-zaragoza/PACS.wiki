@@ -140,4 +140,4 @@ When you run the program with as many threads as cores on the testing machine,
 is the work balanced among the threads and in the over-subscription case?
 
 _Comment: If you run this test in `pilgor.cps.unizar.es`, remember that it has 96 execution contexts
-divided into 2 sockets with 2-SMT, simultaneous multithreading, 24 core processor. So your regular computer or another machine from the lab, could simplify the completion of this part._ 
+divided into 2 sockets with 2-SMT, simultaneous multithreading, 24 core processor. So running this test in your regular computer or another machine from the lab, could simplify the completion of this part._ 
