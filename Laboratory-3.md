@@ -103,7 +103,7 @@ of Floating Point
 Arithmetic](https://doc.lagout.org/science/0_Computer%20Science/3_Theory/Handbook%20of%20Floating%20Point%20Arithmetic.pdf)
 and think whether floating point addition preserves the associativity property.
 
-### \[Optional\] Question 4.1
+### \[Optional\] Question &alpha;
 
 Depending on your implementation, you may be using large arrays of floating
 point values that you add by reduction at the end of the chunk of the program.
@@ -125,3 +125,13 @@ scalability analysis.
 Please repeat `perf` measurements of the number of cycles, instructions and
 context-switches for `pi_taylor_parallel` with 4294967295 steps, and 4 and 8
 threads to perform the comparison with the sequential version.
+
+### \[Optional\] Question &beta;
+
+One key aspect of every parallel application is load balancing, because if
+one thread ends later than the rest, it will set the execution time. To verify if 
+the &pi; taylor parallel is balanced, please add some timers at the beginning and end of
+your chunk function and print with a thread identifier, the thread beginning, end and execution time.
+
+Are the thread balanced, repeat with thread oversuscription ... 
+Preferable on your computer or  
