@@ -1,6 +1,6 @@
 # Introduction to Parallel Programming
 
-## Introduction
+## Summary
 
 This lab will cover several basic aspects of parallel programming that we are
 studying in the class. For the sake of completeness, in the first part of the
@@ -13,6 +13,8 @@ parallel version of a &pi; approximation algorithm with the responses to the
 specific questions of this document in a 2-page report. The deadline for the
 submission is **November, 20<sup>th</sup> 2020**. Please remember to
 concisely answer the questions in your final report.
+
+Fixes, comments, suggestions, ... to improve this lab are welcome. Please send them to @dariosg.
 
 ## Preliminaries
 
