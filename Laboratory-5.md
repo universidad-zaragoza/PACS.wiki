@@ -46,7 +46,9 @@ Next, we show a code that will load an image, dump some statistics about the loa
 int main(){
   CImg<unsigned char> img("image.jpg");  // Load image file "image.jpg" at object img
 
-  std::cout << "Image width: " << img.width() << "Image height: " << img.height() << "Number of slices: " << img.depth() << "Number of channels: " << img.spectrum() << std::endl;  //dump some characteristics of the loaded image
+  std::cout << "Image width: " << img.width() << "Image height: " << img.height() << "Number of slices: " \\
+      << img.depth() << "Number of channels: " << img.spectrum() \\
+      << std::endl;  //dump some characteristics of the loaded image
 
   int i = XXX;
   int j = XXX;
