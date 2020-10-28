@@ -136,7 +136,7 @@ One key aspect of every parallel application is load balancing, because if
 one thread ends later than the rest, it will set the execution time. To verify if 
 the &pi; taylor parallel is balanced, please add some timers at the beginning and end of
 your chunk function and print with a thread identifier, the thread beginning, end, and execution times. Please run two configurations with 1048576 steps and for the number of threads, one
-with the number of cores in the testing machine and another with 4 times that value to check the effect of thread over-subscription.
+with the number of cores in the testing machine and another with 8 times that value to check the effect of thread over-subscription.
 
 When you run the program with as many threads as cores on the testing machine,
 is the work balanced among the threads and in the over-subscription case?
