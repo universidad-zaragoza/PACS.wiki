@@ -96,14 +96,33 @@ The main required tasks are the completion of the `pi_taylor_chunk` function
 that computes the coefficients for certain steps, the thread creation and
 management, and the final add reduction to get the &pi; value.
 
+Your implementation cannot use any mechanism, such as `std::mutex`, to protect
+concurrent access to not thread-safe methods and shared variables. For example,
+if you want to concurrently fill a vector from multiple threads, do not use
+the `push_back` method. Instead, create an empty vector before spawning
+the threads, and ensure that each threads writes to a different position.   
+
 ### Question 4
 
-If you run the parallel version with the same number of steps; e.g.,
+Run `pi_taylor_parallel` for 4294967295 steps and 1, 2, 4, 8, and 16 threads,
+and perform an scalability analysis, including a plot and some measurement of 
+the variability of the program, such as the
+[coefficient of variation](https://en.wikipedia.org/wiki/Coefficient_of_variation).
+
+`pilgor.cps.unizar.es` can be your testing machine to avoid thread over-suscription,
+a situation that occurs when the number of threads is larger than the number of execution
+contexts of the physical hardware.  
+
+### Question 5
+
+If you compare the parallel version with 8 threads and the same number of steps; e.g.,
 4294967295, than the sequential version. Do you obtain the same exact &pi;
-approximation value? Please read sections from 2.1 to 2.4 of the book [Handbook
+approximation value?
+
+Before answering, please read sections from 2.1 to 2.4 of the book [Handbook
 of Floating Point
 Arithmetic](https://doc.lagout.org/science/0_Computer%20Science/3_Theory/Handbook%20of%20Floating%20Point%20Arithmetic.pdf)
-and think whether floating point addition preserves the associativity property.
+, and think whether floating point addition preserves the associativity property.
 
 ### \[Optional\] Question &alpha;
 
@@ -115,14 +134,6 @@ algorithm](https://en.wikipedia.org/wiki/Kahan_summation_algorithm) that reduce
 the error. Modify the code to include Kahan summation and compare the execution time
 for 4294967295 steps and 4 threads. To enhance Kahan's advantage, switch the floating
 point type to `float`.
-
-### Question 5
-
-Run `pi_taylor_parallel` for 4294967295 steps and 1, 2, 4, 8, and 16 threads,
-please use `pilgor.cps.unizar.es` as a testing machine, and perform an
-scalability analysis, including a plot and some measurement of 
-the variability of the program, such as the
-[coefficient of variation](https://en.wikipedia.org/wiki/Coefficient_of_variation).
 
 ### Question 6
 
@@ -142,4 +153,4 @@ When you run the program with as many threads as cores on the testing machine,
 is the work balanced among the threads and in the over-subscription case?
 
 _Comment: If you run this test in `pilgor.cps.unizar.es`, remember that it has 96 execution contexts
-divided into 2 sockets with 2-SMT, simultaneous multithreading, 24 core processor with the [ThaiSan](https://en.wikichip.org/wiki/hisilicon/microarchitectures/taishan_v110) microarchitecture. So running this test in your regular computer or another machine from the lab, could simplify the completion of this part._ 
+divided into 2 sockets with 2-SMT, simultaneous multithreading, 24 core processor with the [ThaiSan](https://en.wikichip.org/wiki/hisilicon/microarchitectures/taishan_v110) microarchitecture. So running this test in your regular computer or another machine from the lab, reduces the number of required threads to reach over-suscription._ 
