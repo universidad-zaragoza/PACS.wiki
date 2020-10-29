@@ -1,5 +1,8 @@
 Welcome to the PACS wiki!
-### Laboratories
+
+This page includes a link to the description of the laboratories of the Programming and Architecture of Computing Systems. 
+
+## Laboratories
 * [Laboratory 1](Laboratory-1)
 * [Laboratory 2](Laboratory-2)
 * [Laboratory 3](Laboratory-3)
