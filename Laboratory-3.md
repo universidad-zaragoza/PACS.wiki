@@ -10,7 +10,7 @@ will learn a bit about numeric precision.
 
 Completing this assigment requires to submit both the sequential and the
 parallel version of a &pi; approximation algorithm with the responses to the
-specific questions of this document in a 2-page report. The deadline for the
+specific questions of this document in a up to 4-page report. The deadline for the
 submission is **November, 20<sup>th</sup> 2020**. Please remember to
 concisely answer the questions in your final report.
 
