@@ -8,11 +8,12 @@ lab, you will code a sequential program without threads, and, after that, the
 labs ask you to implement a parallel version of the same program.  Also, you
 will learn a bit about numeric precision.
 
-Completing this assigment requires to submit both the sequential and the
+Completing this assignment requires to submit both the sequential and the
 parallel version of a &pi; approximation algorithm with the responses to the
-specific questions of this document in a up to 4-page report. The deadline for the
-submission is **November, 20<sup>th</sup> 2020**. Please remember to
-concisely answer the questions in your final report.
+specific questions of this document in a up to 4-page report, which should be submitted through moodle.
+The source codes of your programs should be submitted as well in another moodle assignment.
+The deadline for the submission is **November, 20<sup>th</sup> 2020, end of day**. Please remember to
+concisely answer the questions in your final report. 
 
 Fixes, comments, suggestions, ... to improve this lab are welcome. Please send them to @dariosg.
 
