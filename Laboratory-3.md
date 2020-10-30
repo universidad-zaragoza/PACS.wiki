@@ -45,9 +45,9 @@ With a Taylor series, &pi; can be approximated as
 
 Inside the Laboratory-3 directory of the [PACS
 repo](https://github.com/universidad-zaragoza/pacs/), there is a file called
-`pi_taylor_sequential.cc`, open the file and complete the body of the pi_taylor
+`pi_taylor_sequential.cc`. Open the file and complete the body of the pi_taylor
 function with the aforementioned formula for a given number of steps. Instead
-of computing from 0 to infinite steps, your function will compute steps
+of computing from 0 to infinite steps, your function will compute "steps"
 elements of the series.
 
 The `pi_taylor_sequential.cc` program skeleton already reads the number of
