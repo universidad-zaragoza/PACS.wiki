@@ -130,7 +130,7 @@ Arithmetic](https://doc.lagout.org/science/0_Computer%20Science/3_Theory/Handboo
 Depending on your implementation, you may be using large arrays of floating
 point values that you add by reduction at the end of the chunk of the program.
 This type of additions can also reduce numeric precision, but, fortunately,
-there are algorithms such [Kahan summation
+there are algorithms such as the [Kahan summation
 algorithm](https://en.wikipedia.org/wiki/Kahan_summation_algorithm) that reduce
 the error. Modify the code to include Kahan summation and compare the execution time
 for 4294967295 steps and 4 threads. To enhance Kahan's advantage, switch the floating
@@ -148,10 +148,10 @@ One key aspect of every parallel application is load balancing, because if
 one thread ends later than the rest, it will set the execution time. To verify if 
 the &pi; taylor parallel is balanced, please add some timers at the beginning and end of
 your chunk function and print with a thread identifier, the thread beginning, end, and execution times. Please run two configurations with 1048576 steps and for the number of threads, one
-with the number of cores in the testing machine and another with 8 times that value to check the effect of thread over-subscription.
+with the number of cores in the testing machine and another with 8 times that value to check the effect of thread over-suscription.
 
 When you run the program with as many threads as cores on the testing machine,
-is the work balanced among the threads and in the over-subscription case?
+is the work balanced among the threads and in the over-suscription case?
 
 _Comment: If you run this test in `pilgor.cps.unizar.es`, remember that it has 96 execution contexts
-divided into 2 sockets with 2-SMT, simultaneous multithreading, 24 core processor with the [ThaiSan](https://en.wikichip.org/wiki/hisilicon/microarchitectures/taishan_v110) microarchitecture. So running this test in your regular computer or another machine from the lab, reduces the number of required threads to reach over-suscription._ 
+divided into 2 sockets with 2-SMT, simultaneous multithreading, 24-core processor with the [ThaiSan](https://en.wikichip.org/wiki/hisilicon/microarchitectures/taishan_v110) microarchitecture. So running this test in your regular computer or another machine from the lab, reduces the number of required threads to reach over-suscription._ 
