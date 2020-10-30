@@ -10,7 +10,7 @@ will learn a bit about numeric precision.
 
 Completing this assignment requires to submit both the sequential and the
 parallel version of a &pi; approximation algorithm with the responses to the
-specific questions of this document in a up to 4-page report, which should be submitted through moodle.
+specific questions of this document in an up to 4-page report, which should be submitted through moodle.
 The source codes of your programs should be submitted as well in another moodle assignment.
 The deadline for the submission is **November, 20<sup>th</sup> 2020, end of day**. Please remember to
 concisely answer the questions in your final report. 
