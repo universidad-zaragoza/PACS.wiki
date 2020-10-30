@@ -117,7 +117,7 @@ contexts of the physical hardware.
 ### Question 5
 
 If you compare the parallel version with 8 threads and the same number of steps; e.g.,
-4294967295, than the sequential version. Do you obtain the same exact &pi;
+4294967295, than the sequential version, do you obtain the same exact &pi;
 approximation value?
 
 Before answering, please read sections from 2.1 to 2.4 of the book [Handbook
