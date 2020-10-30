@@ -5,7 +5,7 @@
 This lab will cover several basic aspects of parallel programming that we are
 studying in the class. For the sake of completeness, in the first part of the
 lab, you will code a sequential program without threads, and, after that, the
-labs ask you to implement a parallel version of the same program.  Also, you
+lab asks you to implement a parallel version of the same program.  Also, you
 will learn a bit about numeric precision.
 
 Completing this assignment requires to submit both the sequential and the
