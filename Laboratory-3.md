@@ -127,7 +127,7 @@ Arithmetic](https://doc.lagout.org/science/0_Computer%20Science/3_Theory/Handboo
 
 ### \[Optional\] Question &alpha;
 
-Depending on your implementation, you may be using large arrays of floating
+Depending on your implementation, you may be using an accumulator variable or a large arrays of floating
 point values that you add by reduction at the end of the chunk of the program.
 This type of additions can also reduce numeric precision, but, fortunately,
 there are algorithms such as the [Kahan summation
