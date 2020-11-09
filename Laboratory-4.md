@@ -94,7 +94,7 @@ pool.submit([=]{ render(w, y, samps, cam, cx, cy, c_ptr, reg); });
 
 ## Implementing a Thread-safe Queue
 
-The first step of the lab is completing the [threadsafe_queue.hpp](https://github.com/universidad-zaragoza/PACS/blob/master/Laboratory-4/include/threadsafe_queue.hpp) file. In particular, you have to fill the following function members:
+The first step of the lab is to complete the [threadsafe_queue.hpp](https://github.com/universidad-zaragoza/PACS/blob/master/Laboratory-4/include/threadsafe_queue.hpp) file. In particular, you have to fill the following function members:
 
 ```C++
  void push(T new_value)
@@ -131,9 +131,49 @@ To implement the `empty()` function member, you may need to use the type specifi
 
 Do we need to protect the function members with mutual exclusion to guarantee correctness? How `std::mutex`and `std::condition_variable` help with this task?
 
-
-
 ## Implementing a Thread Pool
+
+The second step of the lab is to complete the [threadsafe_queue.hpp](https://github.com/universidad-zaragoza/PACS/blob/master/Laboratory-4/include/thread_pool.hpp) file. This simple thread pool can run jobs until a variable flags the termination of all the threads, and the workers can either spin for for tasks or call [std::this_thread::yield](https://en.cppreference.com/w/cpp/thread/yield) to notify the OS the worker does not have work to do.
+
+To execute the ray tracer application, you have to fill the following function members:
+
+```C++
+  private:
+  void worker_thread()
+  {
+     // function member that the threads are running
+
+  }
+
+  public:
+  thread_pool(size_t num_threads = std::thread::hardware_concurrency())
+    : // please complete
+  {
+      // complete
+
+  }
+
+  ~thread_pool()
+  {
+    wait();
+  }
+
+  void wait()
+  {
+      // wait for completion
+
+      // active waiting
+  }
+
+  template<typename F>
+    void submit(F f)
+    {
+        // please complete
+    }
+```
+
+### Question 2
+Can you make the thread pool wait for the completion of all the task with the help of the thread_pool destructor?
 
 ## Compiling the application
 
@@ -146,8 +186,10 @@ $ make 2>&1 | tee compiler_output.txt | less # redirect the output, save it to c
 
 ## Measuring performance
 
-Run the `smallpt_thread_pool` for multiple partitions strategies; e.g.,
-columns, rows, tiles, such as 128 128 1 1...
+Think in possible parallization strategies and run them with the  `smallpt_thread_pool` binary. The `w_div` and `h_div`, read from the command line, can help you with sizing the regions for your tasks. As possible strategies, please consider: columns, rows, tiles, such as 128 128 1 1...
+
+### Question 3
+Plot the execution times and try to justify your findings. For example, does working with large regions provide more or less opportunities for speeding up the applications? Why?
 
 ## Optional: Use the thread pool with another problem
 
