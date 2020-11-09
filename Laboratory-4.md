@@ -8,12 +8,16 @@ multi-consumer queue and a thread pool. The first provides an element to store
 and feed tasks or works to the working threads that continuously try to fetch
 task from the queue and execute them. To code both components, you will
 extensively manage `std::mutex`, and `std::condition_variable`, and
-`std::thread`.
+`std::thread`. The goals of the lab are: i) think in possible parallelization
+strategies based on tiling, ii) implement a simple thread pool that decouples
+the creation and the execution of the tasks, iii) test and explore the devised
+parallelization strategies (tiling by rows, by columns, by square regions, ...).
 
-As an example of a parallel application, this lab employs a ray tracer. The
-idea of this application comes from a [teaching innovation
-project](https://doi.org/10.1145/3338698.3338886) done by multiple faculty of
-the [Computer Science](https://diis.unizar.es) at the University of Zaragoza.
+As an example of a parallel application that can benefit from tiling, this lab
+employs a ray tracer. The idea of this application comes from a [teaching
+innovation project](https://doi.org/10.1145/3338698.3338886) done by multiple
+faculty of the [Computer Science](https://diis.unizar.es) at the University of
+Zaragoza.
 
 Completing this assignment requires to submit the 2-page report and the source
 code of the thread-safe queue and the thread pool. The deadline for the
@@ -32,10 +36,76 @@ file of the repo provides extra information on `cmake` and how to build and run
 the applications on Linux, mac OS, and Windows. _Please note that this last
 platform is not officially supported_.
 
-## Thread-safe Queue
+## Application architecture
 
-## Thread Pool
+The ray tracer generates a 2D image from a 3D representation of a virtual
+scene, including geometry and optical properties of the objects and physical
+characterizations of cameras and light sources. In practice, the algorithm
+simulates light transport paths across the virtual scene in order to obtain the
+final color that reaches each of the pixels of the image.Paths are generated
+from the camera and traverse each pixel independently.Since the computation
+associated to each pixel is independent, the algorithm is highly
+parallelizable.  Moreover, such a parallelization is worthwhile because the
+algorithm is computational intensive and takes quite a long time to converge
+(about 1 or 2 hours for a good quality result for a simple virtual scene, and
+even days in the case of more complex scenes).
 
+A common ray tracing parallelization strategy is to subdivide the image into
+different tiles, or regions, converting the computation of each of the tiles
+into a render task to be executed. Since the amount of work per task varies
+depending on the geometry and other properties of the virtual scene, this
+problem can benefit from a dynamic task scheduling, where threads picks tasks
+from a thread-safe queue instead of executing a static assignment as in
+Laboratory 3. The parallelization strategies can be based on:
 
-## Parallel Raytracer threaded and queued
+* Different image tiles: rows, columns, or rectangles
+* Different tile sizes: from small rectangles to multiple column batches
+
+A general thread pool allows to receive tasks during all its lifetime, but for
+this particular problem, we are going to enqueue all the tasks at the beginning
+of the application, and then, wait for their completion.
+
+## Code organization
+
+The main file of this assignment is `smallpt_thread_pool.cpp`. It includes the
+main function and all the code related to the ray tracer. To complete the
+assignment, you only need to instantiate the thread pool, launch the tasks, and
+wait for their completion. Internally, the thread pool includes the queue that
+stores the assignments.
+
+Both the queue and
+the thread pool are located inside the [include
+directory](https://github.com/universidad-zaragoza/PACS/blob/master/Laboratory-4/include),
+since they are templated files that needs to be always compiled. The queue and
+thread pool files are `threadsafe_queue.hpp` and `thread_pool.hpp`. Together
+with these two files, there is a third `join_threads.hpp`, whose main goal is
+to guarantee that when the thread pool is destroyed, it waits for all threads
+to finish execution. Contrary to `threadsafe_queue.hpp` and `thread_pool.hpp`,
+the file `join_threads.hpp` does not require any change.
+
+By default, the queue stores invocations to functions without arguments, so
+when you are invoking the `submit` function member of the thread pool to queue
+a task, please encapsulate the call inside a lambda function:
+
+```C++
+Region reg(xmin, xmax, ymin, ymax);
+pool.submit([=]{ render(w, y, samps, cam, cx, cy, c_ptr, reg); });
+```
+
+## Implementing a Thread-safe Queue
+
+## Implementing a Thread Pool
+
+## Measuring performance
+
+Run the `smallpt_thread_pool` for multiple partitions strategies; e.g.,
+columns, rows, tiles, such as 128 128 1 1...
+
+## Optional: Use the thread pool with another problem
+
+Once you have run the parallel ray tracer and verify that the queue and the
+thread pool work, you can reuse them to run tasks in other applications. Please
+talk with me before following this path to ensure you don't overcommit. Also,
+you would only need to measure performance for your application and not the ray
+tracer.
 
