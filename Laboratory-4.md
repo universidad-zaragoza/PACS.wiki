@@ -94,7 +94,55 @@ pool.submit([=]{ render(w, y, samps, cam, cx, cy, c_ptr, reg); });
 
 ## Implementing a Thread-safe Queue
 
+The first step of the lab is completing the [threadsafe_queue.hpp](https://github.com/universidad-zaragoza/PACS/blob/master/Laboratory-4/include/threadsafe_queue.hpp) file. In particular, you have to fill the following function members:
+
+```C++
+ void push(T new_value)
+    {
+	// please complete
+    }
+
+    bool try_pop(T& value)
+    {
+	// please complete, this function does not block,
+        // if the queue is empty, it returns false, otherwise
+        // it writes the front of the queue in value and returns true
+    }
+
+    void wait_and_pop(T& value)
+    {
+	// please complete
+    }
+
+    std::shared_ptr<T> wait_and_pop()
+    {
+	// please complete
+    }
+
+    bool empty() const
+    {
+	// please complete
+    }
+```
+
+To implement the `empty()` function member, you may need to use the type specifier [mutable](https://en.cppreference.com/w/cpp/language/cv) that permits modification of the class member declared mutable even if the containing object is declared const. 
+
+### Question 1 
+
+Do we need to protect the function members with mutual exclusion to guarantee correctness? How `std::mutex`and `std::condition_variable` help with this task?
+
+
+
 ## Implementing a Thread Pool
+
+## Compiling the application
+
+Please follow the same cmake steps as in previous laboratories. Since this lab deals with templates and their errors can be very verbose, please consider redirecting the output of the compiler to a file or at least to pipe the compiler output to [less](https://man7.org/linux/man-pages/man1/less.1.html) or save the output to a file with [tee](https://man7.org/linux/man-pages/man1/tee.1.html) at the same time you can read the output from the terminal.
+
+```bash
+$ make 2>&1 | less # redirect error to standard output and read with less
+$ make 2>&1 | tee compiler_output.txt | less # redirect the output, save it to compiler_output.txt at the same time you can read it on the screen
+```
 
 ## Measuring performance
 
@@ -108,4 +156,8 @@ thread pool work, you can reuse them to run tasks in other applications. Please
 talk with me before following this path to ensure you don't overcommit. Also,
 you would only need to measure performance for your application and not the ray
 tracer.
+
+## Final notes
+
+Please share your feedback on this laboratory with me, thanks.
 
