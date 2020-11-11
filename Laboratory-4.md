@@ -191,7 +191,7 @@ Think in possible parallization strategies and run them with the  `smallpt_threa
 ### Question 3
 Plot the execution times and try to justify your findings. For example, does working with large regions provide more or less opportunities for speeding up the applications? Why?
 
-## [Optional] Question &alpha; Use the thread pool with another problem
+## [Optional] Question &alpha;: Use the thread pool with another problem
 
 Once you have run the parallel ray tracer and verify that the queue and the
 thread pool work, you can reuse them to run tasks in other applications. Please
@@ -200,7 +200,7 @@ on the application, `std::packaged_task` could help to write a better implementa
 Also, you would only need to measure performance for your application and not the ray
 tracer.
 
-## [Optional] Question &beta; Implement a lock free queue with `std::atomic`
+## [Optional] Question &beta;: Implement a lock free queue with `std::atomic`
 
 More advanced queues use lock-free operations to reduce their serial parts. Michael and Scott 
 wrote a seminal [paper](https://www.cs.rochester.edu/u/scott/papers/1996_PODC_queues.pdf) where 
