@@ -138,14 +138,13 @@ The second step of the lab is to complete the [threadsafe_queue.hpp](https://git
 To execute the ray tracer application, you have to fill the following function members:
 
 ```C++
-  private:
+private:
   void worker_thread()
   {
      // function member that the threads are running
 
   }
-
-  public:
+public:
   thread_pool(size_t num_threads = std::thread::hardware_concurrency())
     : // please complete
   {
@@ -155,21 +154,22 @@ To execute the ray tracer application, you have to fill the following function m
 
   ~thread_pool()
   {
-    wait();
+    wait(); // ensure no pending tasks
   }
 
   void wait()
   {
-      // wait for completion
+    // wait for completion
 
-      // active waiting
+    // active waiting
   }
 
   template<typename F>
-    void submit(F f)
-    {
+  void submit(F f)
+  {
         // please complete
-    }
+  }
+};
 ```
 
 ### Question 2
