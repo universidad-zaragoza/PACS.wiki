@@ -9,11 +9,11 @@ and feed tasks or works to the working threads that continuously try to fetch
 tasks from the queue and then execute them. To code both components, you will
 extensively manage `std::mutex`, `std::condition_variable`, and
 `std::thread`. The goals of the lab are: i) think in possible parallelization
-strategies based on tiling, ii) implement a simple thread pool that decouples
+strategies based on splitting the work into task, ii) implement a simple thread pool that decouples
 the creation and the execution of the tasks, and iii) test and explore the devised
-parallelization strategies (tiling by rows, by columns, by square regions...).
+parallelization strategies (splitting by rows, by columns, by square regions...).
 
-As an example of a parallel application that can benefit from tiling, this lab
+As an example of a parallel application that can benefit from working in parallel, this lab
 employs a ray tracer. The idea of this application comes from a [teaching
 innovation project](https://doi.org/10.1145/3338698.3338886) done by multiple
 faculty of the [Computer Science](https://diis.unizar.es) at the University of
@@ -174,7 +174,7 @@ public:
 
 ### Question 2
 
-Can you make the thread pool wait for the completion of all the tasks with the help of the thread_pool destructor?
+Is it possible to implement the thread pool, so that it waits for the completion of all the tasks with the help of the thread_pool destructor?
 
 ## Compiling the application
 
@@ -187,11 +187,12 @@ $ make 2>&1 | tee compiler_output.txt | less # redirect the output, save it to c
 
 ## Measuring performance
 
-Think in possible parallization strategies and run them with the `smallpt_thread_pool` binary. The `w_div` and `h_div`, read from the command line, can help you with sizing the regions for your tasks. As possible strategies, please consider: columns, rows, tiles, such as 128 128 1 1...
+Think in possible parallelization strategies and run them with the `smallpt_thread_pool` binary. The `w_div` and `h_div`, read from the command line, can help you with sizing the regions for your tasks. As possible strategies, please consider: columns, rows, tiles, such as 128 128 1 1...
 
 ### Question 3
 
-Plot the execution times and try to justify your findings. For example, does working with large regions provide more or less opportunities for speeding up the applications? Why?
+Plot the execution times (with the tested configurations on the X axe) and try to justify your findings.
+For example, does working with large regions provide more or less opportunities for speeding up the applications? Why?
 
 ## [Optional] Question &alpha;: Use the thread pool with another problem
 
