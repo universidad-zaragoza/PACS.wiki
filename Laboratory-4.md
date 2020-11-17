@@ -187,7 +187,7 @@ $ make 2>&1 | tee compiler_output.txt | less # redirect the output, save it to c
 
 ## Testing the application
 
-One approach to test the ray tracer is to compare the output file `image3.ppm` with the [reference image](https://github.com/universidad-zaragoza/PACS/blob/master/Laboratory-4/extra/reference_image.ppm) from the `extra` directory. Please remember that since the ray tracer uses random numbers, the files will *not* be exactly equal. 
+One approach to test the ray tracer is to compare the output file `image3.ppm` with the [reference image](https://github.com/universidad-zaragoza/PACS/blob/master/Laboratory-4/extra/reference_image.ppm) from the `extra` directory. Please remember that since the ray tracer uses random numbers, the files will _not_ be exactly equal. 
 
 ## Measuring performance
 
