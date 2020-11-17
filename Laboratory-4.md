@@ -185,6 +185,10 @@ $ make 2>&1 | less # redirect error to standard output and read with less
 $ make 2>&1 | tee compiler_output.txt | less # redirect the output, save it to compiler_output.txt at the same time you can read it on the screen
 ```
 
+## Testing the application
+
+One approach to test the ray tracer is to compare the output file `image3.ppm` with the [reference image](https://github.com/universidad-zaragoza/PACS/blob/master/Laboratory-4/extra/reference_image.ppm) from the `extra` directory. Please remember that since the ray tracer uses random numbers, the files will *not* be exactly equal. 
+
 ## Measuring performance
 
 Think in possible parallelization strategies and run them with the `smallpt_thread_pool` binary. The `w_div` and `h_div`, read from the command line, can help you with sizing the regions for your tasks. As possible strategies, please consider: columns, rows, tiles, such as 128 128 1 1...
