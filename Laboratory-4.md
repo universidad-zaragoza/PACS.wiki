@@ -27,7 +27,7 @@ answer the questions in your final report.
 ## Preliminaries
 
 As previous labs, the code is available in the [class
-repo](https://github.com/universidad-zaragoza/pacs/Laboratory-4). Please ensure
+repo](https://github.com/universidad-zaragoza/PACS/tree/master/Laboratory-4). Please ensure
 that you have downloaded the last version of the code, and remember that to
 avoid issues compiling the program, the repository uses `cmake` as build
 system. The main
