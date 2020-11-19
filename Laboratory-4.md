@@ -133,7 +133,7 @@ Do we need to protect the function members with mutual exclusion to guarantee co
 
 ## Implementing a Thread Pool
 
-The second step of the lab is to complete the [threadsafe_queue.hpp](https://github.com/universidad-zaragoza/PACS/blob/master/Laboratory-4/include/thread_pool.hpp) file. This simple thread pool can run jobs until a variable flags the termination of all the threads, and the workers can either spin for tasks or call [std::this_thread::yield](https://en.cppreference.com/w/cpp/thread/yield) to notify the OS the worker does not have work to do.
+The second step of the lab is to complete the [thread_pool.hpp](https://github.com/universidad-zaragoza/PACS/blob/master/Laboratory-4/include/thread_pool.hpp) file. This simple thread pool can run jobs until a variable flags the termination of all the threads, and the workers can either spin for tasks or call [std::this_thread::yield](https://en.cppreference.com/w/cpp/thread/yield) to notify the OS the worker does not have work to do.
 
 To execute the ray tracer application, you have to fill the following function members:
 
