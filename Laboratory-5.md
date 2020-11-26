@@ -233,4 +233,8 @@ Specifically, it must be delivered:
 - A **report** detailing: the answers to the questions asked in the "Basic kernel programming" section, the rationale behind the design and implementation decisions taken, and whatever you consider important enough. Length: approximately 10 to 15 pages. As expected, I do not just look for quantity but also I am looking for quality. Separately, they worth nothing.  
 - *Source Files* used.
 
-**Deadline**: two weeks since the practice session took place.
+**Deadline**: The deadline for the submission is **December, 18th 2020**.
+
+# Final notes
+
+Please share your feedback on this laboratory with me, thanks.
