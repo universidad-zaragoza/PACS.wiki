@@ -78,6 +78,11 @@ Along this section, the following resources will be helpfull:
 ## Environment Setup
 In this section, we will develop a basic program to set up the basic OpenCL environment and to familiarize with the API for that purpose. To begin with, please have a look to `basic_environ.c`. In that file, you should find an "almost" complete scheme of an OpenCL program until the creation of the `command_queue`. The first task is completing the code in `basic_environ.c`, start by completing each appearance of  "/\*\*\*???\*\*\*/". Pay attention to the selection of the device to use. Next, complete this basic OpenCL program and dump on the screen more information about the platform and the devices.
 
+In order to compile you need the following order
+```
+$prompt> g++ source.cpp -o executable -lOpenCL
+```
+
 ***Question.*** How many platforms has this computing system? How many devices has each one of these platforms?
 
 ## First Kernel on the Device
