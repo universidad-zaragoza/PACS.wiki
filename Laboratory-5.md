@@ -63,7 +63,7 @@ int main(){
 }
 
 ```
-**Task.** Write a code that reads an image from a file, dumps image data into an array and prompts the value of a chosen pixel in the screen. There is an example of a image in the repository, You can chose whatever you want. 
+**Task.** Write a code that reads an image from a file, dumps image data into an array and prompts the value of a chosen pixel in the screen. There is an example of a image in the repository, in any case, you can chose whatever image you want. 
 
 **Task.** Extend the previous work by modifying the original image with a crossing blue line in the middle of the image and check the result by displaying it on the screen.
 
