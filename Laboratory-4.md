@@ -213,7 +213,8 @@ More advanced queues use lock-free operations to reduce their serial parts. Mich
 wrote a seminal [paper](https://www.cs.rochester.edu/u/scott/papers/1996_PODC_queues.pdf) where 
 they describe a non-blocking concurrent queue. Implement Michael and Scott's queue and compare its
 performance with the blocking, `std::mutex` version. For the comparison, write a small benchmark
-where multiple threads continuously push and pop integer values from a queue.
+where multiple threads continuously push and pop integer values from a queue. For the implementation, you
+will need compare and swap operations such as the ones provided by the [atomic](https://en.cppreference.com/w/cpp/atomic/atomic/compare_exchange) header.
 
 ## Final notes
 
