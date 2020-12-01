@@ -52,9 +52,9 @@ int main(){
 
   int i = XXX;
   int j = XXX;
-  std::cout << std::hex << img(i, j, 0, 0) << std::endl;  //print pixel value for channel 0 (red) 
-  std::cout << std::hex << img(i, j, 0, 1) << std::endl;  //print pixel value for channel 1 (green) 
-  std::cout << std::hex << img(i, j, 0, 2) << std::endl;  //print pixel value for channel 2 (blue) 
+  std::cout << std::hex << (int) img(i, j, 0, 0) << std::endl;  //print pixel value for channel 0 (red) 
+  std::cout << std::hex << (int) img(i, j, 0, 1) << std::endl;  //print pixel value for channel 1 (green) 
+  std::cout << std::hex << (int) img(i, j, 0, 2) << std::endl;  //print pixel value for channel 2 (blue) 
   
   img.display("My first CImg code");             // Display the image in a display window
 
