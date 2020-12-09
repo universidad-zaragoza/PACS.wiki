@@ -16,12 +16,9 @@ Concerning to the results of this heterogeneous application, we can not neither 
 
 # Once the application is implemented, it is requested: 
 * A detailed analysis of the execution times and performance of the application 
+* A measurement of the workload unbalance of the two devices in your approach
 * Determine the bottleneck of the heterogeneous execution
 * Comparison of the execution time with the non-heterogeneous alternative: only multi-core or only GPU
-
-# Report
-Make a report detailing your approach to solving the problem on the heterogeneous platform. Pay special attention to memory management and kernels running on each device. 
-An analysis of the capacity of your implementation to adapt to new execution environments, different set of input images or different transformation to be carried out.
 
 # What should I submit?
 
@@ -29,7 +26,13 @@ The following documents and resources must be delivered at Moodle. The material 
 
 Specifically, it must be delivered:
 
-* A *report* detailing: the answers to the questions asked in the present script and an explanation of your approach to solving the problem on the heterogeneous platform (and whatever you consider important enough). Pay special attention to memory management and kernels running on each device. An analysis of the capacity of your implementation to adapt to new execution environments, different set of input images or different transformation to be carried out. Length: approximately 10 to 15 pages. 
-*Source Files used.
+* A **report** detailing: the answers to the requests asked in the present script and an explanation of your approach to solving the problem on the heterogeneous platform (and whatever you consider important enough). Pay special attention to describe load balancing, memory management, and kernels running on each device. An analysis of the capacity of your implementation to adapt to new execution environments, different set of input images or different transformation to be carried out. Length: approximately 10 to 15 pages. 
 
-Deadline: The deadline for the submission is January, 7th 2021.
+* **Source Files** used.
+
+Deadline: The deadline for the submission is January, 8th 2021.
+
+# Final notes
+
+Please share your feedback on this laboratory with me, thanks.
+
