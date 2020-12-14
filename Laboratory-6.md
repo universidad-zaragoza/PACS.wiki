@@ -8,7 +8,8 @@ The objectives of the current laboratory session are the following:
 # Problem Description
 Let's assume that we have a set of images in JPG format. For that set of images, we will apply some transformation like the ones seen in the previous lab session (you can also propose another transformations of similar complexity). This transformation will be applied to all the images of the original image set. 
 
-The processing of the image stream must use the two acceleration devices available in labs 0.06 and 1.02, both multi-core and GPU. Both devices must work concurrently in order to exploit the parallelism. 
+The processing of the image stream must concurrently use the two acceleration devices available in labs 0.06 and 1.02, both multi-core and GPU. Workload balancing can adopt two approaches: issue each image of the stream to a device, or split each image among both devices.
+
 
 ## The set of images
 Space limitations in the DIIS department's user accounts make it impossible to store a large number of different images in your accounts. The same applies to the result of processing the stream of images. We propose to simulate this large set of images in the following way. We can use a very reduced set of images and replicate it in memory many times. For example, if we use the same image as in the previous lab session, we can replicate it in memory 5000 times. That is, if this image occupies 64 KiB, we would have a stream of 5000 images to process in memory, which occupies a total of 64KiB * 5000 = 320 MiB. This is just an example, you are encouraged to consider different replication strategies.
@@ -31,7 +32,7 @@ Specifically, it must be delivered:
 
 * **Source files** used.
 
-Deadline: The deadline for the submission is January, 8th 2021.
+Deadline: The deadline for the submission is January, 15th 2021.
 
 # Final notes
 
