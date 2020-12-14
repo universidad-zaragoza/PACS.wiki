@@ -218,18 +218,21 @@ In this section we propose three basic problems[^1] to be implemented by launchi
 
      y<sub>2</sub> = sin(angle) * (x<sub>1</sub> - x<sub>0</sub>) - cos(angle) * (y<sub>1</sub> - y<sub>0</sub>) + y<sub>0</sub>
 
-In these equations, (x<sub>0</sub>, y<sub>0</sub>) stand for the coordinates of the center point of the rotation transformation. (x<sub>1</sub>, y<sub>1</sub>) stand for the source point in the image and (x<sub>2</sub>, y<sub>2</sub>) refer to the destination point after the rotation tranformations for the former point (x<sub>1</sub>, y<sub>1</sub>). More information at <https://homepages.inf.ed.ac.uk/rbf/HIPR2/rotate.htm>
+In these equations, (x<sub>0</sub>, y<sub>0</sub>) stand for the coordinates of the center point of the rotation transformation. (x<sub>1</sub>, y<sub>1</sub>) stand for the source point in the image and (x<sub>2</sub>, y<sub>2</sub>) refer to the destination point after the rotation transformations for the former point (x<sub>1</sub>, y<sub>1</sub>). More information at <https://homepages.inf.ed.ac.uk/rbf/HIPR2/rotate.htm>
 
 
 [^1]: Feel free to implement any other problem of your consideration as far as the complexity is similar.
 
+***UPDATED***
 
-**Overall Task.** For this final part of the lab description, measure or elaborate the following metrics for the three different previous exercises.
+**Overall Task.** For this final part of the lab description, measure or elaborate the following metrics for *at least one of the* previous exercises. *These metrics are intended for characterizing the application itself, specially the OpenCL key points. Consider the methodological approaches seen in the course or anything else you consider. In any case, please, describe your approach in the report.*
 * Execution time of the overall program
 * Execution time of the kernel
-* Bandwidth to/from memory to/from kernel
-* Throughput of the kernel
-* Memory footprint of the program
+* Bandwidth to/from memory to/from kernel. *Amount data interchanged with memory for every second*
+* Throughput of the kernel. *Effective work per second*
+* Memory footprint of the program. *Pay special attention to the OpenCL kernel*
+
+***END UPDATED***
 
 # What should I submit?
 The following documents and resources must be delivered at Moodle. The material requested below will refer to at least one of the three implementations proposed in the "Basic kernel programming" section of this lab. Keep the obvious, the rest of the lab script is intended to help you with this final part, please, do not forget it. 
