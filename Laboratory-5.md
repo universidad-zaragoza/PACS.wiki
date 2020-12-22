@@ -216,7 +216,7 @@ In this section we propose three basic problems[^1] to be implemented by launchi
 
      x<sub>2</sub> = cos(angle) * (x<sub>1</sub> - x<sub>0</sub>) - sin(angle) * (y<sub>1</sub> - y<sub>0</sub>) + x<sub>0</sub>
 
-     y<sub>2</sub> = sin(angle) * (x<sub>1</sub> - x<sub>0</sub>) - cos(angle) * (y<sub>1</sub> - y<sub>0</sub>) + y<sub>0</sub>
+     y<sub>2</sub> = sin(angle) * (x<sub>1</sub> - x<sub>0</sub>) + cos(angle) * (y<sub>1</sub> - y<sub>0</sub>) + y<sub>0</sub>
 
 In these equations, (x<sub>0</sub>, y<sub>0</sub>) stand for the coordinates of the center point of the rotation transformation. (x<sub>1</sub>, y<sub>1</sub>) stand for the source point in the image and (x<sub>2</sub>, y<sub>2</sub>) refer to the destination point after the rotation transformations for the former point (x<sub>1</sub>, y<sub>1</sub>). More information at <https://homepages.inf.ed.ac.uk/rbf/HIPR2/rotate.htm>
 
