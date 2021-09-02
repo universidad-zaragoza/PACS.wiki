@@ -14,15 +14,13 @@
 
 ## Lab Environment: Machine Names, Remote Access, and Terminal Sharing
 
-All the lab sessions will take place at labs 0.06 (A & B) and 1.02 on Tuesdays and Thursdays, respectively. The access to the machines will be remote. Each lab consists of different groups of machines:
+All the lab sessions will take place at the lab 0.06B. This lab consists of these machines:
 
-- Lab 0.06 is equipped with 26 machines named from lab006-131 (IP: 10.3.17.131) to lab006-142 (IP: 10.3.17.142) and from lab006-171 (IP: 10.3.17.171) to lab006-183 (IP: 10.3.17.183). 25 of these machines have an Intel Core i3-6100 processor @ 3.70 GHz (2 x86_64 cores) with 8192 MB RAM and the remaining one has an Intel Core i5-3470 processor @ 3.20 GHz (4 x86_64 cores) with 3476 MB RAM.
+**_- 13 machines named from lab006-131 (IP: 10.3.17.131) to lab006-142 (IP: 10.3.17.142) and from lab006-171 (IP: 10.3.17.171) to lab006-183 (IP: 10.3.17.183). 25 of these machines have an Intel Core i3-6100 processor @ 3.70 GHz (2 x86_64 cores) with 8192 MB RAM and the remaining one has an Intel Core i5-3470 processor @ 3.20 GHz (4 x86_64 cores) with 3476 MB RAM._**
 
-- Lab 1.02 is equipped with 20 machines named from lab102-191 (IP: 155.210.154.191) to lab102-210 (IP: 155.210.154.210). Each machine has an Intel Core i5-4570 processor @ 3.20 GHz (4 x86_64 cores) with 12288 MB RAM.
+The installed Operating System (OS) is CentOS Linux 7.6.1810 in every lab machine. After the lab session, anyone wishing to use a lab machine remotely, can do so through a Secure Shell (SSH) application protocol client program. This client will establish a connection with a chosen lab machine and will give you access to it. In the case of Linux/UNIX operating systems (including MacOS), the ssh command is installed by default.
 
-The installed Operating System (OS) is CentOS Linux 7.6.1810 in every lab machine. A remote access to any of these machines requires a Secure Shell (SSH) application protocol client program. This client will establish a connection with a chosen lab machine and will give you access to it. In the case of Linux/UNIX operating systems (including MacOS), the ssh command is installed by default.
-
-From now on, your own machine will be referred to as the local machine/host. Once a Shell terminal has been opened in the local host, the following command can be used to launch a Shell in a lab machine:
+Let's see how a remote connection works. Consider your own machine to be referred to as the local machine/host. Once a Shell terminal has been opened in the local host, the following command can be used to launch a Shell in a lab machine:
 
 ```
 $localhost> ssh username@<machine IP>
@@ -32,7 +30,7 @@ Where:
 
 - `username` refers to the user identifier (character 'a' + NIP).
 
-- `<machine IP>` is the IP assigned to each of you (see the Laboratories section in Moodle).
+- `<machine IP>` is the IP assigned to the lab machine in front of you. Write down the IP of your lab machine so that you can access remotely to it whenever you want. It is convenient to use always the same lab machine and preferably outside lab hours. Otherwise other users using the same machine may introduce some noise in your experimental timing results.
 
 Example:
 
