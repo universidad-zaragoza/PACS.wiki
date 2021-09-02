@@ -30,7 +30,7 @@ Where:
 
 - `username` refers to the user identifier (character 'a' + NIP).
 
-- `<machine IP>` is the IP assigned to the lab machine in front of you. Write down the IP of your lab machine so that you can access remotely to it whenever you want. It is convenient to use always the same lab machine and preferably outside lab hours. Otherwise other users using the same machine may introduce some noise in your experimental timing results.
+- `<machine IP>` is the IP assigned to the lab machine in front of you, which can be retrieved typing the command "ifconfig" in a lab machine Shell. Write down the IP of your lab machine so that you can access remotely to it whenever you want. It is convenient to use always the same lab machine and preferably outside lab hours. Otherwise other users working in the same machine may introduce some noise in your performance results.
 
 Example:
 
