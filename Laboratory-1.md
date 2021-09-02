@@ -56,7 +56,7 @@ In regard of text editors to code C++ programs in the lab machine, we can use ed
 
 Last but not least, a Shell terminal can be shared using the tmate command. To do so, type "tmate" in the lab machine's Shell. Below the terminal window, highlighted in yellow color, a very large token after an "ssh session" message should be displayed (for example: 7smk4PxIiMtgjrr8DL5DiLObb@am2.tmate.io). Then, the ssh session connection can be shared using the generated token ID with your mates so that they can access your terminal. That is, your mate lauches this command in the local host: "ssh 7smk4PxIiMtgjrr8DL5DiLObb@am2.tmate.io" to start sharing a common Shell terminal.
 
-For the first lab, it is highly recommended to follow the steps below individually and, presumably after the lab session, for the C++ code assignment in the last section, to work in pairs using tmate, or sharing the screen.
+For the first lab, it is highly recommended to follow the steps below individually and, presumably after the lab session, to finish the C++ code assignment, to work in pairs using tmate, or sharing the screen.
 
 ## A Brief Summary of the Shell
 
@@ -418,7 +418,7 @@ The command quit (q) allows to exit from the gdb environment.
 
 ## Programming Basics
 
-This section is organized in three parts: 1) program a basic code consisting of a matrix multiplication, 2) do the same as the previous part but using the Eigen C++ math library, and 3) compare both solutions in terms of execution time. This lab finishes upon completion of these three assignments and writing of a report to be submitted before **October, 15th** through Moodle. More details about what the report should contain can be found below in the third part.
+This section is organized in three parts: 1) program a basic code consisting of a matrix multiplication, 2) do the same as the previous part but using the Eigen C++ math library, and 3) compare both solutions in terms of execution time. This lab finishes upon completion of these three assignments and writing of a report to be submitted before **October, 17th** through Moodle. More details about what the report should contain can be found below in the third part.
 
 ### Standard Matrix Multiplication
 
