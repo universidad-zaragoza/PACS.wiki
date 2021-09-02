@@ -126,7 +126,7 @@ $localhost> scp a731730@155.210.154.191:/home/a731730/lab1_materials.tar.gz .
 
 In the case of Windows, applications like WinSCP or FileZilla allow to securely transfer files from one location to another using the graphical interface.
 
-**Download the lab1_materials.tar.gz file from either Moodle or the GitHub code tab to the local host and copy it to your $HOME directory in the lab machine. Once copied, unzip the file using the command:**
+**Download the lab1_materials.tar.gz file from either Moodle or the GitHub code tab to the local host and copy it to your $HOME directory in the lab machine. If you do not have a local machine, simply download the zipped file to the lab machine. Then, unzip the file using the command:**
 
 ```
 $labmachine> tar -xzvf lab1_materials.tar.gz
