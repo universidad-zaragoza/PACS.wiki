@@ -14,11 +14,11 @@
 
 ## Lab Environment: Machine Names, Remote Access, and Terminal Sharing
 
-All the lab sessions will take place at the lab 0.06B. This lab consists of these machines:
+All the lab sessions will take place at lab 0.06B. This lab consists of these machines:
 
 **_- 13 machines named from lab006-131 (IP: 10.3.17.131) to lab006-142 (IP: 10.3.17.142) and from lab006-171 (IP: 10.3.17.171) to lab006-183 (IP: 10.3.17.183). 25 of these machines have an Intel Core i3-6100 processor @ 3.70 GHz (2 x86_64 cores) with 8192 MB RAM and the remaining one has an Intel Core i5-3470 processor @ 3.20 GHz (4 x86_64 cores) with 3476 MB RAM._**
 
-The installed Operating System (OS) is CentOS Linux 7.6.1810 in every lab machine. After the lab session, anyone wishing to use a lab machine remotely, can do so through a Secure Shell (SSH) application protocol client program. This client will establish a connection with a chosen lab machine and will give you access to it. In the case of Linux/UNIX operating systems (including MacOS), the ssh command is installed by default.
+The installed Operating System (OS) is CentOS Linux 7.6.1810 in every lab machine. After the lab session, anyone wishing to use a lab machine remotely can do so through a Secure Shell (SSH) application protocol client program. This client will establish a connection with a chosen lab machine and will give you access to it. In the case of Linux/UNIX operating systems (including MacOS), the ssh command is installed by default.
 
 Let's see how a remote connection works. Consider your own machine to be referred to as the local machine/host. Once a Shell terminal has been opened in the local host, the following command can be used to launch a Shell in a lab machine:
 
@@ -44,19 +44,19 @@ $localhost> ssh a731730@155.210.154.191
 
 In the case of using a Windows OS in the local machine, the ssh command is not available by default. It is necessary to install additional software (e.g., puTTy or MobaXterm), which will establish a connection with the lab machine using the SSH protocol. Another option is to install a Linux/UNIX virtual machine (e.g., VirtualBox), start the virtual OS on top of the native Windows OS and make the SSH connection through the Shell as shown above. For Windows 10 users, Windows Subsystem for Linux (WSL) is another option to run a Linux terminal environment on a Windows OS. More details about how to configure WSL can be found [here](https://wiki.ubuntu.com/WSL).
 
-For those applications that use the window manager and we want to run in the lab machine, we must export/send the windows over the network from the lab machine to the local host so that it can show them to us. If the local host's OS is Linux/UNIX, just add the `–X` option to the ssh command as follows:
+For those applications that use the window manager and we want to run them in the lab machine, we must export/send the windows over the network from the lab machine to the local host so that it can show them to us. If the local host's OS is Linux/UNIX, just add the `–X` option to the ssh command as follows:
 
 ```
 $localhost> ssh -X username@<machine IP>
 ```
 
-In the case of using Windows + puTTy, it will be necessary to execute a program (e.g., Xming) that emulates the windows of the lab machine since the Windows and Linux/UNIX window managers are not compatible. More details about how to configure ssh and Xming in a Windows environment can be found in this [link](http://webdiis.unizar.es/asignaturas/PROG1/doc/anuncios/programar_en_hendrix_desde_casa.pdf) facilitated by the faculty of the Programming course, where the machine name hendrix-ssh.cps.unizar.es should be replaced by your assigned IP.
+In the case of using Windows + puTTy, it will be necessary to execute a program (e.g., Xming) that emulates the windows of the lab machine since the Windows and Linux/UNIX window managers are not compatible. More details about how to configure ssh and Xming in a Windows environment can be found in this [link](http://webdiis.unizar.es/asignaturas/PROG1/doc/anuncios/programar_en_hendrix_desde_casa.pdf) facilitated by the faculty of the Programming course, where the machine name hendrix-ssh.cps.unizar.es should be replaced by your lab machine IP.
 
 In regard of text editors to code C++ programs in the lab machine, we can use editors such as vi or vim, which will allow us to write programs without the need for windows, or others such as emacs or gedit where we will work with windows and therefore it will be necessary to add the –X option to the ssh command. The decision of which text editor to use is entirely up to you.
 
 Last but not least, a Shell terminal can be shared using the tmate command. To do so, type "tmate" in the lab machine's Shell. Below the terminal window, highlighted in yellow color, a very large token after an "ssh session" message should be displayed (for example: 7smk4PxIiMtgjrr8DL5DiLObb@am2.tmate.io). Then, the ssh session connection can be shared using the generated token ID with your mates so that they can access your terminal. That is, your mate lauches this command in the local host: "ssh 7smk4PxIiMtgjrr8DL5DiLObb@am2.tmate.io" to start sharing a common Shell terminal.
 
-For the first lab, it is highly recommended to follow the steps below individually, and work in pairs using tmate, or sharing the screen, for the C++ code assignment in the last section.
+For the first lab, it is highly recommended to follow the steps below individually and, presumably after the lab session, once the the C++ code assignment in the last section is reached, to work in pairs using tmate, or sharing the screen.
 
 ## A Brief Summary of the Shell
 
