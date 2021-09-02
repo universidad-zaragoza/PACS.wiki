@@ -38,7 +38,7 @@ Example:
 $localhost> ssh a731730@155.210.154.191
 ```
 
-**Important notice (1):** unless a [VPN connection to UNIZAR](https://sicuz.unizar.es/comunicaciones/vpn/conexi%C3%B3n-vpn-inicio) is configured in the local host, the SSH access to the machines from lab 0.06 has to be done through another server, such as pilgor, acting as a gateway. To do so, simply establish an SSH connection to the machine pilgor (pilgor.cps.unizar.es), and once logged in, establish a second SSH connection to the lab machine.
+**Important notice (1):** unless a [VPN connection to UNIZAR](https://sicuz.unizar.es/comunicaciones/vpn/conexi%C3%B3n-vpn-inicio) is configured in the local host, the SSH access to the lab machines has to be done through another server, such as pilgor, acting as a gateway. To do so, simply establish an SSH connection to the machine pilgor (pilgor.cps.unizar.es), and once logged in, establish a second SSH connection to the lab machine.
 
 **Important notice (2):** for those who have used any lab machine (including hendrix) before and would like to change the access password, follow this [link](https://webdiis.unizar.es/cgi-bin/hendrix-pw). For those who have used any lab machine (including hendrix) before and do not remember the password, or simply have never used these services, follow this [link](https://webdiis.unizar.es/cgi-bin/hendrix-newpw) to set up a new password.
 
