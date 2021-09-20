@@ -350,7 +350,7 @@ Try the above command using the binary after compiling mult.cpp. The above comma
 (gdb) run
 ```
 
-Arguments can be passed if the program needs some command-line arguments:
+Command-line arguments can be passed if the program needs them:
 
 ```
 (gdb) run arg1 arg2 ... argN-1
