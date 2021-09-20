@@ -66,6 +66,10 @@ Extended information and usage for every command can be obtained by typing: `man
 
 The next subsections summarize basic commands about the management of files, directories, synchronous/asynchronous execution, standard input/output (I/O), processes, and so on. Unless otherwise stated, all the examples are to be run in the lab machine.
 
+### Autocomplete function
+
+Autocomplete is a useful function to speed up the writing of a command line. Press TAB at any time while writing a command to experience the effect. If the function does not seem to work, type the command `set +u`
+
 ### Files (Namespace)
 
 - Path of the current directory: `pwd`
