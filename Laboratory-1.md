@@ -101,7 +101,7 @@ Commands #12 and #15 refer to the same directory. The difference lies in that th
 
 ### Copying Files and Directories between Two Different Machines
 
-The secure copy (scp) command-line can be used to securely copying files and directories between two different locations. When copying data with scp, both the files and password are encrypted so that anyone snooping on the traffic does not get anything sensitive. The scp command syntax is as follows:
+The secure copy (scp) command-line can be used to securely copying files and directories between two different locations. When copying data with scp, both the files and password are encrypted so that anyone snooping on the traffic does not get any sensitive information. The scp command syntax is as follows:
 
 ```
 $localhost> scp <source file> username@<machine IP>:<destination file>
