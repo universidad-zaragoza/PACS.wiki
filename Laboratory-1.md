@@ -14,9 +14,9 @@
 
 ## Lab Environment: Machine Names, Remote Access, and Terminal Sharing
 
-All the lab sessions will take place at lab 0.06B. This lab consists of these machines:
+All the lab sessions will take place at lab 0.06B. This lab consists of:
 
-**_- 13 machines named from lab006-131 (IP: 10.3.17.131) to lab006-142 (IP: 10.3.17.142) and from lab006-171 (IP: 10.3.17.171) to lab006-183 (IP: 10.3.17.183). 25 of these machines have an Intel Core i3-6100 processor @ 3.70 GHz (2 x86_64 cores) with 8192 MB RAM and the remaining one has an Intel Core i5-3470 processor @ 3.20 GHz (4 x86_64 cores) with 3476 MB RAM._**
+- 13 machines named from lab006-171 (IP: 10.3.17.171) to lab006-183 (IP: 10.3.17.183). Every machine has an Intel Core i3-6100 processor @ 3.70 GHz (2 x86_64 cores) with 8192 MB of RAM.
 
 The installed Operating System (OS) is CentOS Linux 7.6.1810 in every lab machine. After the lab session, anyone wishing to use a lab machine remotely can do so through a Secure Shell (SSH) application protocol client program. This client will establish a connection with a chosen lab machine and will give you access to it. In the case of Linux/UNIX operating systems (including MacOS), the ssh command is installed by default.
 
