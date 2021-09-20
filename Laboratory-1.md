@@ -68,7 +68,7 @@ The next subsections summarize basic commands about the management of files, dir
 
 ### Autocomplete function
 
-Autocomplete is a useful function to speed up the writing of a command line. Press TAB at any time while writing a command to experience the effect. If the function does not seem to work, type the command `set +u`
+Autocomplete is a useful function to speed up the writing of a command line. Press TAB at any time while writing a command to experience the effect. If the function does not seem to work, type the command `set +u` and try again.
 
 ### Files (Namespace)
 
