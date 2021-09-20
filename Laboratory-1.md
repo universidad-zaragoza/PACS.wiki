@@ -35,7 +35,7 @@ _**- `<machine IP>` is the IP assigned to the lab machine in front of you, which
 Example:
 
 ```
-$localhost> ssh a731730@155.210.154.191
+$localhost> ssh a731730@10.3.17.174
 ```
 
 **Important notice (1):** unless a [VPN connection to UNIZAR](https://sicuz.unizar.es/comunicaciones/vpn/conexi%C3%B3n-vpn-inicio) is configured in the local host, the SSH access to the lab machines has to be done through another server, such as pilgor, acting as a gateway. To do so, simply establish an SSH connection to the machine pilgor (pilgor.cps.unizar.es), and once logged in, establish a second SSH connection to the lab machine.
@@ -114,14 +114,14 @@ Where:
 Example:
 
 ```
-$localhost> scp lab1_materials.tar.gz a731730@155.210.154.191:/home/a731730
+$localhost> scp lab1_materials.tar.gz a731730@10.3.17.174:/home/a731730
 ```
-The above command copies the lab1_materials.tar.gz file to /home/a731730 in machine 155.210.154.191. This command should be run in a second Shell from the local host. Note that no previous ssh connection to the destination machine is required in the second Shell to copy the file with the scp command. Also, notice that the this command assumes that the user is located in the directory containing lab1_materials.tar.gz before lauching the command. Otherwise, the path to the compressed file should be included before the file name.
+The above command copies the lab1_materials.tar.gz file to /home/a731730 in machine 10.3.17.174. This command should be run in a second Shell from the local host, after changing the current directory to that where lab1_materials.tar.gz is to be found. In other words, the command assumes that the user is located in the directory containing lab1_materials.tar.gz. Otherwise, the path to the compressed file should be included before the file name. Notice too that no previous ssh connection to the destination machine is required in the second Shell to copy the file with the scp command.
 
-The following example, also launched in the local host, works the other way around. That is, copying a source file from the lab machine to the local host (remember that "." refers to the current directory):
+The following example, also launched in the local host, works the other way around. That is, copying a source file from the lab machine to the local host (remember that "." refers to the current directory -in the local host-):
 
 ```
-$localhost> scp a731730@155.210.154.191:/home/a731730/lab1_materials.tar.gz .
+$localhost> scp a731730@10.3.17.174:/home/a731730/lab1_materials.tar.gz .
 ```
 
 In the case of Windows, applications like WinSCP or FileZilla allow to securely transfer files from one location to another using the graphical interface.
