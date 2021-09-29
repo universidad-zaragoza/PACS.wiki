@@ -458,4 +458,6 @@ The last part deals with the performance evaluation of the three matrix multipli
 
 The report should contain an **experimental evaluation consisting of a graph (or table) plotting the execution times for every coded version and reasonably varying the NxN matrix sizes to show significant performance differences, as well as a comparison/discussion of the plotted results (not only what can be seen in the graph but also why such performance differences appear)**. The source code of the three versions will be submitted in separate files through the same Moodle resource, and should not be included within the report. There is no template for the report, but it should contain the names of each of you and not to be longer than **2 single-column pages**. Of course, just one member of the couple has to submit the report through Moodle.
 
+# Final notes
 
+Feedback to improve this lab is very welcome. Thanks.
