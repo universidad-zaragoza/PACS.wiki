@@ -230,6 +230,7 @@ Every command/process launched by the Shell has three communication ways:
 The above behavior can be changed from the Shell with alternate forwarding options as follows:
 
 - prog > f: forwards the standard output of the prog command to the f file. The file is shorten if already exists and created if the file does not exist.
+- prog >> f: forwards the standard output of the prog command to the f file, preserving the original content of f and adding the new content at the end of the file.
 - prog < f: forwards the standard input to f. The file must exist.
 - prog 2> f : forwards the standard error output to f. The file is shorten if already exists and created if the file does not exist.
 - prog1 | prog2: forwards the standard output of prog1 to the standard input of prog2.
