@@ -336,7 +336,7 @@ A debugger is an application for finding out how a program runs or for analyzing
 GDB can be used as a C++ debugger if a program is compiled with the GNU g++ compiler and the `–g` flag is enabled. By debugging with GDB, you can detect errors and solve them before they cause severe issues. The first step of learning how to use GDB for C++ debugging is to compile the C++ code with the `-g` flag:
 
 ```
-$labmachine> g++ -Wall -g –o binary_file sourcecode.cpp
+$labmachine> g++ -Wall -g sourcecode.cpp –o binary_file
 ```
 
 The next step is calling GDB to start the debugging process for the program you wish to analyze:
