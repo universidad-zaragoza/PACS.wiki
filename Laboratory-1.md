@@ -23,7 +23,7 @@ The installed Operating System (OS) is CentOS Linux 7.6.1810 in every lab machin
 Let's see how a remote connection works. Consider your own machine to be referred to as the local machine/host. Once a Shell terminal has been opened in the local host, the following command can be used to launch a Shell in a lab machine:
 
 ```
-$localhost> ssh username@machine IP
+$localhost> ssh username@machine_IP
 ```
 
 Where:
