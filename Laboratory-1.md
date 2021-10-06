@@ -56,7 +56,7 @@ In regard of text editors to code C++ programs in the lab machine, we can use ed
 
 Last but not least, a Shell terminal can be shared using the tmate command. To do so, type "tmate" in the lab machine's Shell. Below the terminal window, highlighted in yellow color, a very large token after an "ssh session" message should be displayed (for example: 7smk4PxIiMtgjrr8DL5DiLObb@am2.tmate.io). Then, the ssh session connection can be shared using the generated token ID with your mates so that they can access your terminal. That is, your mate lauches this command in the local host: "ssh 7smk4PxIiMtgjrr8DL5DiLObb@am2.tmate.io" to start sharing a common Shell terminal.
 
-For the first lab, it is highly recommended to follow the steps below individually and, presumably after the lab session, to complete the C++ code assignment, to work in pairs using tmate, or sharing the screen.
+For the first lab, it is highly recommended to follow the steps below individually and, presumably by the end or after the lab session, to complete the C++ code assignment working in pairs using tmate or sharing the screen.
 
 ## A Brief Summary of the Shell
 
