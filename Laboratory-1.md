@@ -23,14 +23,14 @@ The installed Operating System (OS) is CentOS Linux 7.6.1810 in every lab machin
 Let's see how a remote connection works. Consider your own machine to be referred to as the local machine/host. Once a Shell terminal has been opened in the local host, the following command can be used to launch a Shell in a lab machine:
 
 ```
-$localhost> ssh username@<machine IP>
+$localhost> ssh username@machine IP
 ```
 
 Where:
 
 - `username` refers to the user identifier (character 'a' + NIP).
 
-_**- `<machine IP>` is the IP assigned to the lab machine in front of you, which can be retrieved typing the command "ifconfig" in a lab machine Shell. Write down the IP of your lab machine so that you can access remotely to it whenever you want. It is convenient to use always the same lab machine and preferably outside lab hours. Otherwise other users working in the same machine may introduce some noise in your performance results.**_
+_**- `machine_IP` is the IP assigned to the lab machine in front of you, which can be retrieved typing the command "ifconfig" in a lab machine Shell. Write down the IP of your lab machine so that you can access remotely to it whenever you want. It is convenient to use always the same lab machine and preferably outside lab hours. Otherwise other users working in the same machine may introduce some noise in your performance results.**_
 
 Example:
 
@@ -47,7 +47,7 @@ In the case of using a Windows OS in the local machine, the ssh command is not a
 For those applications that use the window manager and we want to run them in the lab machine, we must export/send the windows over the network from the lab machine to the local host so that it can show them to us. If the local host's OS is Linux/UNIX, just add the `–X` option to the ssh command as follows:
 
 ```
-$localhost> ssh -X username@<machine IP>
+$localhost> ssh -X username@machine_IP
 ```
 
 In the case of using Windows + puTTy, it will be necessary to execute a program (e.g., Xming) that emulates the windows of the lab machine since the Windows and Linux/UNIX window managers are not compatible. More details about how to configure ssh and Xming in a Windows environment can be found in this [link](http://webdiis.unizar.es/asignaturas/PROG1/doc/anuncios/programar_en_hendrix_desde_casa.pdf) facilitated by the faculty of the Programming course, where the machine name hendrix-ssh.cps.unizar.es should be replaced by your lab machine IP.
@@ -62,7 +62,7 @@ For the first lab, it is highly recommended to follow the steps below individual
 
 A command line interpreter or Shell is a user interface that is navigated by typing commands at prompts (requests for input). Unlike a Graphical User Interface (GUI) OS, a Shell only uses a keyboard to navigate by entering commands and does not utilize a mouse for navigating. Although using a Shell requires to remember many different commands, it can be a valuable resource and should not be ignored. Using a Shell, you can perform almost all the same tasks that can be done with a GUI. However, many tasks can be performed quicker with powerful commands and can be easier to automate (through the execution of batch files or scripts) and do remotely.
 
-Extended information and usage for every command can be obtained by typing: `man <command name>`
+Extended information and usage for every command can be obtained by typing: `man command_name`
 
 The next subsections summarize basic commands about the management of files, directories, synchronous/asynchronous execution, standard input/output (I/O), processes, and so on. Unless otherwise stated, all the examples are to be run in the lab machine.
 
@@ -95,12 +95,14 @@ Autocomplete is a useful function to speed up the writing of a command line. Pre
 09. pwd
 10. cd ..
 11. ls
-12. cd /home/<username>/Desktop
+12. cd /home/username/Desktop
 13. pwd
 14. cd /proc
-15. cd ../home/<username>/Desktop
+15. cd ../home/username/Desktop
 16. pwd
 ```
+**Important notice (3):** In the case of using the guest account instead of yours, commands #12 and #15 should be replaced by `cd /export/home/guest/Desktop` and `cd ../export/home/guest/Desktop`.
+
 Commands #12 and #15 refer to the same directory. The difference lies in that the former uses an absolute path from "/" to reach the directory destination (no matter what the current directory is), whereas the latter uses a relative path from the current directory (/proc) to reach the destination.
 
 ### Copying Files and Directories between Two Different Machines
@@ -108,12 +110,12 @@ Commands #12 and #15 refer to the same directory. The difference lies in that th
 The secure copy (scp) command-line can be used to securely copying files and directories between two different locations. When copying data with scp, both the files and password are encrypted so that anyone snooping on the traffic does not get any sensitive information. The scp command syntax is as follows:
 
 ```
-$localhost> scp <source file> username@<machine IP>:<destination file>
+$localhost> scp source_file username@machine_IP:destination_file
 ```
 Where:
 
-- `<source file>` refers to the source file to be transferred from the local host.
-- `<destination file>` refers to the path where the source file is copied in the destination machine.
+- `source_file` refers to the source file to be transferred from the local host.
+- `destination_file` refers to the absolute path where the source file is copied in the destination machine.
 
 Example:
 
@@ -173,7 +175,7 @@ $labmachine> tar -xzvf lab1_materials.tar.gz
 
 ```
 01. cd
-02. cp /home/<username>/PACS/lab1/HelloWorld.cpp .
+02. cp /home/username/PACS/lab1/HelloWorld.cpp . (using guest account: cp /export/home/guest/PACS/lab1/HelloWorld.cpp .)
 03. ls
 04. cp PACS/lab1/HelloWorld.cpp another.cpp
 05. ls
@@ -268,18 +270,18 @@ The Shell sets argc=4, argv[0]="myprogram" (i.e., the name of the program), argv
 ### Processes (Information and Removal)
 
 - Information about processes: `ps`
-- Information about user processes: `ps –u <username>`
-- Extended information about user processes: `ps –lu <username>`
-- Remove/killing a process: `kill -9 <PID>`
+- Information about user processes: `ps –u username`
+- Extended information about user processes: `ps –lu username`
+- Remove/killing a process: `kill -9 PID`, where PID refers to the process id, and can be retrieved from the output of the above command
 		
 #### Examples
 
 ```
 01. ps
-02. ps –u <username>
-03. ps –lu <username>
+02. ps –u username
+03. ps –lu username
 04. man ps
-05. kill -9 <PID>
+05. kill -9 PID
 ```
 
 Finally, you are encouraged to check out these games from [OverTheWire](https://overthewire.org/wargames/bandit/) and [MIT](https://web.mit.edu/mprat/Public/web/Terminus/Web/main.html) to learn more command line skills.
@@ -301,7 +303,7 @@ $labmachine> g++ -Wall -c sourcecode.cpp
 ```
 The `-Wall` flag enables all the warning messages from the compiler during the compilation process. It is encouraged to include such a flag in all compilations. On a successful translation, a sourcecode.o file is produced as a result. This file refers to the object file of the source file sourcecode.cpp. Try such a command with the HelloWorld.cpp example.
 
-If we want to carry out the linking of several object files to generate the executable, we must use the -o flag. Only one of the object files must have the main symbol defined, which will be the entry point to the program. Those objects belonging to system libraries do not need to be specified as they are automatically added by the compiler:
+If we want to carry out the linking of several object files to generate the executable (named "binary_file" in the command below), we must use the `-o` flag. Only one of the object files must have the main symbol defined, which will be the entry point to the program. Those objects belonging to system libraries do not need to be specified as they are automatically added by the compiler:
 
 ```
 $labmachine> g++ -Wall object0.o object1.o object2.o ... objectN-1.o -o binary_file
