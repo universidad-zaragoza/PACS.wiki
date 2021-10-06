@@ -249,7 +249,8 @@ The above behavior can be changed from the Shell with alternate forwarding optio
 07. cat < trash >> trash2
 08. more trash2
 09. cat < trash | wc
-10. rm trash trash2
+10. man wc
+11. rm trash trash2
 ```
 
 ### Parameter Passing in C++
