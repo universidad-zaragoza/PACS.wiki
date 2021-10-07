@@ -169,7 +169,7 @@ $labmachine> tar -xzvf lab1_materials.tar.gz
 - Moving/changing name of files: `mv`
 - Removal of files: `rm`
 - Listing contents of files: `more`, `cat`
-- Editing files: `vi`, `vim`, `emacs`, `gedit`
+- Editing files: `vi`, `vim`, `emacs`, `gedit`, `nano` (and many others...)
 
 #### Examples
 
