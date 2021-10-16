@@ -112,7 +112,7 @@ The `strace` command can be used to trace the execution of any binary. The follo
 $labmachine> strace ls
 ```
 
-The output lists the sequence of system calls as a consequence of running `ls`. Among these systems calls, `execve` at the beginning and `write` at the end can be lightlighted respectively as the system calls responsible to change the original process image (duplicated Shell) to the `ls` image and the writing of the current directory contents to the standard output.
+The output lists the sequence of system calls as a consequence of running `ls`. Among these systems calls, `execve` at the beginning and `write` at the end can be highlighted, respectively, as the system calls responsible to change the original process image (duplicated Shell) to the `ls` image and the writing of the current directory contents to the standard output.
 
 By default, `strace` displays all system calls for the given executable. To display only a specific system call, the `-e` option can be used as follows:
 
