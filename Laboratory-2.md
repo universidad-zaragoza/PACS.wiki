@@ -188,7 +188,7 @@ $labmachine> perf stat -r 5 ls
 
 In the previous example, `ls` is run 5 times and the mean count for each event, along with a ratio of std-dev/mean is printed.
 
-#### Exercise 4: Similarly to the previous exercise, for a sufficiently large N size value, run the `perf` profiler for four different runs: i) standard matmult + clock, ii) standard matmult + gettimeofday, iii) Eigen + clock, and iv) Eigen + gettimeofday. Dump the studied statistics to the report, perform cross-comparisons among the runs stating the main differences, and reason about such differences.
+#### Exercise 4: Similarly to the previous exercise, for a sufficiently large N size value, run the `perf` profiler for four different runs: i) standard matmult + clock, ii) standard matmult + gettimeofday, iii) Eigen + clock, and iv) Eigen + gettimeofday. Dump the most interesting statistics to the report, perform cross-comparisons stating the main differences, and reason about such differences.
 
 ## Final notes
 
