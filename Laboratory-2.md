@@ -155,7 +155,7 @@ To filter the list just showing a list of events available in a specific categor
 With the `stat` option and no particular events specified in the command line, `perf` runs a command and collects by default some common performance statistics during the execution of such a command, which would be enough for our purpose. For example:
 
 ```
-$labmachine> perf stat ./fibonacci
+$labmachine> perf stat ls
 ```
 
 The displayed stats indicate the following:
@@ -175,18 +175,18 @@ Note that other metrics like the operating frequency (in GHz) or the instruction
 The `-e` option can be used to collect just specific events, which are separated with no space:
 
 ```
-$labmachine> perf stat -e cycles,instructions ./fibonacci
+$labmachine> perf stat -e cycles,instructions ls
 ```
 
-The above example just shows the cycles and instructions after the `fibonacci` run.
+The above example just shows the cycles and instructions after the `ls` run.
 
 It is also possible to use `perf stat` to run the same test workload multiple times and get for each count, the standard deviation from the mean. To do so, use the `-r` option as follows:
 
 ```
-$labmachine> perf stat -r 5 ./fibonacci
+$labmachine> perf stat -r 5 ls
 ```
 
-In the previous example, `fibonacci` is run 5 times and the mean count for each event, along with a ratio of std-dev/mean is printed.
+In the previous example, `ls` is run 5 times and the mean count for each event, along with a ratio of std-dev/mean is printed.
 
 #### Exercise 4: Similarly to the previous exercise, for a sufficiently large N size value, run the `perf` profiler for four different runs: i) standard matmult + clock, ii) standard matmult + gettimeofday, iii) Eigen + clock, and iv) Eigen + gettimeofday. Dump the studied statistics to the report, perform cross-comparisons among the runs stating the main differences, and reason about such differences.
 
