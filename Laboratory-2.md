@@ -25,7 +25,7 @@ The `clock()` function is defined in the `ctime` header file and returns the app
 ```
 clock_t clock();
 ```
-The function does not use any argument. On success, `clock()` returns the execution time of the program until now. On failure, it returns -1 casted to type `clock_t`. The value returned is expressed in clock ticks, which are units of time of a constant but system-specific length. The epoch used as reference by `clock()` varies between systems, but it is related to the program execution (generally its launch). To calculate the actual processing time of a program, the value returned by `clock()` shall be compared to a value returned by a previous call to the same function.
+The function does not use any argument. On success, `clock()` returns the execution time of the program, referred to as the elapsed time from the program launch to the call of the function. On failure, it returns -1 casted to type `clock_t`. The value returned is expressed in clock ticks, which are units of time of a constant but system-specific length. The epoch used as reference by `clock()` varies between systems, but it is related to the program execution (generally its launch). To calculate the actual processing time of a program, the value returned by `clock()` shall be compared to a value returned by a previous call to the same function.
 
 #### Example
 
