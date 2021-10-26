@@ -92,7 +92,7 @@ int main() {
     return 0;
 }
 ```
-The above program displays to the standard output the elapsed number of seconds and the additional number of microseconds from January 1st, 1970.
+The above program displays to the standard output the elapsed number of seconds (integer part) and the additional number of microseconds (fraction part) from January 1st, 1970.
 
 Remember that you can always refer to the Linux manual for further details:
 
