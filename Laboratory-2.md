@@ -59,7 +59,7 @@ The above example shows in the standard output the execution time of a program c
 The `gettimeofday()` function from the `sys/time.h` library accurately measures the time it takes to execute certain operation or a piece of code of a program. The function gets the system's clock time. Such a time value is expressed in elapsed seconds and microseconds since 00:00:00, January 1st, 1970 (Unix Epoch). The `gettimeofday()` function theoretically offers a precision of microseconds. Its syntax is as follows:
 
 ```
-int gettimeofday (struct timeval * tp, struct timezone *tz);
+int gettimeofday (struct timeval *tp, struct timezone *tz);
 ```
 
 The first argument points to a `timeval` structure. This structure is declared as follows in `sys/time.h` header file:
