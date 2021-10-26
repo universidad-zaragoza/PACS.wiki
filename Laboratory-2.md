@@ -70,7 +70,7 @@ struct timeval {
   suseconds_t tv_usec;   //used to register microseconds
 }
 ```
-The `timeval` structure represents a calendar time. The `tv_sec` field refers to the number of seconds since the epoch, whereas `tv_usec` are the additional microseconds after the number of seconds calculation since the epoch.
+The `timeval` structure represents a calendar time. The `tv_sec` field refers to the number of seconds since the epoch, whereas `tv_usec` are the additional microseconds after the number of `tv_sec` seconds calculated since the epoch.
 
 The second argument points to the `timezone` structure. It should normally be set to NULL because `struct timezone` is obsolete. This argument is for backwards compatibility only.
 
