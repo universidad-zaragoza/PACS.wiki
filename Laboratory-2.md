@@ -152,7 +152,7 @@ Press ENTER to scroll down in the list of events and `q` to exit from that list.
 
 To filter the list just showing a list of events available in a specific category, use `perf list` followed by the category name: `hw`, `sw`, `cache`, `pmu`, etcetera. For instance, `perf list sw` displays the list of software pre-defined events in Linux.
 
-With the `stat` option and no particular events specified in the command line, `perf` runs a command and collects by default some common performance statistics during the execution of such a command, which would be enough for our purpose. For example:
+With the `stat` option and no particular events specified in the command line, `perf` runs a command and collects by default some common performance statistics during the execution of such a command, which will be enough for our purpose. For example:
 
 ```
 $labmachine> perf stat ls
