@@ -172,7 +172,7 @@ The displayed stats indicate the following:
 
 Note that other metrics like the operating frequency (in GHz) or the instructions per cycle (IPC) can be derived from the previous stats.
 
-The `-e` option can be used to collect just specific events, which are separated with no space:
+The `-e` option can be used to collect just specific events, which are separated with commas:
 
 ```
 $labmachine> perf stat -e cycles,instructions ls
