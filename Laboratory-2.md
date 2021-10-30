@@ -188,15 +188,15 @@ $labmachine> perf stat -r 5 ls
 
 In the previous example, `ls` is run 5 times and the mean count for each event, along with a ratio of std-dev/mean is printed.
 
-#### Exercise 4: Similarly to the previous exercise, for a sufficiently large N size value, run the `perf` profiler for four different runs: i) standard matmult + clock, ii) standard matmult + gettimeofday, iii) Eigen + clock, and iv) Eigen + gettimeofday. Dump the most interesting statistics to the report, perform cross-comparisons stating the main differences, and reason about such differences.
+#### Exercise 4: Similarly to the previous exercise, for a sufficiently large N size value, run the `perf` profiler for four different runs: i) standard matmult + clock, ii) standard matmult + gettimeofday, iii) Eigen + clock, and iv) Eigen + gettimeofday. Dump the most interesting statistics in the report, perform cross-comparisons stating the main differences, and reason about such differences.
 
 ## Recommendations for the Report
 
 * Run n times those experiments involving time to avoid spurious results. Report median values and the standard deviation.
 * Exercise 1: Are there any differences between `time` (user and real) and `clock()`? Justify such differences.
 * Exercise 2: What is the relative overhead of the initialization code section with respect to the entire execution as the problem size increases? Is it possible to relate somehow the system, user, and real times with the results given by `gettimeofday()`?
-* Exercise 3: Choose at least 4 different system calls from the `strace` outputs showing differences in the number of calls (could be even 0 calls) between two different runs (e.g., Eigen + time vs. Eigen + gettimeofday, or standard matmult + gettimeofday vs. Eigen + gettimeofday) and reason about the differences. There is no need to dump into de report the entire outputs from `strace`, but just for the chosen system calls.
-* Exercise 4: Choose at least 4 different metrics/stats from the `perf` outputs showing differences between two different runs (e.g., Eigen + time vs. Eigen + gettimeofday, or standard matmult + gettimeofday vs. Eigen + gettimeofday) and reason about the differences. There is no need to dump into de report the entire outputs from `perf`, but just for the chosen metrics.
+* Exercise 3: Choose at least 4 different system calls from the `strace` outputs showing differences in the number of calls (could be even 0 calls) between two different runs (e.g., Eigen + time vs. Eigen + gettimeofday, or standard matmult + gettimeofday vs. Eigen + gettimeofday) and reason about the differences. There is no need to dump in the report the entire outputs from `strace`, but just for the chosen system calls.
+* Exercise 4: Choose at least 4 different metrics/stats from the `perf` outputs showing differences between two different runs (e.g., Eigen + time vs. Eigen + gettimeofday, or standard matmult + gettimeofday vs. Eigen + gettimeofday) and reason about the differences. There is no need to dump in the report the entire outputs from `perf`, but just for the chosen metrics.
 
 Should you have any question about how to elaborate the report, please contact me at: alvabre@unizar.es
 
