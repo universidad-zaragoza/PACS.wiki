@@ -192,7 +192,7 @@ In the previous example, `ls` is run 5 times and the mean count for each event, 
 
 ## Recommendations for the Report
 
-* Run n times those experiments involving time to avoid spurious results. Report median values and the standard deviation.
+* Run n times those experiments involving time to mitigate the effect of spurious results. Report mean values and the standard deviation.
 * Exercise 1: Are there any differences between `time` (user and real) and `clock()`? Justify such differences.
 * Exercise 2: What is the relative overhead of the initialization code section with respect to the entire execution as the problem size increases? Is it possible to relate somehow the system, user, and real times with the results given by `gettimeofday()`?
 * Exercise 3: Choose at least 4 different system calls from the `strace` outputs showing differences in the number of calls (could be even 0 calls) between two different runs (e.g., Eigen + time vs. Eigen + gettimeofday, or standard matmult + gettimeofday vs. Eigen + gettimeofday) and reason about the differences. There is no need to dump in the report the entire outputs from `strace`, but just for the chosen system calls.
