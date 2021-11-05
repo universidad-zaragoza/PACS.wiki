@@ -12,7 +12,7 @@ Completing this assignment requires to submit both the sequential and the
 parallel version of a &pi; approximation algorithm with the responses to the
 specific questions of this document in an up to 4-page report, which should be submitted through moodle.
 The source codes of your programs should be submitted as well in another moodle assignment.
-The deadline for the submission is **November, 20<sup>th</sup> 2020, end of day**. Please remember to
+The deadline for the submission is **November, 25<sup>th</sup> 2021, end of day**. Please remember to
 concisely answer the questions in your final report. 
 
 Fixes, comments, suggestions... to improve this lab are welcome. Please send them to @dariosg.
@@ -21,10 +21,11 @@ Fixes, comments, suggestions... to improve this lab are welcome. Please send the
 
 As previous labs, the code is available in the [class
 repo](https://github.com/universidad-zaragoza/pacs/Laboratory-3). Please ensure
-that you have downloaded the lastest version of the code, and remember that to
+that you have downloaded the latest version of the code, and remember that to
 avoid issues compiling the program, the repository uses `cmake` as build
-system. The main
-[README.md](https://github.com/universidad-zaragoza/PACS/blob/master/README.md)
+system. Direct compilation without `cmake` is not recommended.
+
+The main [README.md](https://github.com/universidad-zaragoza/PACS/blob/master/README.md)
 file of the repo provides extra information on `cmake` and how to build and run
 the applications on Linux, mac OS, and Windows. _Please note that this last
 platform is not officially supported_.
