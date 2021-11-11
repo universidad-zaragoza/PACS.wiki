@@ -20,7 +20,7 @@ Fixes, comments, suggestions... to improve this lab are welcome. Please send the
 ## Preliminaries
 
 As previous labs, the code is available in the [class
-repo](https://github.com/universidad-zaragoza/pacs/Laboratory-3). Please ensure
+repo](https://github.com/universidad-zaragoza/PACS/tree/master/Laboratory-3). Please ensure
 that you have downloaded the latest version of the code, and remember that to
 avoid issues compiling the program, the repository uses `cmake` as build
 system. Direct compilation without `cmake` is not recommended.
