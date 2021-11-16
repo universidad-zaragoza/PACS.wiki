@@ -4,7 +4,7 @@ Profiling is a form of dynamic program analysis that measures a variety of progr
 
 Profiling is achieved by instrumenting either the program source code or its binary executable form using a code profiler tool. Profilers may use a number of different techniques, such as event-based, statistical, instrumented, and simulation methods. This lab covers instrumented and event-based profiling.
 
-The assignment of this lab consists of four exercises spread across the lab description. A **report with 4 single-column pages (at most)** summarizing the results and conclusions of the lab exercises should be submitted before **November, 7th** through Moodle. Only the **two source codes from the Exercise 2** should be submitted in separate files through the same Moodle resource. **See the last but one section of the lab description for further details about the report contents**.
+The assignment of this lab consists of four exercises spread across the lab description. A **report with 4 single-column pages (at most)** summarizing the results and conclusions of the lab exercises should be submitted before **November, 7th** through Moodle. The 4-page limitation refers to everything, including references and appendices (if any). Only the **two source codes from the Exercise 2** should be submitted in separate files through the same Moodle resource. **See the last but one section of the lab description for further details about the report contents**.
 
 ## Goals of the Lab Session
 
