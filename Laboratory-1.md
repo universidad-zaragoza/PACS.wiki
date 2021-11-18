@@ -436,7 +436,7 @@ This assignment solicits to code variable sized NxN matrices to be multiplied. T
 
 <img src=figures/matmult.png width=300 height=150>
 
-Be sure that your matrix multiplication algorithm works by trying small matrix dimensions and debugging when necessary. Once the algorithm works, there is no need to print out the results of any computation. The data type of the matrices should be **double** and the elements should be prefixed at any value or randomly generated (prefixed here means that the program should not ask the user for values from the standard input). Either static or dynamic memory allocations can be used, although the use of the latter is preferred to adjust the memory requirements at runtime and to test the program with large matrices (e.g., N=1000).
+Be sure that your matrix multiplication algorithm works by trying small matrix dimensions and debugging when necessary. Once the algorithm works, there is no need to print out the results of any computation. The data type of the matrices should be **double** and the elements should be prefixed at any value or randomly generated (prefixed here means that the program should not ask the user for values from the standard input). Either static or dynamic memory allocations can be used, although the use of the latter is preferred to adjust the memory requirements at runtime and to test the program with large matrices (e.g., N>1000).
 
 ### Eigen Math Library
 
@@ -461,6 +461,15 @@ Eigen uses by default the available vectorization of Intel processors to compute
 The last part deals with the performance evaluation of the three matrix multiplication versions: i) standard, ii) Eigen with vectorization (default in Eigen), and iii) Eigen without vectorization. Use the `time` command, already studied in theory lessons, to obtain the execution times.
 
 The report should contain an **experimental evaluation consisting of a graph (or table) plotting the execution times for every coded version and reasonably varying the NxN matrix sizes to show significant performance differences, as well as a comparison/discussion of the plotted results (not only what can be seen in the graph but also why such performance differences appear)**. The source code of the three versions will be submitted in separate files through the same Moodle resource, and should not be included within the report. There is no template for the report, but it should contain the names of each of you and not to be longer than **2 single-column pages**. The 2-page limitation refers to everything, including references and appendices (if any). Of course, just one member of the couple has to submit the report through Moodle.
+
+## Recommendations for the Report
+
+* Run n times the experiments to mitigate the effect of spurious results. Report number of runs, mean values, standard deviation, and justify high standard deviation numbers (if any).
+* Discussions about the computational complexity of each algorithm are recommended.
+* Justify the chosen memory allocation policy (static vs. dynamic).
+* The `time` command reports user, system, and real times. It is recommeded to reason about these three metrics or at least justify the reason behind the selection of one of them.
+
+Should you have any question about how to elaborate the report, please contact me at: alvabre@unizar.es
 
 ## Final notes
 
