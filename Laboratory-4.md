@@ -5,8 +5,8 @@
 This lab advances the knowledge on parallel programming and builds two key
 components often present in parallel applications: a multi-producer
 multi-consumer queue and a thread pool. The first provides an element to store
-and feed tasks or works to the working threads that continuously try to fetch
-tasks from the queue and then execute them. To code both components, you will
+and feed tasks, or jobs, to the working threads that continuously try to fetch and
+then execute them. To code both components, you will
 extensively manage `std::mutex`, `std::condition_variable`, and
 `std::thread`. The goals of the lab are: i) think in possible parallelization
 strategies based on splitting the work into task, ii) implement a simple thread pool that decouples
@@ -15,13 +15,11 @@ parallelization strategies (splitting by rows, by columns, by square regions...)
 
 As an example of a parallel application that can benefit from working in parallel, this lab
 employs a ray tracer. The idea of this application comes from a [teaching
-innovation project](https://doi.org/10.1145/3338698.3338886) done by multiple
-faculty of the [Computer Science](https://diis.unizar.es) at the University of
-Zaragoza.
+innovation project](https://doi.org/10.1016/j.jpdc.2021.05.008) done by the PACS faculty and other members of the [Computer Science](https://diis.unizar.es) department at the University of Zaragoza.
 
 Completing this assignment requires to submit the 2-page report and the source
 code of the thread-safe queue and the thread pool. The deadline for the
-submission is **December, 4<sup>th</sup> 2020**. Please remember to concisely
+submission is **December, 17<sup>th</sup> 2021**. Please remember to concisely
 answer the questions in your final report.
 
 ## Preliminaries
@@ -30,7 +28,7 @@ As previous labs, the code is available in the [class
 repo](https://github.com/universidad-zaragoza/PACS/tree/master/Laboratory-4). Please ensure
 that you have downloaded the last version of the code, and remember that to
 avoid issues compiling the program, the repository uses `cmake` as build
-system. The main
+system. Compiling without `cmake` is **not** recommended. The main
 [README.md](https://github.com/universidad-zaragoza/PACS/blob/master/README.md)
 file of the repo provides extra information on `cmake` and how to build and run
 the applications on Linux, mac OS, and Windows. _Please note that this last
@@ -50,9 +48,9 @@ algorithm is computational intensive and takes quite a long time to converge
 (about 1 or 2 hours for a good quality result for a simple virtual scene, and
 even days in the case of more complex scenes).
 
-A common ray tracing parallelization strategy is to subdivide the image into
+A common ray tracing parallelization strategy is to divide the image into
 different tiles or regions, converting the computation of each of the tiles
-into a render task to be executed. Since the amount of work per task varies
+into an independent render task to be executed. Since the amount of work per task varies
 depending on the geometry and other properties of the virtual scene, this
 problem can benefit from a dynamic task scheduling, where threads pick tasks
 from a thread-safe queue instead of executing a static assignment as in
@@ -63,7 +61,9 @@ Laboratory 3. The parallelization strategies can be based on:
 
 A general thread pool allows to receive tasks during all its lifetime, but for
 this particular problem, we are going to enqueue all the tasks at the beginning
-of the application, and then, wait for their completion.
+of the application, and then, wait for their completion. _Please note that this fact
+simplifies the implementation as it does not require a mechanism for signaling the end
+of the application._
 
 ## Code organization
 
@@ -214,7 +214,8 @@ wrote a seminal [paper](https://www.cs.rochester.edu/u/scott/papers/1996_PODC_qu
 they describe a non-blocking concurrent queue. Implement Michael and Scott's queue and compare its
 performance with the blocking, `std::mutex` version. For the comparison, write a small benchmark
 where multiple threads continuously push and pop integer values from a queue. For the implementation, you
-will need compare and swap operations such as the ones provided by the [atomic](https://en.cppreference.com/w/cpp/atomic/atomic/compare_exchange) header.
+will need compare and swap operations such as the ones provided by the [atomic](https://en.cppreference.com/w/cpp/atomic/atomic/compare_exchange) header. _Please note that the lock free queue may not provide better performance depending
+on the benchmark._
 
 ## Final notes
 
