@@ -1,4 +1,4 @@
-# Some Building Blocks of Parallel Programming
+# Two Building Blocks of Parallel Programming: queues and thread pools
 
 ## Introduction
 
