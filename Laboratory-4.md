@@ -106,7 +106,7 @@ bool try_pop(T& value)
 {
   // to-do: this function does not block,
   // if the queue is empty, it returns false, otherwise
-  // it writes the front of the queue in value and returns true
+  // it writes the front of the queue in `value` and returns true
 }
 
 void wait_and_pop(T& value)
