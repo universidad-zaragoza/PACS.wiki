@@ -223,8 +223,6 @@ In these equations, (x<sub>0</sub>, y<sub>0</sub>) stand for the coordinates of 
 
 [^1]: Feel free to implement any other problem of your consideration as far as the complexity is similar.
 
-***UPDATED***
-
 **Overall Task.** For this final part of the lab description, measure or elaborate the following metrics for *at least one of the* previous exercises. *These metrics are intended for characterizing the application itself, specially the OpenCL key points. Consider the methodological approaches seen in the course or anything else you consider. In any case, please, describe your approach in the report.*
 * Execution time of the overall program
 * Execution time of the kernel
@@ -232,16 +230,14 @@ In these equations, (x<sub>0</sub>, y<sub>0</sub>) stand for the coordinates of 
 * Throughput of the kernel. *Effective work per second*
 * Memory footprint of the program. *Pay special attention to the OpenCL kernel*
 
-***END UPDATED***
-
 # What should I submit?
 The following documents and resources must be delivered at Moodle. The material requested below will refer to at least one of the three implementations proposed in the "Basic kernel programming" section of this lab. Keep the obvious, the rest of the lab script is intended to help you with this final part, please, do not forget it. 
 
 Specifically, it must be delivered:
-- A **report** detailing: the answers to the questions asked in the "Basic kernel programming" section, the rationale behind the design and implementation decisions taken, and whatever you consider important enough. Length: approximately 10 to 15 pages. As expected, I do not just look for quantity but also I am looking for quality. Separately, they worth nothing.  
+- A **report** detailing: the answers to the questions asked in the "Basic kernel programming" section, the rationale behind the design and implementation decisions taken, and whatever you consider important enough. Length: approximately 5 to 10 pages. As expected, I do not just look for quantity but also I am looking for quality. Separately, they worth nothing.  
 - *Source Files* used.
 
-**Deadline**: The deadline for the submission is **December, 18th 2020**.
+**Deadline**: The deadline for the submission is **December, ??th 2021**.
 
 # Final notes
 
