@@ -40,9 +40,12 @@ The ray tracer generates a 2D image from a 3D representation of a virtual
 scene, including geometry and optical properties of the objects and physical
 characterizations of cameras and light sources. In practice, the algorithm
 simulates light transport paths across the virtual scene in order to obtain the
-final color that reaches each of the pixels of the image. Paths are generated
-from the camera and traverse each pixel independently. Since the computation
-associated to each pixel is independent, the algorithm is highly
+final color that reaches each of the pixels of the image. The actual number of
+samples per pixel is 4 times [samps](https://github.com/universidad-zaragoza/PACS/blob/f285004c55495a5ad2dcf9ab83571241692abddf/Laboratory-4/smallpt_thread_pool.cpp#L234). 
+The renderer divides each pixel into four subpixels, then renders each one
+independently with samps samples, and, finally, averages the four results.
+Paths are generated from the camera and traverse each pixel independently. 
+Since the computation associated to each pixel is independent, the algorithm is highly
 parallelizable. Moreover, such a parallelization is worthwhile because the
 algorithm is computational intensive and takes quite a long time to converge
 (about 1 or 2 hours for a good quality result for a simple virtual scene, and
