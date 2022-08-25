@@ -56,9 +56,7 @@ In the case of using Windows + puTTy, it will be necessary to execute a program 
 
 In regard of text editors to code C++ programs in the lab machine, we can use editors such as vi or vim, which will allow us to write programs without the need for windows, or others such as emacs or gedit where we will work with windows and therefore it will be necessary to add the –X option to the ssh command. The decision of which text editor to use is entirely up to you.
 
-Last but not least, a Shell terminal can be shared using the tmate command. To do so, type "tmate" in the lab machine's Shell. Below the terminal window, highlighted in yellow color, a very large token after an "ssh session" message should be displayed (for example: 7smk4PxIiMtgjrr8DL5DiLObb@am2.tmate.io). Then, the ssh session connection can be shared using the generated token ID with your mates so that they can access your terminal. That is, your mate lauches this command in the local host: "ssh 7smk4PxIiMtgjrr8DL5DiLObb@am2.tmate.io" to start sharing a common Shell terminal.
-
-For the first lab, it is highly recommended to follow the steps below individually and, presumably by the end or after the lab session, to complete the C++ code assignment working in pairs using tmate or sharing the screen with any other application.
+For the first lab, it is highly recommended to follow the steps below individually and, presumably by the end or after the lab session, to complete the C++ code assignment working in pairs.
 
 ## A Brief Summary of the Shell
 
