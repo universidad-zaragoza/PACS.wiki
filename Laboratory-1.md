@@ -20,6 +20,8 @@ All the lab sessions will take place at lab 0.06B. This lab consists of:
 
 The installed Operating System (OS) is CentOS Linux 7.6.1810 in every lab machine. After the lab session, anyone wishing to use a lab machine remotely can do so through a Secure Shell (SSH) application protocol client program. This client will establish a connection with a chosen lab machine and will give you access to it. In the case of Linux/UNIX operating systems (including MacOS), the ssh command is installed by default.
 
+**Outside lab hours, three lab machines will be available 24/7 for you to use remotely, with IPs 10.3.17.XXX, 10.3.17.YYY, and 10.3.17.ZZZ. Please, contact the PACS faculty if any of these machines cannot be reached.**
+
 Let's see how a remote connection works. Consider your own machine to be referred to as the local machine/host. Once a Shell terminal has been opened in the local host, the following command can be used to launch a Shell in a lab machine:
 
 ```
@@ -28,9 +30,9 @@ $localhost> ssh username@machine_IP
 
 Where:
 
-- `username` refers to the user identifier (character 'a' + NIP). If you still do not have a UZ account (or do not remember your password), log in as a guest using these credentials: guest/diis7d5 
+- `username` refers to the user identifier (character 'a' + NIP). If you still do not have a UZ account (or do not remember your password), log in as a guest using the following credentials. Username: guest. Password: diis7d5.
 
-- `machine_IP` is the IP assigned to the lab machine in front of you, which can be retrieved typing the command "ifconfig" in a lab machine Shell. Write down the IP of your lab machine so that you can access remotely to it whenever you want. It is convenient to use always the same lab machine and preferably outside lab hours. Otherwise other users working in the same machine may introduce some noise in your reported results.
+- `machine_IP` is the IP assigned to the lab machine in front of you, which can be retrieved typing the command "ifconfig" in a lab machine Shell.
 
 Example:
 
