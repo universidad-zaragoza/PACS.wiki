@@ -12,49 +12,17 @@
 
 - Code basic C++ sequential programs, learn how to use a library, Eigen math library, and evaluate performance.
 
-## Lab Environment: Machine Names, Remote Access, and Terminal Sharing
+## Lab Environment
 
 All the lab sessions will take place at lab 0.06B. This lab consists of:
 
-- 13 machines named from lab006-171 (IP: 10.3.17.171) to lab006-183 (IP: 10.3.17.183). Every machine has an Intel Core i3-6100 processor @ 3.70 GHz (2 x86_64 cores) with 8192 MB of RAM.
+- 13 machines. Every machine has an Intel Core i3-6100 processor @ 3.70 GHz (2 x86_64 cores) with 8192 MB of RAM.
 
-The installed Operating System (OS) is CentOS Linux 7.6.1810 in every lab machine. After the lab session, anyone wishing to use a lab machine remotely can do so through a Secure Shell (SSH) application protocol client program. This client will establish a connection with a chosen lab machine and will give you access to it. In the case of Linux/UNIX operating systems (including MacOS), the ssh command is installed by default.
+- The installed Operating System (OS) is CentOS Linux 7.6.1810.
 
-**Outside lab hours, three lab machines will be available 24/7 for you to use remotely, with IPs 10.3.17.XXX, 10.3.17.YYY, and 10.3.17.ZZZ. Please, contact the PACS faculty if any of these machines cannot be reached.**
+For those who have used any lab machine (including hendrix) before and would like to change the access password, follow this [link](https://webdiis.unizar.es/cgi-bin/hendrix-pw). For those who have used any lab machine (including hendrix) before and do not remember the password, or simply have never used these services, follow this [link](https://webdiis.unizar.es/cgi-bin/hendrix-newpw) to set up a new password.
 
-Let's see how a remote connection works. Consider your own machine to be referred to as the local machine/host. Once a Shell terminal has been opened in the local host, the following command can be used to launch a Shell in a lab machine:
-
-```
-$localhost> ssh username@machine_IP
-```
-
-Where:
-
-- `username` refers to the user identifier (character 'a' + NIP). If you still do not have a UZ account (or do not remember your password), log in as a guest using the following credentials. Username: guest. Password: diis7d5.
-
-- `machine_IP` is the IP assigned to the lab machine in front of you, which can be retrieved typing the command "ifconfig" in a lab machine Shell.
-
-Example:
-
-```
-$localhost> ssh a731730@10.3.17.174
-```
-
-**Important notice (1):** unless a [VPN connection to UNIZAR](https://sicuz.unizar.es/comunicaciones/vpn/conexi%C3%B3n-vpn-inicio) is configured in the local host, the SSH access to the lab machines has to be done through another server, such as pilgor, acting as a gateway. To do so, simply establish an SSH connection to the machine pilgor (pilgor.cps.unizar.es), and once logged in, establish a second SSH connection to the lab machine.
-
-**Important notice (2):** for those who have used any lab machine (including hendrix) before and would like to change the access password, follow this [link](https://webdiis.unizar.es/cgi-bin/hendrix-pw). For those who have used any lab machine (including hendrix) before and do not remember the password, or simply have never used these services, follow this [link](https://webdiis.unizar.es/cgi-bin/hendrix-newpw) to set up a new password.
-
-In the case of using a Windows OS in the local machine, the ssh command is not available by default. It is necessary to install additional software (e.g., puTTy or MobaXterm), which will establish a connection with the lab machine using the SSH protocol. Another option is to install a Linux/UNIX virtual machine (e.g., VirtualBox), start the virtual OS on top of the native Windows OS and make the SSH connection through the Shell as shown above. For Windows 10 users, Windows Subsystem for Linux (WSL) is another option to run a Linux terminal environment on a Windows OS. More details about how to configure WSL can be found [here](https://wiki.ubuntu.com/WSL).
-
-For those applications that use the window manager and we want to run them in the lab machine, we must export/send the windows over the network from the lab machine to the local host so that it can show them to us. If the local host's OS is Linux/UNIX, just add the `–X` option to the ssh command as follows:
-
-```
-$localhost> ssh -X username@machine_IP
-```
-
-In the case of using Windows + puTTy, it will be necessary to execute a program (e.g., Xming) that emulates the windows of the lab machine since the Windows and Linux/UNIX window managers are not compatible. More details about how to configure ssh and Xming in a Windows environment can be found in this [link](http://webdiis.unizar.es/asignaturas/PROG1/doc/anuncios/programar_en_hendrix_desde_casa.pdf) facilitated by the faculty of the Programming course, where the machine name hendrix-ssh.cps.unizar.es should be replaced by your lab machine IP.
-
-In regard of text editors to code C++ programs in the lab machine, we can use editors such as vi or vim, which will allow us to write programs without the need for windows, or others such as emacs or gedit where we will work with windows and therefore it will be necessary to add the –X option to the ssh command. The decision of which text editor to use is entirely up to you.
+There exist many text editors to code C++ programs such as vi or vim, which will allow us to write programs without the need for windows, or other windows-based editors like emacs or gedit. The decision of which text editor to use is entirely up to you.
 
 For the first lab, it is highly recommended to follow the steps below individually and, presumably by the end or after the lab session, to complete the C++ code assignment working in pairs.
 
