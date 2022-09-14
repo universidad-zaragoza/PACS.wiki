@@ -69,38 +69,11 @@ Autocomplete is a useful function to speed up the writing of a command line. Pre
 15. cd ../home/username/Desktop
 16. pwd
 ```
-**Important notice (3):** In the case of using the guest account instead of yours, commands #12 and #15 should be replaced by `cd /export/home/guest/Desktop` and `cd ../export/home/guest/Desktop`, respectively.
+**Important notice:** In the case of using the guest account instead of yours, commands #12 and #15 should be replaced by `cd /export/home/guest/Desktop` and `cd ../export/home/guest/Desktop`, respectively.
 
 Commands #12 and #15 refer to the same directory. The difference lies in that the former uses an absolute path from "/" to reach the directory destination (no matter what the current directory is), whereas the latter uses a relative path from the current directory (/proc) to reach the destination.
 
-### Copying Files and Directories between Two Different Machines
-
-The secure copy (scp) command-line can be used to securely copying files and directories between two different locations. When copying data with scp, both the files and password are encrypted so that anyone snooping on the traffic does not get any sensitive information. The scp command syntax is as follows:
-
-```
-$localhost> scp source_file username@machine_IP:destination_file
-```
-Where:
-
-- `source_file` refers to the source file to be transferred from the local host.
-- `destination_file` refers to the absolute path where the source file is copied in the destination machine.
-
-Example:
-
-```
-$localhost> scp lab1_materials.tar.gz a731730@10.3.17.174:/home/a731730
-```
-The above command copies the lab1_materials.tar.gz file to /home/a731730 in machine 10.3.17.174. This command should be run in a second Shell from the local host, after changing the current directory to that where lab1_materials.tar.gz is to be found. In other words, the command assumes that the user is located in the directory containing lab1_materials.tar.gz. Otherwise, the path to the compressed file should be included before the file name. Notice too that no previous ssh connection to the destination machine is required in the second Shell to copy the file with the scp command.
-
-The following example, also launched in the local host, works the other way around. That is, copying a source file from the lab machine to the local host (remember that "." refers to the current directory -in the local host-):
-
-```
-$localhost> scp a731730@10.3.17.174:/home/a731730/lab1_materials.tar.gz .
-```
-
-In the case of Windows, applications like WinSCP or FileZilla allow to securely transfer files from one location to another using the graphical interface.
-
-**Download the lab1_materials.tar.gz file from either Moodle or the GitHub code tab to the local host and copy it to your $HOME directory in the lab machine. If you do not have a local machine, simply download the zipped file to the lab machine. Then, unzip the file using the command:**
+**Download the lab1_materials.tar.gz file from either Moodle or the GitHub code tab and copy it to your $HOME directory. Then, unzip the file using the command:**
 
 ```
 $labmachine> tar -xzvf lab1_materials.tar.gz
