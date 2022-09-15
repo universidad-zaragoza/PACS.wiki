@@ -14,17 +14,21 @@
 
 ## Lab Environment
 
-All the lab sessions will take place at lab 0.06B. This lab consists of:
+Most of the the lab sessions will take place at lab 0.06. This lab consists of:
 
-- 13 machines. Every machine has an Intel Core i3-6100 processor @ 3.70 GHz (2 x86_64 cores) with 8192 MB of RAM.
+- 30 machines with an Intel Core i3-6100 processor @ 3.70 GHz (2 x86_64 cores) with 8192 MB of RAM.
 
-- The installed Operating System (OS) is CentOS Linux 7.6.1810.
+- CentOS Linux 7.6.1810 Operating System (OS).
+
+Lab 0.05 includes the following hardware:
+
+- 29 machines with an Intel Core i5-6500 processor @ 3.2 GHz with 16384 MB of RAM.
+
+- CentOS Linux 7.6.1810 OS.
 
 For those who have used any lab machine (including hendrix) before and would like to change the access password, follow this [link](https://webdiis.unizar.es/cgi-bin/hendrix-pw). For those who have used any lab machine (including hendrix) before and do not remember the password, or simply have never used these services, follow this [link](https://webdiis.unizar.es/cgi-bin/hendrix-newpw) to set up a new password.
 
 There exist many text editors to code C++ programs such as vi or vim, which will allow us to write programs without the need for windows, or other windows-based editors like emacs or gedit. The decision of which text editor to use is entirely up to you.
-
-For the first lab, it is highly recommended to follow the steps below individually and, presumably by the end or after the lab session, to complete the C++ code assignment working in pairs.
 
 ## A Brief Summary of the Shell
 
