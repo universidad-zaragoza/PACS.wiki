@@ -385,16 +385,16 @@ Be sure that your matrix multiplication algorithm works by trying small matrix d
 
 ### Eigen Math Library
 
-The next part is to code the same algorithm using the Eigen library. To do so, download the Eigen 3.3.7 package version from Moodle or GitHub and unzip the contents in $HOME/PACS/lab1. The disk requirements of this library are just 13 MB. You can see this information by typing:
+The next part is to code the same algorithm using the Eigen library. To do so, download the Eigen 3.4.0 package version from Moodle or GitHub and unzip the contents in $HOME/PACS/lab1. Be patient, it may take some time. The disk requirements of this library are just 17 MB. You can see this information by typing:
 
 ```
-$> du -sh $HOME/PACS/lab1/eigen-3.3.7
+$> du -sh $HOME/PACS/lab1/eigen-3.4.0
 ```
 
 The downloaded library is a headers-only Eigen implementation, meaning that the library compiles with the application, so just refer to the directory where the Eigen library is to be found when compiling your program with the flag `-I`. The flag `-O2` sets the optimization level of the compilation, please find the meaning in the [g++ manual](https://gcc.gnu.org/onlinedocs/gcc/Optimize-Options.html).
 
 ```
-$> g++ -O2 -Wall -I $HOME/PACS/lab1/eigen-3.3.7/ my_eigen_matmult.cpp -o my_eigen_matmult
+$> g++ -O2 -Wall -I $HOME/PACS/lab1/eigen-3.4.0/ my_eigen_matmult.cpp -o my_eigen_matmult
 ```
 
 [Here](http://eigen.tuxfamily.org/dox/index.html) you will find detailed information about how to use Eigen for matrix multiplication. In contrast to the previous standard implementation, the Eigen-based version should occupy a fewer number of code lines. Assume the same conditions about the variable matrix sizes, generation of the element values, and the memory allocation policy as in the previous assignment for a fair performance comparison in the next part.
