@@ -16,7 +16,7 @@
 
 Most of the the lab sessions will take place at lab 0.06. This lab consists of:
 
-- 30 machines with an Intel Core i3-6100 processor @ 3.70 GHz (2 x86_64 cores) with 8192 MB of RAM.
+- 30 machines with an Intel Core i3-6100 processor @ 3.7 GHz (2 x86_64 cores) with 8192 MB of RAM.
 
 - CentOS Linux 7.6.1810 Operating System (OS).
 
