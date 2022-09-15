@@ -413,7 +413,7 @@ The report should contain an **experimental evaluation consisting of a graph (or
 * Discussions about the computational complexity of each algorithm are recommended.
 * Justify the chosen memory allocation policy (static vs. dynamic).
 * The `time` command reports user, system, and real times. It is recommended to reason about these three metrics.
-* Any additional consideration or comparison that you may find interesting to reason about, please include it in the report.
+* Any additional consideration or comparison that you may find interesting to reason about (e.g., performance comparison in two different machines or compiler optimizations), please include it in the report.
 
 Should you have any question about how to elaborate the report, please contact me at: alvabre@unizar.es
 
