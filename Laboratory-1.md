@@ -36,7 +36,7 @@ A command line interpreter or Shell is a user interface that is navigated by typ
 
 Extended information and usage for every command can be obtained by typing: `man command_name`
 
-The next subsections summarize basic commands about the management of files, directories, synchronous/asynchronous execution, standard input/output (I/O), processes, and so on. Unless otherwise stated, all the examples are to be run in the lab machine.
+The next subsections summarize basic commands about the management of files, directories, synchronous/asynchronous execution, standard input/output (I/O), processes, and so on.
 
 ### Autocomplete function
 
