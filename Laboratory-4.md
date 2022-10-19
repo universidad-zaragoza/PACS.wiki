@@ -19,7 +19,7 @@ innovation project](https://doi.org/10.1016/j.jpdc.2021.05.008) done by the PACS
 
 Completing this assignment requires to submit the 2-page report and the source
 code of the thread-safe queue and the thread pool. The deadline for the
-submission is **December, 17<sup>th</sup> 2021**. Please remember to concisely
+submission is **December, 16<sup>th</sup> 2022**, end of day. Please remember to concisely
 answer the questions in your final report.
 
 ## Preliminaries
