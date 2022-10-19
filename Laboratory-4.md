@@ -210,7 +210,7 @@ on the application, `std::packaged_task` could help to write a better implementa
 Also, you would only need to measure performance for your application and not the ray
 tracer.
 
-## [Optional] Question &beta;: Implement a lock free queue with `std::atomic`
+## [Optional] [Difficult] Question &beta;: Implement a lock free queue with `std::atomic`
 
 More advanced queues use lock-free operations to reduce their serial parts. Michael and Scott 
 wrote a seminal [paper](https://www.cs.rochester.edu/u/scott/papers/1996_PODC_queues.pdf) where 
