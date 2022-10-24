@@ -40,7 +40,7 @@ lab, we are going to implement another approximation based on Taylor series.
 
 With a Taylor series, &pi; can be approximated as
 
-![Pi Taylor Approximation](figures/pi_taylor.png "Pi Taylor Approximation"){width=300,height=100}
+![Pi Taylor Approximation](figures/pi_taylor.png "Pi Taylor Approximation")
 
 ### Code 1: sequential
 
