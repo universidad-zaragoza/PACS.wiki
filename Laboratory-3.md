@@ -59,6 +59,14 @@ numeric precision. Also, the program uses
 [std::setprecision](https://en.cppreference.com/w/cpp/io/manip/setprecision) to
 print as many decimal digits as possible.
 
+Tip: to compile only one of the binary target, you can type `make` followed by the target; e.g.,
+
+```bash
+# assuming the current directory is build-debug/Laboratory-3
+make # compile all the binaries
+make pi_taylor_sequential # compile only one binary, also works for pi_taylor_parallel and pi_taylor_parallel_kahan
+```
+
 ### Question 1
 
 What is the goal of the `std::stoll` function?
