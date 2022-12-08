@@ -229,7 +229,7 @@ In these equations, (x<sub>0</sub>, y<sub>0</sub>) stand for the coordinates of 
 * Memory footprint of the program. *Pay special attention to the OpenCL kernel*
 
 # What should I submit?
-The following documents and resources must be delivered at Moodle. The material requested below will refer to at least one of the three implementations proposed in the "Basic kernel programming" section of this lab. Keep the obvious, the rest of the lab script is intended to help you with this final part, please, do not forget it. 
+The following documents and resources must be delivered at Moodle. The material requested below will refer to at least one of the three implementations proposed in the "Basic kernel programming" section of this lab. The rest of the lab script sections and its questions are intended to help you with this final part, please, do not address that part in the following report. 
 
 Specifically, it must be delivered:
 - A **report** detailing: the answers to the questions asked in the "Basic kernel programming" section, the rationale behind the design and implementation decisions taken, and whatever you consider important enough. Length: approximately 5 to 10 pages. As expected, I do not just look for quantity but also I am looking for quality. Separately, they worth nothing.  
