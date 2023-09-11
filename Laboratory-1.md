@@ -14,17 +14,11 @@
 
 ## Lab Environment
 
-Most of the the lab sessions will take place at lab 0.06. This lab consists of:
+Lab sessions will take place at lab 0.06B. This lab consists of:
 
 - 30 machines with an Intel Core i3-6100 processor @ 3.7 GHz (2 x86_64 cores) with 8192 MB of RAM.
 
 - CentOS Linux 7.6.1810 Operating System (OS).
-
-Lab 0.05 includes the following hardware:
-
-- 29 machines with an Intel Core i5-6500 processor @ 3.2 GHz with 16384 MB of RAM.
-
-- CentOS Linux 7.6.1810 OS.
 
 For those who have used any lab machine (including hendrix) before and would like to change the access password, follow this [link](https://webdiis.unizar.es/cgi-bin/hendrix-pw). For those who have used any lab machine (including hendrix) before and do not remember the password, or simply have never used these services, follow this [link](https://webdiis.unizar.es/cgi-bin/hendrix-newpw) to set up a new password.
 
