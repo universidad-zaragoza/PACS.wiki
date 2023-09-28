@@ -52,7 +52,7 @@ int main() {
 
 The above example shows in the standard output the execution time of a program computing some Fibonacci numbers. To convert the returned value to seconds, it is necessary to divide the returned value by the macro `CLOCKS_PER_SEC`. Options `fixed` and `setprecision()` are used to adjust the precision of the returned value.
 
-#### Exercise 1: Measure the execution time of both your standard matrix multiplication and Eigen-based (only with vectorization) programs from the previous lab, including the memory allocations, matrix element initializations, and the actual matrix multiplication using `clock()`. Try different N sizes, compare the results with those from the `time` command, and extract conclusions. For a fair and meaningful comparison, run the instrumented program and `time` as a single command line. In case of no completion of the assignment from lab 1, the materials of this lab (See Moodle) include two versions of the matrix multiplication that can be used for this purpose.
+#### Exercise 1: Measure the execution time of both your standard matrix multiplication and Eigen-based (only with vectorization) programs from the previous lab using `clock()`, including everything in the code, that is, the memory allocations, matrix element initializations, and the actual matrix multiplication. Try different N sizes, compare the results with those from the `time` command, and extract conclusions. For a fair and meaningful comparison, run the instrumented program and `time` as a single command line. In case of no completion of the assignment from lab 1, the materials of this lab (See Moodle) include two versions of the matrix multiplication that can be used for this purpose.
 
 ### gettimeofday()
 
