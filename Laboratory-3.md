@@ -96,15 +96,15 @@ The
 [Laboratory-3](https://github.com/universidad-zaragoza/PACS/tree/master/Laboratory-3)
 directory includes a
 [pi_taylor_parallel.cc](https://github.com/universidad-zaragoza/PACS/blob/master/Laboratory-3/pi_taylor_parallel.cc)
-skeleton that can help you with the task.  Please note that the implementation
-can split the work among threads in a similar way that the
+skeleton that can help you with the task.  Please note that the implementation can follow a fork-join schema where
+each thread receives a unique chunk of work in a similar way that the
 [saxpy-scaling](https://github.com/universidad-zaragoza/PACS/blob/master/code_examples/saxpy_scaling.cc)
 does. Also, you are free to change the arguments of the `pi_taylor_chunk`
 function at your own convenience.
 
-The main required tasks are the completion of the `pi_taylor_chunk` function
-that computes the coefficients for certain steps, the thread creation and
-management, and the final add reduction to get the &pi; value.
+The main required goals of this lab are 3: 1) the completion of the `pi_taylor_chunk` function
+that computes the coefficients for certain steps, 2) the thread creation and
+management, 3) and the final add reduction to get the &pi; value.
 
 Your implementation cannot use any mechanism, such as `std::mutex`, to protect
 concurrent access to not thread-safe methods and shared variables. For example,
