@@ -12,7 +12,7 @@ Completing this assignment requires to submit both the sequential and the
 parallel version of a &pi; approximation algorithm with the responses to the
 specific questions of this document in an up to 2-page report, which should be submitted through moodle.
 The source codes of your programs should be submitted as well in another moodle assignment.
-The deadline for the submission is **December, 2<sup>th</sup> 2022, end of day**. Please remember to
+The deadline for the submission is **December, 3<sup>th</sup> 2023, end of day**. Please remember to
 concisely answer the questions in your final report. 
 
 Fixes, comments, suggestions... to improve this lab are welcome. Please send them to @dariosg.
