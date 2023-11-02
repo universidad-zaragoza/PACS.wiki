@@ -141,7 +141,7 @@ point values that you add by reduction at the end of the chunk of the program.
 This type of additions can also reduce numeric precision, but, fortunately,
 there are algorithms such as the [Kahan summation
 algorithm](https://en.wikipedia.org/wiki/Kahan_summation_algorithm) that reduce
-the error. Modify the code to include Kahan summation and compare the execution time
+the error. Modify the code to include Kahan summation (within each thread and at the final reduction) and compare the execution time
 for 4294967295 steps and 4 threads. To enhance Kahan's advantage, switch the floating
 point type to `float`.
 
