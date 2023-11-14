@@ -43,6 +43,12 @@ $prompt> g++ source.cpp -o executable -I[PATH_TO_CIMG] -lm -lpthread -lX11
 
 Next, we show a code that will load an image, dump some statistics about the loaded image and finally accessing to a given pixel. 
 ```cpp
+#define cimg_use_jpeg
+#include <iostream>
+#include "CImg.h"
+using namespace cimg_library;
+
+
 int main(){
   CImg<unsigned char> img("image.jpg");  // Load image file "image.jpg" at object img
 
@@ -61,6 +67,11 @@ int main(){
 }
 
 ```
+In order to compile you need the following order_
+```
+$prompt> g++ source.cpp -o executable -I[PATH_TO_CIMG] -lm -lpthread -lX11 -ljpeg
+```
+
 **Task.** Write a code that reads an image from a file, dumps image data into an array and prompts the value of a chosen pixel in the screen. There is an example of a image in the repository, in any case, you can chose whatever image you want. 
 
 **Task.** Extend the previous work by modifying the original image with a crossing blue line in the middle of the image and check the result by displaying it on the screen.
