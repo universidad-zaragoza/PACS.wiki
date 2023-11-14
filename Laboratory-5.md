@@ -66,7 +66,7 @@ int main(){
 **Task.** Extend the previous work by modifying the original image with a crossing blue line in the middle of the image and check the result by displaying it on the screen.
 
 # Fundamentals of OpenCL API
-In this part of the lab, we present the part of the OpenCL API to write code in order to: setup the environment, communicate host<->device, simple kernel programming, and synchronization basics.
+In this step, we present the basic OpenCL API to write code in order to: setup the environment, communicate host<->device, simple kernel launching, and synchronization basics.
 
 Along this section, the following resources will be helpfull:
 * Abbreviated reference card of the OpenCL API version 2.1 (https://www.khronos.org/files/opencl21-reference-guide.pdf)
@@ -74,6 +74,12 @@ Along this section, the following resources will be helpfull:
  
 
 ## Environment Setup
+In order to setup the environment, from the command line we have to execute the script at `/opt/intel/oneapi/setvars.sh`.
+```
+$prompt> . /opt/intel/oneapi/setvars.sh
+```
+After that, you can check with the `clinfo` command that some devices have been found in the system.
+
 In this section, we will develop a basic program to set up the basic OpenCL environment and to familiarize with the API for that purpose. To begin with, please have a look to `basic_environ.c`. In that file, you should find an "almost" complete scheme of an OpenCL program until the creation of the `command_queue`. The first task is completing the code in `basic_environ.c`, start by completing each appearance of  "/\*\*\*???\*\*\*/". Pay attention to the selection of the device to use. Next, complete this basic OpenCL program and dump on the screen more information about the platform and the devices.
 
 In order to compile you need the following order
