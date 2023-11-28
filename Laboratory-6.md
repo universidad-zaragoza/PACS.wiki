@@ -1,14 +1,14 @@
 # Heterogeneous Programming in OpenCL
 
 The objectives of the current laboratory session are the following:
-* Implement a runtime engine that uses the two acceleration devices, multicore CPU and GPU, available on the department's machines of both labs 0.06 and 1.02.
+* Implement a runtime engine that uses the two acceleration devices, multicore CPU and GPU, available on the department's machines of lab 0.06.
 * Design a concurrent application that takes advantage of all possible parallelism. 
 * Characterize the concurrent application by measuring time of either the communication or the computation (kernel).
 
 # Problem Description
 Let's assume that we have a set of images in JPG format. For that set of images, we will apply some transformation like the ones seen in the previous lab session (you can also propose another transformations of similar complexity). This transformation will be applied to all the images of the original image set. 
 
-The processing of the image stream must concurrently use the two acceleration devices available in labs 0.06 and 1.02, both multi-core and GPU. Workload balancing can adopt two approaches: issue each image of the stream to a device, or split each image among both devices.
+The processing of the image stream must concurrently use the two acceleration devices available in lab 0.06 machines, both multi-core and GPU. Workload balancing can adopt two approaches: issue each image of the stream to a device, or split each image among both devices.
 
 
 ## The set of images
