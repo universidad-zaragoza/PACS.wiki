@@ -2,6 +2,7 @@
 
 The objectives of the current laboratory session are the following:
 * Implement a runtime engine that uses the two acceleration devices, multicore CPU and GPU, available on the department's machines of lab 0.06.
+* As an alternative environment, it is allowed to use a singular machine called *berlin* at 'berlin.unizar.es'. There you will find two NVIDIA A10 GPU cards under the saem openCL platform.
 * Design a concurrent application that takes advantage of all possible parallelism. 
 * Characterize the concurrent application by measuring time of either the communication or the computation (kernel).
 
@@ -19,8 +20,10 @@ Concerning the results of this heterogeneous application, we cannot save in our 
 # Once the application is implemented, it is requested: 
 * A detailed analysis of the execution times and performance of the application.
 * A measurement of the workload unbalance of the two devices in your approach.
-* Determine the bottleneck of the heterogeneous execution.
+* Determine the bottleneck of the heterogeneous execution. Bottlenecks can be found at different application levels. For example, in case of two different devices working cooperatively, one of them will perform worse. But, when focussing on one of them which part of the work is limiting the most the total performance: computation or communication.  
 * Comparison of the execution time with the non-heterogeneous alternative: multi-core or GPU only.
+* Berlin users: Although *berlin* has a CPU and a GPU you are not meant to use both of them if you do not want. Instead, you can use the two GPU that are under the same OpenCL platform. Then, for this platform, the non-heterogeneous scenario will correspond with just one GPU and the heterogeneous one with both GPUs in use.  
+
 
 # What should I submit?
 
@@ -28,7 +31,7 @@ The following documents and resources must be delivered at Moodle. The material 
 
 Specifically, it must be delivered:
 
-* A **report** detailing: the answers to the requests asked in the present script and an explanation of your approach to solving the problem on the heterogeneous platform (and whatever you consider important enough). Pay special attention to describe load balancing, memory management, and kernels running on each device. An analysis of the capacity of your implementation to adapt to new execution environments, different set of input images or different transformations to be carried out. Length: approximately 8 to 12 pages. 
+* A **report** detailing: the answers to the requests asked in the present script and an explanation of your approach to solving the problem on the heterogeneous platform (and whatever you consider important enough). Pay special attention to describe load balancing, memory management, and kernels running on each device. An analysis of the capacity of your implementation to adapt to new execution environments, different set of input images or different transformations to be carried out. Length: up to approximately 12 pages. 
 
 * **Source files** used.
 
