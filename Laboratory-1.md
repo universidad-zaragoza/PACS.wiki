@@ -14,11 +14,11 @@
 
 ## Lab Environment
 
-Lab sessions will take place at lab 0.06B. This lab consists of:
+Lab sessions will take place at labs 0.06A and 0.06B. These labs consists of:
 
-- 30 machines with an Intel Core i3-6100 processor @ 3.7 GHz (2 x86_64 cores) with 8192 MB of RAM.
+- 24 machines with a 12th Generation Intel Core i7-12700 processor @ 2.1 GHz (20 x86_64 cores), 16 TB of RAM.
 
-- CentOS Linux 7.6.1810 Operating System (OS).
+- CentOS Stream 8 Operating System (OS).
 
 For those who have used any lab machine (including hendrix) before and would like to change the access password, follow this [link](https://webdiis.unizar.es/cgi-bin/hendrix-pw). For those who have used any lab machine (including hendrix) before and do not remember the password, or simply have never used these services, follow this [link](https://webdiis.unizar.es/cgi-bin/hendrix-newpw) to set up a new password.
 
@@ -365,7 +365,7 @@ The command quit (q) allows to exit from the gdb environment.
 
 ## Programming Basics
 
-This section is organized in three parts: 1) program a basic code consisting of a matrix multiplication, 2) do the same as the previous part but using the Eigen C++ math library, and 3) compare both solutions in terms of execution time. This lab finishes upon completion of these three assignments and writing of a report to be submitted before **September, 24th** through Moodle. More details about what the report should contain can be found below.
+This section is organized in three parts: 1) program a basic code consisting of a matrix multiplication, 2) do the same as the previous part but using the Eigen C++ math library, and 3) compare both solutions in terms of execution time. This lab finishes upon completion of these three assignments and writing of a report to be submitted before **September, 29th** through Moodle. More details about what the report should contain can be found below.
 
 ### Standard Matrix Multiplication
 
@@ -393,13 +393,11 @@ $> g++ -O2 -Wall -I $HOME/PACS/lab1/eigen-3.4.0/ my_eigen_matmult.cpp -o my_eige
 
 [Here](http://eigen.tuxfamily.org/dox/index.html) you will find detailed information about how to use Eigen for matrix multiplication. In contrast to the previous standard implementation, the Eigen-based version should occupy a fewer number of code lines. Assume the same conditions about the variable matrix sizes, generation of the element values, and the memory allocation policy as in the previous assignment for a fair performance comparison in the next part.
 
-Eigen uses by default the available vectorization of Intel processors to compute the solution. Figure out how such a vectorization can be deactivated from the source code to come up with two different versions of an Eigen matrix multiplication implementation: with and [without vectorization](http://eigen.tuxfamily.org/index.php?title=FAQ#Vectorization).
-
 ### Performance Evaluation and Report
 
-The last part deals with the performance evaluation of the three matrix multiplication versions: i) standard, ii) Eigen with vectorization (default in Eigen), and iii) Eigen without vectorization. Use the `time` command, already studied in theory lessons, to obtain the execution times.
+The last part deals with the performance evaluation of the two matrix multiplication versions: i) standard and ii) Eigen-based. Use the `time` command to obtain execution times.
 
-The report should contain an **experimental evaluation consisting of a graph (or table) plotting the execution times for every coded version and reasonably varying the NxN matrix sizes to show significant performance differences, as well as a comparison/discussion of the plotted results (not only what can be seen in the graph but also why such performance differences appear)**. The source code of the three versions will be submitted in separate files through the same Moodle resource, and should not be included within the report. There is no template for the report, but it should contain the names of each of you and not to be longer than **3 single-column pages**. The 3-page limitation refers to everything, including references and appendices (if any). Failure to comply with the page limit will result in a non evaluated report. Of course, just one member of the couple has to submit the report through Moodle.
+The report should contain an **experimental evaluation consisting of a graph (or table) plotting the execution times for every coded version and reasonably varying the NxN matrix sizes to show significant performance differences (runs should not take more than a few seconds), as well as a comparison/discussion of the plotted results (not only what can be seen in the graph but also why such performance differences appear)**. The source code of the two versions will be submitted in separate files through the same Moodle resource, and should not be included within the report. There is no template for the report, but it should contain the names of each of you and not to be longer than **2 single-column pages**. The 2-page limitation refers to everything, including references and appendices (if any). Failure to comply with the page limit will result in a non evaluated report. Of course, just one member of the couple has to submit the report through Moodle.
 
 ## Recommendations for the Report
 
@@ -407,7 +405,7 @@ The report should contain an **experimental evaluation consisting of a graph (or
 * Discussions about the computational complexity of each algorithm are recommended.
 * Justify the chosen memory allocation policy (static vs. dynamic).
 * The `time` command reports user, system, and real times. It is recommended to reason about these three metrics.
-* Any additional considerations or comparisons that you may find interesting to reason about (e.g., performance comparison in two different machines or compiler optimizations) are welcome to be included in the report.
+* Any additional considerations or comparisons that you may find interesting to reason about (e.g., performance comparison in two different machines, compiler optimizations, stressing the CPU with other program instances while running our experiments, etc.) are welcome to be included in the report.
 
 Should you have any question about how to elaborate the report, please contact me at: alvabre@unizar.es
 
