@@ -76,6 +76,7 @@ Commands #12 and #15 refer to the same directory. The difference lies in that th
 ```
 $> tar -xzvf lab1_materials.tar.gz
 ```
+Note that symbols `$>` refer to the prompt of the Shell and should not be included in the command-line order.
 
 ### Directories (Create, Remove, Listing)
 
