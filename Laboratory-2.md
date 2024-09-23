@@ -4,7 +4,7 @@ Profiling is a form of dynamic program analysis that measures a variety of progr
 
 Profiling is achieved by instrumenting either the program source code or its binary executable form using a code profiler tool. Profilers may use a number of different techniques, such as event-based, statistical, instrumented, and simulation methods. This lab covers instrumented and event-based profiling.
 
-The assignment of this lab consists of four exercises spread across the lab description. A **report with 4 single-column pages (at most)** summarizing the results and conclusions of the lab exercises should be submitted before **October, 20th** through Moodle. The 4-page limitation refers to everything, including references and appendices (if any). Only the **two source codes from the Exercise 2** should be submitted in separate files through the same Moodle resource. **See the last but one section of the lab description for further details about the report contents**.
+The assignment of this lab consists of four exercises spread across the lab description. A **report with 3 single-column pages (at most)** summarizing the results and conclusions of the **exercises 2, 3, and 4** should be submitted before **October, 20th** through Moodle. The 3-page limitation refers to everything, including references and appendices (if any). Only the **two source codes from the Exercise 2** should be submitted in separate files through the same Moodle resource. **See the last but one section of the lab description for further details about the report contents**.
 
 ## Goals of the Lab Session
 
@@ -52,7 +52,7 @@ int main() {
 
 The above example shows in the standard output the execution time of a program computing some Fibonacci numbers. To convert the returned value to seconds, it is necessary to divide the returned value by the macro `CLOCKS_PER_SEC`. Options `fixed` and `setprecision()` are used to adjust the precision of the returned value.
 
-#### Exercise 1: Measure the execution time of both your standard matrix multiplication and Eigen-based (only with vectorization) programs from the previous lab using `clock()`, including everything in the code, that is, matrix declarations, memory allocations, matrix element initializations, and the actual matrix multiplication. Try different N sizes, compare the results with those from the `time` command, and extract conclusions. For a fair and meaningful comparison, run the instrumented program and `time` as a single command line. In case of no completion of the assignment from lab 1, the materials of this lab (See Moodle) include two versions of the matrix multiplication that can be used for this purpose.
+Exercise 1: Measure the execution time of both your standard matrix multiplication and Eigen-based programs from the previous lab using `clock()`, including everything in the code, that is, matrix declarations, memory allocations, matrix element initializations, and the actual matrix multiplication. Try different N sizes, compare the results with those from the `time` command, and extract conclusions. For a fair and meaningful comparison, run the instrumented program and `time` as a single-command line.
 
 ### gettimeofday()
 
@@ -100,7 +100,7 @@ Remember that you can always refer to the Linux manual for further details:
 $labmachine> man gettimeofday
 ```
 
-#### Exercise 2: Separate the clean standard matrix multiplication code from lab 1 (removing the `clock()` calls from the previous exercise) into two pieces of code and obtain the execution time of each piece using `gettimeofday()`. One piece of code should exclusively refer to the computation of the matrix multiplication. The other part should contain everything else, including the matrix declarations, memory allocations, and initializations. Try different N size values, compare the results with those from the `time` command, and extract conclusions. Again, for a fair comparison, run the instrumented program and `time` as a single command line. Finally, do the same with the clean Eigen-based version with vectorization and compare results.
+#### Exercise 2: Separate the clean standard matrix multiplication code from lab 1 (removing the `clock()` calls from the previous exercise) into two pieces of code and obtain the execution time of each piece using `gettimeofday()`. One piece of code should exclusively refer to the computation of the matrix multiplication. The other part should contain everything else, including the matrix declarations, memory allocations, and initializations. Try different N size values, compare the results with those from the `time` command, and extract conclusions. Again, for a fair comparison, run the instrumented program and `time` as a single command line. Finally, do the same with the clean Eigen-based version and compare results.
 
 ### strace command
 
@@ -136,7 +136,7 @@ $labmachine> strace -c ls
 
 The "calls" column indicates how many times a particular system call was executed. The "seconds" column states the accumulated amount of seconds running each type of system call. The "% time" indicates the percentage of the total system execution time dedicated to run a specific type of system call.
 
-#### Exercise 3: For a sufficiently large N size value, run the `strace` command with the `-c` option for both the instrumented standard matrix multiplication and the Eigen-based (with vectorization) programs with the `clock()` and `gettimeofday()` functions. That is, four different runs of the `strace` command are requested: i) standard matmult + clock, ii) standard matmult + gettimeofday, iii) Eigen + clock, and iv) Eigen + gettimeofday. Include in the report the most interesting results from the four outputs, perform cross-comparisons among them stating the main differences, and reason about such differences.
+#### Exercise 3: For a sufficiently large N size value, run the `strace` command with the `-c` option for both the instrumented standard matrix multiplication and the Eigen-based programs, both with the `gettimeofday()` function. That is, two different runs of the `strace` command are requested: i) standard matmult + gettimeofday and ii) Eigen + gettimeofday. Include in the report the most interesting results from the two outputs, perform cross-comparisons among them stating the main differences, and reason about such differences.
 
 ## Event-based Profiling
 
@@ -188,15 +188,14 @@ $labmachine> perf stat -r 5 ls
 
 In the previous example, `ls` is run 5 times and the mean count for each event, along with a ratio of std-dev/mean is printed.
 
-#### Exercise 4: Similarly to the previous exercise, for a sufficiently large N size value, run the `perf` profiler for four different runs: i) standard matmult + clock, ii) standard matmult + gettimeofday, iii) Eigen + clock, and iv) Eigen + gettimeofday. Dump the most interesting statistics in the report, perform cross-comparisons stating the main differences, and reason about such differences.
+#### Exercise 4: Similarly to the previous exercise, for a sufficiently large N size value, run the `perf` profiler for two different runs: i) standard matmult + gettimeofday and ii) Eigen + gettimeofday. Dump the most interesting statistics in the report, perform cross-comparisons stating the main differences, and reason about such differences.
 
 ## Recommendations for the Report
 
 * Run n times those experiments involving time to mitigate the effect of spurious results. Report number of runs, mean values, standard deviation, and justify high standard deviation numbers (if any).
-* Exercise 1: Are there any differences between `time` (user and real) and `clock()`? Justify such differences.
 * Exercise 2: What is the relative overhead of the initialization code section with respect to the entire execution as the problem size increases? Is it possible to relate somehow the system, user, and real times with the results given by `gettimeofday()`?
-* Exercise 3: Choose at least 4 different system calls from the `strace` outputs showing differences in the number of calls (could be even 0 calls) between different runs (i.e., Eigen + clock vs. Eigen + gettimeofday, standard matmult + gettimeofday vs. Eigen + gettimeofday, etcetera) and reason about the differences. There is no need to dump in the report the entire outputs from `strace`, but just for the chosen system calls.
-* Exercise 4: Choose at least 4 different metrics/stats from the `perf` outputs showing differences between different runs (i.e., Eigen + clock vs. Eigen + gettimeofday, standard matmult + gettimeofday vs. Eigen + gettimeofday, etcetera) and reason about the differences. There is no need to dump in the report the entire outputs from `perf`, but just for the chosen metrics.
+* Exercise 3: Choose a number of different system calls from the `strace` outputs showing differences in the number of calls (could be even 0 calls) between the two different runs and reason about the differences. There is no need to dump in the report the entire outputs from `strace`, but just for the chosen system calls.
+* Exercise 4: Choose a number of different metrics/stats from the `perf` outputs showing differences between different the two runs and reason about them. There is no need to dump in the report the entire outputs from `perf`, but just for the chosen metrics.
 
 Should you have any question about how to elaborate the report, please contact me at: alvabre@unizar.es
 
