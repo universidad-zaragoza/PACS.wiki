@@ -119,7 +119,7 @@ and perform an scalability analysis, including a plot and some measurement of
 the variability of the program, such as the
 [coefficient of variation](https://en.wikipedia.org/wiki/Coefficient_of_variation).
 
-`pilgor.cps.unizar.es` can be your testing machine to avoid thread over-suscription,
+`pilgor.cps.unizar.es` or `berlin.unizar.es` can be your testing machine to avoid thread over-suscription,
 a situation that occurs when the number of threads is larger than the number of execution
 contexts of the physical hardware.  
 
