@@ -19,7 +19,7 @@ innovation project](https://doi.org/10.1016/j.jpdc.2021.05.008) done by the PACS
 
 Completing this assignment requires to submit the 2-page report and the source
 code of the thread-safe queue and the thread pool. The deadline for the
-submission is **November, 17<sup>th</sup> 2023**, end of day. Please remember to concisely
+submission is **November, 15<sup>th</sup> 2024**, end of day. Please remember to concisely
 answer the questions in your final report.
 
 ## Preliminaries
@@ -201,7 +201,12 @@ Think in possible parallelization strategies and run them with the `smallpt_thre
 Plot the execution times (with the tested configurations on the X axe) and try to justify your findings.
 For example, does working with large regions provide more or less opportunities for speeding up the applications? Why?
 
-## [Optional] Question &alpha;: Use the thread pool with another problem
+## [Optional] Question &alpha;: Remove the sleep in wait
+
+The simplest implementation uses a sleep to wait until the workers have completed all the task.
+Please use other mechanism also seen in class to remove the sleep call.
+
+## [Optional] Question &beta;: Use the thread pool with another problem
 
 Once you have run the parallel ray tracer and verify that the queue and the
 thread pool work, you can reuse them to run tasks in other applications. Please
@@ -210,7 +215,7 @@ on the application, `std::packaged_task` could help to write a better implementa
 Also, you would only need to measure performance for your application and not the ray
 tracer.
 
-## [Optional] [Difficult] Question &beta;: Implement a lock free queue with `std::atomic`
+## [Optional] [Difficult] Question &gamma;: Implement a lock free queue with `std::atomic`
 
 More advanced queues use lock-free operations to reduce their serial parts. Michael and Scott 
 wrote a seminal [paper](https://www.cs.rochester.edu/u/scott/papers/1996_PODC_queues.pdf) where 
