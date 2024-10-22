@@ -203,8 +203,10 @@ For example, does working with large regions provide more or less opportunities 
 
 ## [Optional] Question &alpha;: Remove the sleep in wait
 
-The simplest implementation uses a sleep to wait until the workers have completed all the task.
-Please use other mechanism also seen in class to remove the sleep call.
+The simplest implementation of the `wait()` method uses an active waiting based on the
+[sleep_for](https://en.cppreference.com/w/cpp/thread/sleep_for) function to wait until
+the workers have completed all the task. Please use other mechanism also seen in class
+to remove the `sleep_for` call.
 
 ## [Optional] Question &beta;: Use the thread pool with another problem
 
