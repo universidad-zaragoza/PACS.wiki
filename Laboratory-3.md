@@ -163,4 +163,4 @@ When you run the program with as many threads as cores on the testing machine,
 is the work balanced among the threads and in the over-suscription case?
 
 _Comment: If you run this test in `pilgor.cps.unizar.es`, remember that it has 96 execution contexts
-divided into 2 sockets with 2-SMT, simultaneous multithreading, 24-core processor with the [ThaiSan](https://en.wikichip.org/wiki/hisilicon/microarchitectures/taishan_v110) microarchitecture. So running this test in your regular computer or another machine from the lab, reduces the number of required threads to reach over-suscription._ 
+divided into 2 sockets with 2 Non-Uniform Memory Access (NUMA) nodes, each with 24 cores. The cores implement the [ThaiSan](https://en.wikichip.org/wiki/hisilicon/microarchitectures/taishan_v110) microarchitecture. So running this test in your regular computer or another machine from the lab, reduces the number of required threads to reach over-suscription._ 
