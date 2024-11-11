@@ -6,9 +6,14 @@ The objectives of the current laboratory session are the following:
   * Simple kernel programming
   * Host-Device synchronization basics 
 * Basic kernel programming
+  * Gaussian Blurring
+  * Sobel Edge Detection
+
+<!--
   * Image flip
   * Histogram
   * Image rotation
+--->
 
 # Previous steps
 Before starting with the execises, we will install the CImg Library. The CImg Library is a small and open-source C++ toolkit for image processing. The library can be downloaded from: <http://cimg.eu/files/CImg_latest.zip>. You can also find more documentation and tutorials at <http://cimg.eu/>
@@ -224,7 +229,42 @@ __kernel void pow_of_two(
 ```
 
 # Basic kernel programming
-In this section we propose three basic problems[^1] to be implemented by launching an OpenCL kernel with the core computations for each one. As a result and in order to check the correctness of each problem, plot on the screen the corresponding results, either numerical or transformed images. 
+In this section we propose two basic problems[^1] to be implemented by launching an OpenCL kernel with the core computations for each one. As a result and in order to check the correctness of each problem, plot on the screen the corresponding results, either numerical or transformed images. 
+
+* Gaussian Filtering. A Gaussian filter is an image processing tool used to smooth or blur an image, often for reducing noise or preparing an image for further processing like edge detection. The Gaussian filter applies a weighted average to each pixel, where pixels closer to the center of the filter have more influence than those further away. This method preserves image details better than simple averaging.
+
+    ## How the Gaussian Filter Works
+
+    * Gaussian Kernel: The filter uses a kernel (a matrix of values) that approximates the shape of a Gaussian function:
+
+    
+ ```math
+ G(x, y) = \frac{1}{2 \pi \sigma^2} e^{-\frac{x^2 + y^2}{2 \sigma^2}}
+ ```
+
+
+Here, σ is the standard deviation, which controls the amount of blurring. A larger σσ results in more significant blur.
+
+*
+    * Convolution Process: The Gaussian kernel is convolved over the image, meaning it is slid across the image and a weighted average is calculated for each pixel based on the surrounding pixels. This process produces a smoothing effect that reduces sharp changes in intensity, like noise, while preserving edges.
+
+    * Smoothing Effect: By adjusting σσ and the kernel size, the filter can provide a variable level of smoothness. This can reduce noise while keeping the general structure and edges of the image more intact than simpler averaging methods.
+
+    A typical 3x3 Gaussian kernel with $σ=1$ might look like this:
+
+
+$$\begin{pmatrix}
+0.0625 & 0.125 & 0.0625 \\
+0.125  & 0.25  & 0.125 \\
+0.0625 & 0.125 & 0.0625
+\end{pmatrix}$$
+
+More information at <https://www.southampton.ac.uk/~msn/book/new_demo/gaussian/> and <https://www.southampton.ac.uk/~msn/book/>
+
+* Sobel Edge Detection
+
+
+<!--
   * Image flip. Transform an image by flipping it over a central vertical axis. That is, this transformation has the same effect as seeing that image reflected in a mirror. The transformation should be done in-place, meaning that the same source buffer for the former image should hold the transformed image after the kernel execution. 
   * Histogram. Process a given image and calculate the histogram for each color channel: red, green, and blue. Each histogram has 256 entries to classify any possible value of the given image.
   * Image rotation. Transform an image by rotating it over the center of the image. The rotation angle should be given as an argument to the kernel. The resulting rotated image should be stored in a new output buffer. Remember the following equations:
@@ -234,7 +274,7 @@ In this section we propose three basic problems[^1] to be implemented by launchi
      y<sub>2</sub> = sin(angle) * (x<sub>1</sub> - x<sub>0</sub>) + cos(angle) * (y<sub>1</sub> - y<sub>0</sub>) + y<sub>0</sub>
 
 In these equations, (x<sub>0</sub>, y<sub>0</sub>) stand for the coordinates of the center point of the rotation transformation. (x<sub>1</sub>, y<sub>1</sub>) stand for the source point in the image and (x<sub>2</sub>, y<sub>2</sub>) refer to the destination point after the rotation transformations for the former point (x<sub>1</sub>, y<sub>1</sub>). More information at <https://homepages.inf.ed.ac.uk/rbf/HIPR2/rotate.htm>
-
+--->
 
 [^1]: Feel free to implement any other problem of your consideration as far as the complexity is similar.
 
