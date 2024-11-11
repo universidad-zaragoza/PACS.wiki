@@ -75,7 +75,7 @@ What is the goal of the `std::stoll` function?
 
 Once you have completed the function, please copy the time measurement code
 from any of the code snippets that uses `std::chrono` and run the program for
-16, 128, 1024, 1048576, and 4294967295 steps. Does the execution time
+16, 128, 1024, 1048576, 8388608, 67108864, 536870912, and 4294967295 steps. Does the execution time
 scales linearly with the number of steps?
 
 ### Question 3
