@@ -231,27 +231,23 @@ __kernel void pow_of_two(
 # Basic kernel programming
 In this section we propose two basic problems[^1] to be implemented by launching an OpenCL kernel with the core computations for each one. As a result and in order to check the correctness of each problem, plot on the screen the corresponding results, either numerical or transformed images. 
 
-* Gaussian Filtering. A Gaussian filter is an image processing tool used to smooth or blur an image, often for reducing noise or preparing an image for further processing like edge detection. The Gaussian filter applies a weighted average to each pixel, where pixels closer to the center of the filter have more influence than those further away. This method preserves image details better than simple averaging.
+## Gaussian Filtering ##
+A Gaussian filter is an image processing tool used to smooth or blur an image, often for reducing noise or preparing an image for further processing like edge detection. The Gaussian filter applies a weighted average to each pixel, where pixels closer to the center of the filter have more influence than those further away. This method preserves image details better than simple averaging.
 
-    ## How the Gaussian Filter Works
+### How the Gaussian Filter Works ###
+* Gaussian Kernel: The filter uses a kernel (a matrix of values) that approximates the shape of a Gaussian function:
 
-    * Gaussian Kernel: The filter uses a kernel (a matrix of values) that approximates the shape of a Gaussian function:
+```math
+      G(x, y) = \frac{1}{2 \pi \sigma^2} e^{-\frac{x^2 + y^2}{2 \sigma^2}}
+```
 
-    
- ```math
- G(x, y) = \frac{1}{2 \pi \sigma^2} e^{-\frac{x^2 + y^2}{2 \sigma^2}}
- ```
+Here, $σ$ is the standard deviation, which controls the amount of blurring. A larger $σ$ results in more significant blur.
 
+* Convolution Process: The Gaussian kernel is convolved over the image, meaning it is slid across the image and a weighted average is calculated for each pixel based on the surrounding pixels. This process produces a smoothing effect that reduces sharp changes in intensity, like noise, while preserving edges.
 
-Here, σ is the standard deviation, which controls the amount of blurring. A larger σσ results in more significant blur.
+* Smoothing Effect: By adjusting σσ and the kernel size, the filter can provide a variable level of smoothness. This can reduce noise while keeping the general structure and edges of the image more intact than simpler averaging methods.
 
-*
-    * Convolution Process: The Gaussian kernel is convolved over the image, meaning it is slid across the image and a weighted average is calculated for each pixel based on the surrounding pixels. This process produces a smoothing effect that reduces sharp changes in intensity, like noise, while preserving edges.
-
-    * Smoothing Effect: By adjusting σσ and the kernel size, the filter can provide a variable level of smoothness. This can reduce noise while keeping the general structure and edges of the image more intact than simpler averaging methods.
-
-    A typical 3x3 Gaussian kernel with $σ=1$ might look like this:
-
+A typical 3x3 Gaussian kernel with $σ=1$ might look like this:
 
 $$\begin{pmatrix}
 0.0625 & 0.125 & 0.0625 \\
@@ -261,7 +257,45 @@ $$\begin{pmatrix}
 
 More information at <https://www.southampton.ac.uk/~msn/book/new_demo/gaussian/> and <https://www.southampton.ac.uk/~msn/book/>
 
-* Sobel Edge Detection
+##Sobel Edge Detection##
+
+Sobel Edge Detection is a common technique used in image processing to detect edges by highlighting areas of rapid intensity change. It applies the Sobel operator, which calculates the gradient of the image intensity at each pixel, emphasizing regions with high spatial frequency—typically corresponding to edges. This method is simple, efficient, and can detect both horizontal and vertical edges.
+
+### How Sobel Edge Detection Works ###
+
+* The Sobel operator uses two convolution kernels (or filters):
+
+$Gx$: Detects edges in the horizontal direction (vertical edges in the image).
+
+$Gy$: Detects edges in the vertical direction (horizontal edges in the image).
+
+These kernels are defined as follows:
+
+* Sobel Kernel for the Horizontal Gradient ($Gx$):
+
+$$ Gx = \begin{pmatrix}
+-1 & 0 & 1 \\
+-2 & 0 & 2 \\
+-1 & 0 & 1
+\end{pmatrix}$$
+​
+* Sobel Kernel for the Vertical Gradient ($Gy$):
+
+$$ Gy = \begin{pmatrix}
+1 & 2 & 1 \\
+0 & 0 & 0 \\
+-1 & -2 & -1
+\end{pmatrix}$$
+​
+* Sobel Edge Detection Steps
+
+Apply Convolution: The image is convolved with both $Gx$ and $Gy$ kernels to get two gradient images: one for the horizontal gradient ($Gx$) and one for the vertical gradient ($Gy$).
+
+Calculate Gradient Magnitude: The magnitude of the gradient at each pixel is computed as:
+
+$$
+    G=\sqrt(Gx^2+Gy^2)
+$$
 
 
 <!--
