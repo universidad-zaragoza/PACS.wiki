@@ -265,38 +265,37 @@ Sobel Edge Detection is a common technique used in image processing to detect ed
 
 * The Sobel operator uses two convolution kernels (or filters):
 
-$Gx$: Detects edges in the horizontal direction (vertical edges in the image).
+$Gx$: Detects edges in the horizontal direction (vertical edges in the image). Sobel Kernel for the Horizontal Gradient ($Gx$):
 
-$Gy$: Detects edges in the vertical direction (horizontal edges in the image).
-
-These kernels are defined as follows:
-
-* Sobel Kernel for the Horizontal Gradient ($Gx$):
-
-$$ Gx = \begin{pmatrix}
+```math
+Gx = \begin{pmatrix}
 -1 & 0 & 1 \\
 -2 & 0 & 2 \\
 -1 & 0 & 1
-\end{pmatrix}$$
-​
-* Sobel Kernel for the Vertical Gradient ($Gy$):
+\end{pmatrix}
+```
 
-$$ Gy = \begin{pmatrix}
+$Gy$: Detects edges in the vertical direction (horizontal edges in the image). Sobel Kernel for the Vertical Gradient ($Gy$):
+
+```math
+Gy = \begin{pmatrix}
 1 & 2 & 1 \\
 0 & 0 & 0 \\
 -1 & -2 & -1
-\end{pmatrix}$$
-​
+\end{pmatrix}
+```
+
 * Sobel Edge Detection Steps
 
-Apply Convolution: The image is convolved with both $Gx$ and $Gy$ kernels to get two gradient images: one for the horizontal gradient ($Gx$) and one for the vertical gradient ($Gy$).
+  * Apply Convolution: The image is convolved with both $Gx$ and $Gy$ kernels to get two gradient images: one for the horizontal gradient ($Gx$) and one for the vertical gradient ($Gy$).
 
-Calculate Gradient Magnitude: The magnitude of the gradient at each pixel is computed as:
+  * Calculate Gradient Magnitude: The magnitude of the gradient at each pixel is computed as:
 
 $$
     G=\sqrt(Gx^2+Gy^2)
 $$
 
+Following links can be helpfull: <https://github.com/petermlm/SobelFilter/tree/master> and <https://medium.com/@twinnroshan/understanding-and-implementing-edge-detection-in-c-with-sobel-operator-31159f26587c>
 
 <!--
   * Image flip. Transform an image by flipping it over a central vertical axis. That is, this transformation has the same effect as seeing that image reflected in a mirror. The transformation should be done in-place, meaning that the same source buffer for the former image should hold the transformed image after the kernel execution. 
@@ -329,7 +328,7 @@ Specifically, it must be delivered:
 
 - *Source Files* used.
 
-**Deadline**: The deadline for the submission is **December, ??th 2023**.
+**Deadline**: The deadline for the submission is **December, ??th 2024**.
 
 # Final notes
 
