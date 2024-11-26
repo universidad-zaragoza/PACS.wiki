@@ -314,7 +314,7 @@ In these equations, (x<sub>0</sub>, y<sub>0</sub>) stand for the coordinates of 
 **Overall Task.** For this final part of the lab description, measure or elaborate the following metrics for *at least one of the* previous exercises. *These metrics are intended for characterizing the application itself, specially the OpenCL key points. Consider the methodological approaches seen in the course or anything else you consider. In any case, please, describe your approach in the report.*
 * Execution time of the overall program
 * Execution time of the kernel
-* Bandwidth to/from memory to/from kernel. *Amount data interchanged with memory for every second*
+* Bandwidth to/from memory to/from kernel. *Amount data interchanged with memory for every second*. From/to host memory to/from device memory and from/to kernel to/from memory
 * Throughput of the kernel. *Effective work per second*
 * Memory footprint of the program. *Pay special attention to the OpenCL kernel*
 
@@ -328,7 +328,7 @@ Specifically, it must be delivered:
 
 - *Source Files* used.
 
-**Deadline**: The deadline for the submission is **December, ??th 2024**.
+**Deadline**: The deadline for the submission is **December, 8th 2024**.
 
 # Final notes
 
