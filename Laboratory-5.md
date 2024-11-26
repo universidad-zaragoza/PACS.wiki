@@ -322,7 +322,7 @@ In these equations, (x<sub>0</sub>, y<sub>0</sub>) stand for the coordinates of 
 The following documents and resources must be delivered at Moodle. The material requested below will refer to at least one of the three implementations proposed in the "Basic kernel programming" section of this lab. The rest of the lab script sections and its questions are intended to help you with this final part, please, do not address that part in the following report. 
 
 Specifically, it must be delivered:
-- A **report** detailing: reasoned answers to the questions in section "Basic kernel programming", rationales behind the design, implementation and tuning decisions taken, and whatever you consider important enough. 
+- A **report** detailing: reasoned answers to the questions in section "Basic kernel programming", rationales behind the design, implementation and tuning decisions taken, and any additional information you deem significant. Clear and thorough explanations of these elements are critical for the lab's grading criteria.
 
 - Length: your choice. Not too much, not too little. 
 
