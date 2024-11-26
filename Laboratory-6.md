@@ -2,7 +2,7 @@
 
 The objectives of the current laboratory session are the following:
 * Implement a runtime engine that uses the two acceleration devices, multicore CPU and GPU, available on the department's machines of lab 0.06.
-* As an alternative environment, it is allowed to use a singular machine called *berlin* at 'berlin.unizar.es'. There you will find two NVIDIA A10 GPU cards under the saem openCL platform.
+* As an alternative environment, it is allowed to use a singular machine called *berlin* at 'berlin.unizar.es'. There you will find two NVIDIA A10 GPU cards under the same openCL platform.
 * Design a concurrent application that takes advantage of all possible parallelism. 
 * Characterize the concurrent application by measuring time of either the communication or the computation (kernel).
 
