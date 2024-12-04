@@ -206,7 +206,7 @@ __kernel void pow_of_two(
   local_size = 128;
   global_size = /***???***/;
   err = clEnqueueNDRangeKernel(/***???***/, 1, NULL, &global_size, &local_size, 0, NULL, NULL);
-  cel_error(err, "Failed to launch kernel to the device\n");
+  cl_error(err, "Failed to launch kernel to the device\n");
 ```
 
 10. Completely read the results of the calculations from the output device memory object and copy them to host memory output array.
@@ -257,7 +257,7 @@ $$\begin{pmatrix}
 
 More information at <https://www.southampton.ac.uk/~msn/book/new_demo/gaussian/> and <https://www.southampton.ac.uk/~msn/book/>
 
-##Sobel Edge Detection##
+## Sobel Edge Detection ##
 
 Sobel Edge Detection is a common technique used in image processing to detect edges by highlighting areas of rapid intensity change. It applies the Sobel operator, which calculates the gradient of the image intensity at each pixel, emphasizing regions with high spatial frequency—typically corresponding to edges. This method is simple, efficient, and can detect both horizontal and vertical edges.
 
