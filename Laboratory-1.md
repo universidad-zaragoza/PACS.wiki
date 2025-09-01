@@ -14,9 +14,9 @@
 
 ## Lab Environment
 
-Lab sessions will take place at labs 0.06A and 0.06B. These labs consists of:
+Lab sessions will take place (mostly) at labs 0.04 and 0.06B. These labs consists of:
 
-- 24 machines with a 12th Generation Intel Core i7-12700 processor @ 2.1 GHz (20 x86_64 cores), 16 TB of RAM.
+- Computing systems with a 12th Generation Intel Core i7-12700 processor @ 2.1 GHz (20 x86_64 cores), 16 TB of RAM.
 
 - CentOS Stream 8 Operating System (OS).
 
