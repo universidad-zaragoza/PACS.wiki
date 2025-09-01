@@ -206,7 +206,7 @@ The Shell initializes these variables and they can be used later on by the progr
 ```
 $> ./myprogram hey you 6
 ```
-The Shell sets argc=4, argv[0]="myprogram" (i.e., the name of the program), argv[1]="hey", argv[2]="you", and argv[3]="6".
+The Shell sets argc=4, argv[0]="myprogram" (i.e., the name of the program), argv[1]="hey", argv[2]="you", and argv[3]="6". Note that argv[3] is a char, not an integer.
 
 ### Processes (Information and Removal)
 
