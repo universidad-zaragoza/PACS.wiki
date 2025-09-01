@@ -16,9 +16,9 @@
 
 Lab sessions will take place (mostly) at labs 0.04 and 0.06B. These labs consists of:
 
-- Computing systems with a 12th Generation Intel Core i7-12700 processor @ 2.1 GHz (20 x86_64 cores), 16 TB of RAM.
+- Computing systems with 13th Generation Intel Core i5-13500 microprocessors @ 2.5 GHz (type cat /proc/cpuinfo in the Shell).
 
-- CentOS Stream 8 Operating System (OS).
+- CentOS Stream release 8 Operating System (type cat /etc/centos-release).
 
 For those who have used any lab machine (including hendrix) before and would like to change the access password, follow this [link](https://webdiis.unizar.es/cgi-bin/hendrix-pw). For those who have used any lab machine (including hendrix) before and do not remember the password, or simply have never used these services, follow this [link](https://webdiis.unizar.es/cgi-bin/hendrix-newpw) to set up a new password.
 
