@@ -272,6 +272,8 @@ Once the executable file of our program has been generated, we can launch it fro
 $> ./binary_file
 ```
 
+**Food for thought: Why could be of interest to separate the translation and linking phases during compilation?**
+
 ## Compiling C++ Tools: Debugger
 
 A debugger is an application for finding out how a program runs or for analyzing the moment a program crashes. Debuggers usually perform many useful tasks, including running the program, stopping the program under specific conditions, analyzing the situation, making modifications, and testing new changes.
