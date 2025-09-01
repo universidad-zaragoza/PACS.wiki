@@ -272,7 +272,7 @@ Once the executable file of our program has been generated, we can launch it fro
 $> ./binary_file
 ```
 
-**Food for thought: Why could be of interest to separate the translation and linking phases during compilation?**
+**Food for thought: why could be of interest to separate the translation and linking phases during compilation?**
 
 ## Compiling C++ Tools: Debugger
 
