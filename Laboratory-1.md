@@ -366,7 +366,7 @@ More commands and further details can be seen typing:
 
 The command quit (q) allows to exit from the gdb environment.
 
-## Programming Basics
+## Assignment: Programming Basics
 
 This section is organized in three parts: 1) program a basic code consisting of a matrix multiplication, 2) do the same as the previous part but using the Eigen C++ math library, and 3) compare both solutions in terms of execution time. This lab finishes upon completion of these three assignments and writing of a report to be submitted before **October, 5th** through Moodle. More details about what the report should contain can be found below.
 
