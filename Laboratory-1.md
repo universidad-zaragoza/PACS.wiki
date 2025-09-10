@@ -400,7 +400,7 @@ $> g++ -O2 -Wall -I $HOME/PACS/lab1/eigen-3.4.0/ my_eigen_matmult.cpp -o my_eige
 
 The last part deals with the performance evaluation of the two matrix multiplication versions: i) standard and ii) Eigen-based. Use the `time` command to obtain execution times.
 
-The report should contain an **experimental evaluation consisting of a graph plotting the execution times for the two coded versions and reasonably varying the NxN matrix sizes to show significant performance differences (runs should not take more than a few seconds), as well as a comparison/discussion of the plotted results (not only what can be seen in the graph but also why such performance differences appear)**. The source code of the two versions will be submitted in separate files through the same Moodle resource, and should not be included within the report. There is no template for the report, but it should contain the names of each of you and not to be longer than **2 single-column pages**. The 2-page limitation refers to everything, including references and appendices (if any). Failure to comply with the page limit will result in a non evaluated report. Of course, just one member of the couple has to submit the report through Moodle.
+The report should contain an **experimental evaluation consisting of a graph plotting the execution times for the two coded versions and reasonably varying the NxN matrix sizes to show significant performance differences (runs should not take more than a few seconds), as well as a comparison/discussion of the plotted results (not only what can be seen in the graph but also why such performance differences appear)**. The source code of the two versions will be submitted in separate files through the same Moodle resource, and should not be included within the report. There is no template for the report, but it should contain the names of each of you and not to be longer than **2 single-column pages**. The 2-page limitation refers to everything, including title, author names, references, and appendices (if any). Failure to comply with the page limit will result in a non evaluated report. Of course, just one member of the couple has to submit the report through Moodle.
 
 ## Recommendations for the Report
 
@@ -408,6 +408,7 @@ The report should contain an **experimental evaluation consisting of a graph plo
 * Discussions about the (theoretical and experimental) computational complexity of each algorithm are recommended.
 * Justify the chosen memory allocation policy (static vs. dynamic).
 * The `time` command reports user, system, and real times. It is recommended to reason about these three metrics.
+* Consider a comparison between the two code versions in terms of performance speedup (see the upcoming System Metrics and Benchmarks theory lecture).
 * Any additional considerations or comparisons that you may find interesting to reason about (e.g., performance comparison in two different machines like the lab machine vs. your own machine, performance comparision under different compiler optimization levels, stressing the CPU with other program instances while running your experiments, etc.) are welcome to be included in the report.
 
 Should you have any question about how to elaborate the report, please contact me at: alvabre@unizar.es
