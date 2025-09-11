@@ -198,7 +198,7 @@ In the previous example, `ls` is run 5 times and the mean count for each event, 
 * Exercise 4: Choose a number of different metrics/stats from the `perf` outputs showing differences between the two runs and reason about them. There is no need to dump in the report the entire outputs from `perf`, but just for the chosen metrics.
 * Any additional considerations or comparisons that you may find interesting to reason about (e.g., comparisons in two different machines, compiler optimizations, static memory allocation vs. dynamic memory allocation, alternative ways to measure time...) are welcome to be included in the report.
 
-Should you have any question about how to elaborate the report, please contact me at: alvabre@unizar.es
+Should you have any question about how to elaborate the report, please contact us at: alvabre@unizar.es, igabirondo@unizar.es
 
 ## Final Notes
 
