@@ -411,7 +411,7 @@ The report should contain an **experimental evaluation consisting of a graph plo
 * Consider a comparison between the two code versions in terms of performance speedup (see the upcoming System Metrics and Benchmarks theory lecture).
 * Any additional considerations or comparisons that you may find interesting to reason about (e.g., performance comparison in two different machines like the lab machine vs. your own machine, performance comparision under different compiler optimization levels, stressing the CPU with other program instances while running your experiments, etc.) are welcome to be included in the report.
 
-Should you have any question about how to elaborate the report, please contact me at: alvabre@unizar.es
+Should you have any question about how to elaborate the report, please contact us at: alvabre@unizar.es, igabirondo@unizar.es
 
 ## Final notes
 
