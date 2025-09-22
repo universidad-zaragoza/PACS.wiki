@@ -136,7 +136,7 @@ $labmachine> strace -c ls
 
 The "calls" column indicates how many times a particular system call was executed. The "seconds" column states the accumulated amount of seconds running each type of system call. The "% time" indicates the percentage of the total system execution time dedicated to run a specific type of system call.
 
-#### Exercise 3: For a sufficiently large N size value, run the `strace` command with the `-c` option for both the instrumented standard matrix multiplication and the Eigen-based programs, both with the `gettimeofday()` function. That is, two different runs of the `strace` command are requested: i) standard matmult + gettimeofday and ii) Eigen + gettimeofday. Include in the report the most interesting results from the two outputs, perform cross-comparisons among them stating the main differences, and reason about such differences.
+#### Exercise 3: For a sufficiently large (and fixed) N size value, run the `strace` command with the `-c` option for both the instrumented standard matrix multiplication and the Eigen-based programs, both with the `gettimeofday()` function (codes from exercise 2). In other words, two different runs of the `strace` command are requested: i) standard matmult + gettimeofday and ii) Eigen + gettimeofday. Include in the report the most interesting results from the two outputs, perform cross-comparisons among them stating the main differences, and reason about such differences.
 
 ## Event-based Profiling
 
