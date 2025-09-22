@@ -16,7 +16,7 @@ The assignment of this lab consists of four exercises spread across the lab desc
 
 Manual code instrumentation is a technique that adds instructions to the target program to collect the required statistics. Instrumenting a program can cause performance changes, and may in some cases lead to inaccurate results. The effect will depend on what information is being collected and on the level of the reported timing details. In other words, the effect depends on the granularity of the instrumentation. For instance, adding code to count every procedure/routine call will probably have less side effects than counting how many times each statement is obeyed.
 
-This section introduces two different library functions, `clock()` and `gettimeofday()`, that allow the user to manually instrument the code in order to obtain the execution time. In the case of `gettimeofday()`, we will define pieces of code where the execution time will be measured separately instead of for the whole program as we have seen so far with the `time` command. In addition, we will study how to use the `strace` command to monitorize the system calls of a program.
+There exist many library functions that allow the user to manually instrument the code in order to obtain the execution time. In this section, let's experiment with the use of two different functions: `clock()` and `gettimeofday()`. In the case of `gettimeofday()`, we will define pieces of code where the execution time will be measured separately instead of for the whole program as we have seen so far with the `time` command. In addition, we will study how to use the `strace` command to monitorize the system calls of a program.
 
 ### clock()
 
