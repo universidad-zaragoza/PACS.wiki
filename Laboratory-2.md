@@ -193,7 +193,7 @@ In the previous example, `ls` is run 5 times and the mean count for each event, 
 ## Recommendations for the Report
 
 * Run n times those experiments involving time to mitigate the effect of spurious results. Report number of runs, mean values, standard deviation, and justify high standard deviation numbers (if any).
-* Exercise 2: What is the relative overhead of the initialization code section with respect to the entire execution as the problem size increases? Is it possible to relate somehow the system, user, and real times with the results given by `gettimeofday()`?
+* Exercise 2: What is the relative overhead of the initialization code section with respect to the entire execution as the problem size increases? Are there any differences between the command `time` and `gettimeofday()`?
 * Exercise 3: Choose a number of different system calls from the `strace` outputs showing differences in the number of calls (could be even 0 calls) between the two runs and reason about the differences. There is no need to dump in the report the entire outputs from `strace`, but just for the chosen system calls.
 * Exercise 4: Choose a number of different metrics/stats from the `perf` outputs showing differences between the two runs and reason about them. There is no need to dump in the report the entire outputs from `perf`, but just for the chosen metrics.
 * Any additional considerations or comparisons that you may find interesting to reason about (e.g., comparisons in two different machines, compiler optimizations, static memory allocation vs. dynamic memory allocation, alternative ways to measure time...) are welcome to be included in the report.
