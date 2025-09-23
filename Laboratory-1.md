@@ -394,7 +394,7 @@ The downloaded library is a headers-only Eigen implementation, meaning that the 
 $> g++ -O2 -Wall -I $HOME/PACS/lab1/eigen-3.4.0/ my_eigen_matmult.cpp -o my_eigen_matmult
 ```
 
-[Here](http://eigen.tuxfamily.org/dox/index.html) you will find detailed information about how to use Eigen for matrix multiplication. In contrast to the previous standard implementation, the Eigen-based version should occupy a fewer number of code lines. Assume the same conditions about the variable matrix sizes, generation of the element values, and the memory allocation policy as in the previous assignment for a fair performance comparison in the next part.
+[Here](https://libeigen.gitlab.io/eigen/docs-nightly/) you will find detailed information about how to use Eigen for matrix multiplication. In contrast to the previous standard implementation, the Eigen-based version should occupy a fewer number of code lines. Assume the same conditions about the variable matrix sizes, generation of the element values, and the memory allocation policy as in the previous assignment for a fair performance comparison in the next part.
 
 ### Performance Evaluation and Report
 
