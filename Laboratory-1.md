@@ -388,7 +388,7 @@ The next part is to code the same algorithm using the Eigen library. To do so, d
 $> du -sh $HOME/PACS/lab1/eigen-3.4.0
 ```
 
-The downloaded library is a headers-only Eigen implementation, meaning that the library compiles with the application, so just refer to the directory where the Eigen library is to be found when compiling your program with the flag `-I`. The flag `-O2` sets the optimization level of the compilation, please find the meaning in the [g++ manual](https://gcc.gnu.org/onlinedocs/gcc/Optimize-Options.html).
+The downloaded library is a headers-only Eigen implementation, meaning that the library compiles with the application, so just refer to the directory where the Eigen library is to be found when compiling your program with the flag `-I`. The flag `-O2` sets the optimization level of the compilation. If this flag is not specified, the default optimization level is `-O0`. See the [g++ manual] for further details. (https://gcc.gnu.org/onlinedocs/gcc/Optimize-Options.html).
 
 ```
 $> g++ -O2 -Wall -I $HOME/PACS/lab1/eigen-3.4.0/ my_eigen_matmult.cpp -o my_eigen_matmult
