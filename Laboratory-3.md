@@ -138,7 +138,9 @@ Arithmetic](https://doc.lagout.org/science/0_Computer%20Science/3_Theory/Handboo
 Now, instead of using threads, adapt the code of the threaded version to a version using `std::async` and `std::future`.
 To simplify the assignment, the repository includes a [pi_taylor_parallel_async.cc](https://github.com/universidad-zaragoza/PACS/blob/master/Laboratory-3/pi_taylor_parallel_async.cc) skeleton that you could complete.
 
-# 
+### Question 6
+
+Does the `std::async` question requires to share any variable among the asynchronous launched functions? Does the threaded and `std::async` versions have the same execution time when the number of threads, larger than 1, and the number of steps remains constant?  
 
 ### \[Optional\] Question &alpha;
 
