@@ -64,7 +64,7 @@ Tip: to compile only one of the binary target, you can type `make` followed by t
 ```bash
 # assuming the current directory is build-debug/Laboratory-3
 make # compile all the binaries
-make pi_taylor_sequential # compile only one binary, also works for pi_taylor_parallel and pi_taylor_parallel_kahan
+make pi_taylor_sequential # compile only one binary, also works for pi_taylor_parallel_threads or pi_taylor_parallel_async_kahan
 ```
 
 ### Question 1
@@ -113,7 +113,7 @@ the threads, and ensure that each threads writes to a different position.
 
 ### Question 4
 
-Run `pi_taylor_parallel` for 4294967295 steps and 1, 2, 4, 8, and 16 threads,
+Run `pi_taylor_parallel_threads` for 4294967295 steps and 1, 2, 4, 8, and 16 threads,
 and perform an scalability analysis, including a plot and some measurement of 
 the variability of the program, such as the
 [coefficient of variation](https://en.wikipedia.org/wiki/Coefficient_of_variation).
@@ -140,7 +140,7 @@ To simplify the assignment, the repository includes a [pi_taylor_parallel_async.
 
 ### Question 6
 
-Does the `std::async` question requires to share any variable among the asynchronous launched functions? Does the threaded and `std::async` versions have the same execution time when the number of threads, larger than 1, and the number of steps remains constant?  
+Does the `std::async` question requires to share any variable among the asynchronously launched functions? Does the threaded and `std::async` versions have the same execution time when the number of threads, larger than 1, and the number of steps remains constant?  
 
 ### \[Optional\] Question &alpha;
 
