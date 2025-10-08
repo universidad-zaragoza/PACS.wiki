@@ -12,7 +12,7 @@ Completing this assignment requires to submit both the sequential and the
 parallel version of a &pi; approximation algorithm with the responses to the
 specific questions of this document in an up to 2-page report, which should be submitted through moodle.
 The source codes of your programs should be submitted as well in another moodle assignment.
-The deadline for the submission is **November, 4<sup>th</sup> 2024, end of day**. Please remember to
+The deadline for the submission is **November, 3<sup>th</sup> 2024, end of day**. Please remember to
 concisely answer the questions in your final report. 
 
 Fixes, comments, suggestions... to improve this lab are welcome. Please send them to @dariosg.
@@ -23,7 +23,7 @@ As previous labs, the code is available in the [class
 repo](https://github.com/universidad-zaragoza/PACS/tree/master/Laboratory-3). Please ensure
 that you have downloaded the latest version of the code, and remember that to
 avoid issues compiling the program, the repository uses `cmake` as build
-system. Direct compilation without `cmake` is not recommended.
+system. Direct compilation without `cmake` is neither recommended not supported.
 
 The main [README.md](https://github.com/universidad-zaragoza/PACS/blob/master/README.md)
 file of the repo provides extra information on `cmake` and how to build and run
@@ -73,29 +73,28 @@ What is the goal of the `std::stoll` function?
 
 ### Question 2
 
-Once you have completed the function, please copy the time measurement code
-from any of the code snippets that uses `std::chrono` and run the program for
+Once you have completed the function, please analyze and re-use, or make your own, the time measurement code
+from any of the code snippets that uses `std::chrono`. Then, run the program for
 16, 128, 1024, 1048576, 8388608, 67108864, 536870912, and 4294967295 steps. Does the execution time
 scales linearly with the number of steps?
 
 ### Question 3
 
-Please measure with `perf` the number of cycles, instructions and
-context-switches for the application with 4294967295 steps.
+Please measure with `perf` the number of cycles, instructions and context-switches for the application with 4294967295 steps. What is the CPI of the program?
 
 ## Parallel PI
 
 ### Code 2: Parallel threaded version
 
 Now, we are going to implement a parallel version of the same &pi;
-approximation algorithm. The new `pi_taylor_parallel` program will have two
+approximation algorithm. The new `pi_taylor_parallel_threads` program will have two
 arguments, the number of steps and the number of threads, and the first value
 has to be larger than the second.
 
 The
 [Laboratory-3](https://github.com/universidad-zaragoza/PACS/tree/master/Laboratory-3)
 directory includes a
-[pi_taylor_parallel.cc](https://github.com/universidad-zaragoza/PACS/blob/master/Laboratory-3/pi_taylor_parallel.cc)
+[pi_taylor_parallel_threads.cc](https://github.com/universidad-zaragoza/PACS/blob/master/Laboratory-3/pi_taylor_parallel_threads.cc)
 skeleton that can help you with the task.  Please note that the implementation can follow a fork-join schema where
 each thread receives a unique chunk of work in a similar way that the
 [saxpy-scaling](https://github.com/universidad-zaragoza/PACS/blob/master/code_examples/saxpy_scaling.cc)
@@ -134,6 +133,13 @@ of Floating Point
 Arithmetic](https://doc.lagout.org/science/0_Computer%20Science/3_Theory/Handbook%20of%20Floating%20Point%20Arithmetic.pdf)
 , and think whether floating point addition preserves the associativity property.
 
+### Code 3: Parallel threaded version with `std::async`
+
+Now, instead of using threads, adapt the code of the threaded version to a version using `std::async` and `std::future`.
+To simplify the assignment, the repository includes a [pi_taylor_parallel_async.cc](https://github.com/universidad-zaragoza/PACS/blob/master/Laboratory-3/pi_taylor_parallel_async.cc) skeleton that you could complete.
+
+# 
+
 ### \[Optional\] Question &alpha;
 
 Depending on your implementation, you may be using an accumulator variable or a large arrays of floating
@@ -145,11 +151,13 @@ the error. Modify the code to include Kahan summation (within each thread and at
 for 4294967295 steps and 4 threads. To enhance Kahan's advantage, switch the floating
 point type to `float`.
 
-### Question 6
+### Question 7
 
 Please repeat `perf` measurements of the number of cycles, instructions and
-context-switches for `pi_taylor_parallel` with 4294967295 steps, and 4 and 8
-threads to perform the comparison with the sequential version.
+context-switches for `pi_taylor_parallel_async_kahan` with 4294967295 steps, and 4 and 8
+threads to perform the comparison with the sequential version. What is the impact of the moving from
+`long double` to `float` in terms of execution time and accuracy between `pi_taylor_parallel_async` and
+`pi_taylor_parallel_async_kahan`?
 
 ### \[Optional\] Question &beta;
 
