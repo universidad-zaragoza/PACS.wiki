@@ -2,11 +2,11 @@
 
 ## Introduction
 
-This lab advances the knowledge on parallel programming and builds two key
-components often present in parallel applications: a multi-producer
-multi-consumer queue and a thread pool. The first provides an element to store
+This lab deepens comprehension of parallel programming and builds two key
+concurrent data structures often present in parallel applications: a multi-producer
+multi-consumer (MPMC) queue and a thread pool. The first provides an element to store
 and feed tasks, or jobs, to the working threads that continuously try to fetch and
-then execute them. To code both components, you will
+then execute them. To code both structures, you will
 extensively manage `std::mutex`, `std::condition_variable`, and
 `std::thread`. The goals of the lab are: i) think in possible parallelization
 strategies based on splitting the work into task, ii) implement a simple thread pool that decouples
