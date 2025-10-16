@@ -19,7 +19,7 @@ innovation project](https://doi.org/10.1016/j.jpdc.2021.05.008) done by the PACS
 
 Completing this assignment requires to submit the 2-page report and the source
 code of the thread-safe queue and the thread pool. The deadline for the
-submission is **November, 15<sup>th</sup> 2024**, end of day. Please remember to concisely
+submission is **November, 14<sup>th</sup> 2024**, end of day. Please remember to concisely
 answer the questions in your final report.
 
 ## Preliminaries
@@ -28,8 +28,8 @@ As previous labs, the code is available in the [class
 repo](https://github.com/universidad-zaragoza/PACS/tree/master/Laboratory-4). Please ensure
 that you have downloaded the last version of the code, and remember that to
 avoid issues compiling the program, the repository uses `cmake` as build
-system. Compiling without `cmake` is **not** recommended. The main
-[README.md](https://github.com/universidad-zaragoza/PACS/blob/master/README.md)
+system, and please ensure that your code correctly compiles with the provide `cmake` infrastructure.
+The main [README.md](https://github.com/universidad-zaragoza/PACS/blob/master/README.md)
 file of the repo provides extra information on `cmake` and how to build and run
 the applications on Linux, mac OS, and Windows. _Please note that this last
 platform is not officially supported_.
@@ -201,7 +201,7 @@ Think in possible parallelization strategies and run them with the `smallpt_thre
 Plot the execution times (with the tested configurations on the X axe) and try to justify your findings.
 For example, does working with large regions provide more or less opportunities for speeding up the applications? Why?
 
-## [Optional] Question &alpha;: Remove the sleep in wait
+## Remove the sleep in wait
 
 In the thread pool, the simplest implementation of the `wait()` method uses an active waiting based on the
 [sleep_for](https://en.cppreference.com/w/cpp/thread/sleep_for) function to wait until
