@@ -203,11 +203,35 @@ For example, does working with large regions provide more or less opportunities 
 
 ## Remove the sleep in wait
 
-In the thread pool, the simplest implementation of the `wait()` method uses an active waiting based on the
-[sleep_for](https://en.cppreference.com/w/cpp/thread/sleep_for) function to wait until
-the workers have completed all the task. Please use other mechanism also seen in class
-to remove the `sleep_for` call, and think that the solution would require to notify the end of
+In the thread pool, the simplest, and questionable, implementation of the `wait()` method uses an active waiting based on the
+[sleep_for](https://en.cppreference.com/w/cpp/thread/sleep_for) function to ensure 
+the workers have completed all the task. Please use any other mechanism seen in class
+to replace the `sleep_for` call, and think that the solution would require to notify the end of
 the work.
+
+### Question 4
+
+What are the advantages of removing de `sleep_for` from the thread pool? Should the new code reduces the amount of wasted execution cycles?
+
+## Measure energy consumption
+
+Besides performance, energy and power represents other primary requisites in many systems, such as battery-powered ones.
+
+To measure power many processor include power hardware counters. For example, Intel machines provide [RAPL](https://01.org/blogs/2014/running-average-power-limit-%E2%80%93-rapl) as a tool that reports memory and processor power consumption through the `perf` interface. Intel RAPL offers readings from multiple power domains. The `power/energy-cores/` domain measures only the energy of the cores. The `power/energy-pkg/` returns the energy consumption of the whole package; this domain manages the entire CPU socket, which includes all the processor cores as well as the uncore components (e.g., the last-level cache, integrated GPU, and memory controller). Finally,  the `power/energy-ram/` reports the DRAM energy consumption. 
+
+On many Intel processors, you can measure with the following command:
+
+    $ perf stat -r 5 -a -e "power/energy-cores/" <cmd>
+
+If you have not done it already, please take a quick look to the man page of perf
+[command](https://man7.org/linux/man-pages/man1/perf.1.html) and
+[manual](https://perf.wiki.kernel.org/index.php/Main_Page) to learn the the basics of the tool.
+
+The main issue with the hardware counters is that they measure the overall power of the cores, irrespective of which application they are running. So, in heavy loaded machines, the readings may be incorrect. For that reason, the `-r 5` argument requests perf to repeat `<cmd>` 5 times.
+
+### Question 5
+
+To ensure the accuracy and feasibility of the experiments, please run them in a lab machine or in `lab000.cps.unizar.es`, unless your own laptop provides energy measurements with `perf`. Please measure the energy consumption of the cores for an execution with 4 tiles and with your fastest configuration. ¿What are the differences in total energy and average power? Does a reduction in execution time improves energy consumption?
 
 ## [Optional] Question &beta;: Use the thread pool with another problem
 
