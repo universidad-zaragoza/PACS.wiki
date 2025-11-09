@@ -325,6 +325,10 @@ The following documents and resources must be delivered at Moodle. The material 
 Specifically, it must be delivered:
 - A **report** detailing: reasoned answers to the questions in section "Basic kernel programming", rationales behind the design, implementation and tuning decisions taken, and any additional information you deem significant. Clear and thorough explanations of these elements are critical for the lab's grading criteria.
 
+- Analyze the impact of problem size on performance.
+
+- A **well-reasoned** experimental analysis of how key OpenCL configuration parameters affect performance.
+
 - Length: your choice. Not too much, not too little. 
 
 - *Source Files* used.
