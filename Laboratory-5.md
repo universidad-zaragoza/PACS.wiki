@@ -87,6 +87,7 @@ In this step, we present the basic OpenCL API to write code in order to: setup t
 Along this section, the following resources will be helpfull:
 * Abbreviated reference card of the OpenCL API version 2.1 (https://www.khronos.org/files/opencl21-reference-guide.pdf)
 * Reference manual of the OpenCL API version 2.1 (https://www.khronos.org/registry/OpenCL/specs/opencl-2.1.pdf)
+* In folder *power_of_two*, you can find complete versions of both the `basic_environ.c` and `kernel.cl` files to help you speed up this part of the laboratory.
  
 
 ## Environment Setup
