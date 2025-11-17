@@ -73,12 +73,16 @@ What is the goal of the `std::stoll` function?
 
 ### Question 2
 
+For the sequential code, can you write an implementation without using modulus and multiplication operations?
+
+### Question 3
+
 Once you have completed the function, please analyze and re-use, or make your own, the time measurement code
 from any of the code snippets that uses `std::chrono`. Then, run the program for
 16, 128, 1024, 1048576, 8388608, 67108864, 536870912, and 4294967295 steps. Does the execution time
 scales linearly with the number of steps?
 
-### Question 3
+### Question 4
 
 Please measure with `perf` the number of cycles, instructions and context-switches for the application with 4294967295 steps. What is the CPI of the program?
 
@@ -111,7 +115,7 @@ if you want to concurrently fill a vector from multiple threads, do not use
 the `push_back` method. Instead, create an empty vector before spawning
 the threads, and ensure that each threads writes to a different position.   
 
-### Question 4
+### Question 5
 
 Run `pi_taylor_parallel_threads` for 4294967295 steps and 1, 2, 4, 8, and 16 threads,
 and perform an scalability analysis, including a plot and some measurement of 
@@ -122,7 +126,7 @@ the variability of the program, such as the
 a situation that occurs when the number of threads is larger than the number of execution
 contexts of the physical hardware.  
 
-### Question 5
+### Question 6
 
 If you compare the parallel version with 8 threads and the same number of steps; e.g.,
 4294967295, than the sequential version, do you obtain the same exact &pi;
@@ -138,7 +142,7 @@ Arithmetic](https://doc.lagout.org/science/0_Computer%20Science/3_Theory/Handboo
 Now, instead of using threads, adapt the code of the threaded version to a version using `std::async` and `std::future`.
 To simplify the assignment, the repository includes a [pi_taylor_parallel_async.cc](https://github.com/universidad-zaragoza/PACS/blob/master/Laboratory-3/pi_taylor_parallel_async.cc) skeleton that you could complete.
 
-### Question 6
+### Question 7
 
 Does the `std::async` question requires to share any variable among the asynchronously launched functions? Does the threaded and `std::async` versions have the same execution time when the number of threads, larger than 1, and the number of steps remains constant?  
 
@@ -153,7 +157,7 @@ the error. Modify the code to include Kahan summation (within each thread and at
 for 4294967295 steps and 4 threads. To enhance Kahan's advantage, switch the floating
 point type to `float`.
 
-### Question 7
+### Question 8
 
 Please repeat `perf` measurements of the number of cycles, instructions and
 context-switches for `pi_taylor_parallel_async_kahan` with 4294967295 steps, and 4 and 8
