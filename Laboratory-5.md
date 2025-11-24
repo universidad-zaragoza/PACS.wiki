@@ -329,7 +329,7 @@ Specifically, it must be delivered:
 
 - A **well-reasoned** experimental analysis of how key OpenCL configuration parameters affect performance.
 
-- Length: around 6-7 pages.
+- Length: around 3-4 pages.
 
 - *Source Files* used, including a `makefile` (or similar) to compile and run your solution.
 
