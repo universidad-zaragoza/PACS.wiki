@@ -329,11 +329,11 @@ Specifically, it must be delivered:
 
 - A **well-reasoned** experimental analysis of how key OpenCL configuration parameters affect performance.
 
-- Length: around 3-4 pages.
+- Length: around 3-4 pages. Make the most of the space you have.
 
 - *Source Files* used, including a `makefile` (or similar) to compile and run your solution.
 
-**Deadline**: The deadline for the submission is **XXXX, XXXX**.
+**Deadline**: The deadline for the submission is December, 6th.
 
 # Final notes
 
