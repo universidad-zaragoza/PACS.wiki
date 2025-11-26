@@ -31,11 +31,11 @@ The following documents and resources must be delivered at Moodle. The material 
 
 Specifically, it must be delivered:
 
-* A **report** detailing: the answers to the requests asked in the present script and an explanation of your approach to solving the problem on the heterogeneous platform (and whatever you consider important enough). Pay special attention to describe load balancing, memory management, and kernels running on each device. An analysis of the capacity of your implementation to adapt to new execution environments, different set of input images or different transformations to be carried out. Length: up to approximately 12 pages. 
+* A **report** detailing: the answers to the requests asked in the present script and an explanation of your approach to solving the problem on the heterogeneous platform (and whatever you consider important enough). Pay special attention to describe load balancing, memory management, and kernels running on each device. An analysis of the capacity of your implementation to adapt to new execution environments, different set of input images or different transformations to be carried out. Length: up to approximately 3-4 pages. 
 
 * **Source files** used.
 
-Deadline: The deadline for the submission is ??????.
+Deadline: The deadline for the submission is December, 19th.
 
 # Final notes
 
