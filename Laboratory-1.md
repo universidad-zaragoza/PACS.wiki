@@ -14,7 +14,7 @@
 
 ## Lab Environment
 
-Lab sessions will take place (mostly) at labs 0.04 and 0.06B. These labs consists of:
+Lab sessions will take place at lab 0.03 (Thursday A) and Sala Inf. 10 (Tuesday B). These labs consists of:
 
 - Computing systems with 13th Generation Intel Core i5-13500 microprocessors @ 2.5 GHz (type `cat /proc/cpuinfo` in the Shell).
 
