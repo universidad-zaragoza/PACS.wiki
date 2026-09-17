@@ -404,7 +404,7 @@ The PDF report should contain an **experimental evaluation consisting of a graph
 
 ## Recommendations for the Report
 
-* If the case of using you own machine to report performance numbers, provide the main hardware and software specifications of the system.
+* If the case of using your own machine to report performance numbers, provide the main hardware and software specifications of the system.
 * Run n times the experiments to mitigate the effect of spurious results. Report number of runs, mean values, standard deviation, and justify high standard deviation numbers (if any).
 * Discussions about the (theoretical and experimental) computational complexity of each algorithm are recommended.
 * Justify the chosen memory allocation policy (static vs. dynamic).
