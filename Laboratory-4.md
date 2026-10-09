@@ -229,7 +229,9 @@ If you have not done it already, please take a quick look to the man page of per
 
 The main issue with the hardware counters is that they measure the overall power of the cores, irrespective of which application they are running. So, in heavy loaded machines, the readings may be incorrect. For that reason, the `-r 5` argument requests perf to repeat `<cmd>` 5 times.
 
-### Question 5
+### Question 5 (*1+5 Seal Activity*)
+
+*Reporting the results and discussion in this section enables the evaluation of the Seal 1+5 in your academic record. Specifically, the competence Democracy and Sustainability (RD1) belongs to the PACS course.*
 
 To ensure the accuracy and feasibility of the experiments, please run them in a lab machine or in `lab000.cps.unizar.es`, unless your own laptop provides energy measurements with `perf`. Please measure the energy consumption of the cores for an execution with 4 tiles and with your fastest configuration. ¿What are the differences in total energy and average power? Does a reduction in execution time improve energy consumption?
 
