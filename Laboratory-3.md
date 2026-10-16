@@ -113,7 +113,8 @@ Your implementation cannot use any mechanism, such as `std::mutex`, to protect
 concurrent access to not thread-safe methods and shared variables. For example,
 if you want to concurrently fill a vector from multiple threads, do not use
 the `push_back` method. Instead, create an empty vector before spawning
-the threads, and ensure that each threads writes to a different position.   
+the threads, and ensure that each threads writes to a different position. Note that
+the solution should minimize the number of used threads while maximizing scalability.  
 
 ### Question 5
 
