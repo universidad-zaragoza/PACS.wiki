@@ -135,7 +135,7 @@ approximation value?
 
 Before answering, please read sections from 2.1 to 2.4 of the book [Handbook
 of Floating Point
-Arithmetic](https://doc.lagout.org/science/0_Computer%20Science/3_Theory/Handbook%20of%20Floating%20Point%20Arithmetic.pdf)
+Arithmetic](https://five.sh/files/pdf/Science/handbook-of-floating-point-arithmetic_compress.pdf)
 , and think whether floating point addition preserves the associativity property.
 
 ### Code 3: Parallel threaded version with `std::async`
