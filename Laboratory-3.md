@@ -73,7 +73,7 @@ What is the goal of the `std::stoll` function?
 
 ### Question 2
 
-For the sequential code, can you write an implementation without using modulus and multiplication operations?
+For the sequential code, can you write an implementation without using modulus and multiplication operations inside the steps loop?
 
 ### Question 3
 
