@@ -20,7 +20,8 @@ innovation project](https://doi.org/10.1016/j.jpdc.2021.05.008) done by the PACS
 Completing this assignment requires to submit the 2-page report and the source
 code of the thread-safe queue and the thread pool. The deadline for the
 submission is **November, 20<sup>th</sup> 2026**, end of day. Please remember to concisely
-answer the questions in your final report.
+answer the questions in your final report. If you use AI tools, please explain whether the tools
+have written code, analyze your code, help with the writing, or other tasks...
 
 ## Preliminaries
 
@@ -95,6 +96,10 @@ Region reg(xmin, xmax, ymin, ymax);
 pool.submit([=]{ render(w, y, samps, cam, cx, cy, c_ptr, reg); });
 ```
 
+### Question 0
+
+Please study the algorithm and describe briefly why a data-partitioning approach may harm performance in this problem.
+
 ## Implementing a Thread-safe Queue
 
 The first step of the lab is to complete the [threadsafe_queue.hpp](https://github.com/universidad-zaragoza/PACS/blob/master/Laboratory-4/include/threadsafe_queue.hpp) file. In particular, you have to fill the following function members:
@@ -128,7 +133,7 @@ bool empty() const
 }
 ```
 
-To implement the `empty()` function member, you may need to use the type specifier [mutable](https://en.cppreference.com/w/cpp/language/cv) that permits modification of the class member declared mutable even if the containing object is declared const. 
+To implement the `empty()` function member, you may need to use the type specifier [mutable](https://en.cppreference.com/w/cpp/language/cv) that permits modification of the class member declared mutable even if the containing object is declared `const`. Note that depending on your implementation, not all the aforementioned methods would be used in your final implementation.
 
 ### Question 1 
 
@@ -194,7 +199,7 @@ One approach to test the ray tracer is to compare the output file `image3.ppm` w
 
 ## Measuring performance
 
-Think in possible parallelization strategies and run them with the `smallpt_thread_pool` binary. The `w_div` and `h_div`, read from the command line, can help you with sizing the regions for your tasks. As possible strategies, please consider: columns, rows, tiles, such as 128 128 1 1...
+Think in possible parallelization strategies and run them with the `smallpt_thread_pool` binary. The `w_div` and `h_div`, read from the command line, can help you with sizing the regions for your tasks. As possible strategies, please consider: split by columns, by rows, or by tiles, such as `w_div` and `h_div` are: 128 by 128 or 1 by 1 ...
 
 ### Question 3
 
@@ -211,7 +216,7 @@ the work.
 
 ### Question 4
 
-What are the advantages of removing de `sleep_for` from the thread pool? Should the new code reduces the amount of wasted execution cycles?
+What are the advantages of removing de `sleep_for` from the thread pool? Should the new code reduce the amount of wasted execution cycles?
 
 ## Measuring energy consumption
 
