@@ -11,8 +11,7 @@ will learn a bit about numeric precision.
 Completing this assignment requires to submit both the sequential and the
 parallel version of a &pi; approximation algorithm with the responses to the
 specific questions of this document in an up to 2-page report, which should be submitted through moodle.
-The source codes of your programs should be submitted as well in another moodle assignment.
-The deadline for the submission is **November, 6<sup>th</sup> 2026, end of day**. Please remember to
+The source codes of your programs have to compile with the provide CMake infrastructure and should be submitted as well in another moodle assignment. The deadline for the submission is **November, 6<sup>th</sup> 2026, end of day**. Please remember to
 concisely answer the questions in your final report, and describe the use of IA during the assignment if any.
 
 Fixes, comments, suggestions... to improve this lab are welcome. Please send them to @dariosg.
