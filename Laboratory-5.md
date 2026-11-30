@@ -294,3 +294,16 @@ Things to explore for the report:
 * **Shared memory.** Every input pixel is read by 9 threads. Write a second version of the 3x3 filter using shared memory.
 * **Fusion.** If you wrote Sobel as two kernels, the grey image makes a round trip through global memory. Fuse the two
   kernels into one: what do you save?
+
+## What should I submit?
+
+* A report (about ??? pages) with the answers to the questions above. Explain the design: how the work is distributed,
+  how memory is managed in the kernel and, design decitions taken.
+  Include an analysis of suitability of your design dections.
+* The source files and a Makefile (or the exact compile command).
+* Through Moodle. Deadline: TBA
+
+## Final notes
+
+Please share your feedback on this laboratory with me, thanks.
+
