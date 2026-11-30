@@ -124,10 +124,10 @@ Configurations to measure:
 
 1. What is the speedup of the heterogeneous configuration over the best single device? What is the ideal speedup,
    given the throughput of each device alone?
-2. How unbalanced is the work in each configuration? Which scheduling gives the smallest imbalance, and why?
+2. How unbalanced is the work in each configuration? Which scheduling gives the smallest imbalance, and why? This part only applies if you  test several scheduling strategies.
 3. Where is the bottleneck? Between devices (which one finishes last?) and inside one device: is a GPU limited by the
    copies or by the kernel? Is the CPU limited by memory bandwidth or by computation? How do pinned memory and streams
-   change the answer?
+   change the answer? (Just in the case you tested different memory types)
 4. How does the result change with the size of the images, with the number of images, and with the transformation
    (a heavier one, for example several passes of the filter, changes the ratio between computation and communication)?
 5. How would your design adapt to a different machine (more GPUs, a faster CPU, another image set)? What would you
@@ -141,8 +141,7 @@ Configurations to measure:
   Include an analysis of the capacity of your implementation to adapt to new execution environments, different sets of
   input images or different transformations.
 * The source files and a Makefile (or the exact compile command).
-* Through Moodle. Deadline: December 19th.
-
+* Through Moodle. Deadline: TBD
 ## Final notes
 
 Please share your feedback on this laboratory with me, thanks.
